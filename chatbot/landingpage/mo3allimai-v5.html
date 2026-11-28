@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo3allimAI — L'arabe qui donne envie d'apprendre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0F6657; --primary-light: #14A089; --primary-dark: #0B4A40;
+            --secondary: #3A0CA3; --secondary-light: #4361EE; --accent: #F72585;
+            --accent-light: #FF6B9D; --success: #2DC653; --warning: #FFBE0B;
+            --bg-cream: #FFF8F0; --bg-white: #FFFFFF; --bg-warm: #FEF3E2;
+            --text-dark: #1A1A2E; --text-medium: #4A4A68; --text-light: #8B8BA7;
+            --border: #E8E8F0; --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08); --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+            --shadow-xl: 0 24px 64px rgba(0,0,0,0.16); --radius-sm: 12px;
+            --radius-md: 20px; --radius-lg: 32px; --radius-xl: 48px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Palette marocaine */
+            --morocco-green: #006233; --morocco-green-light: #00874A;
+            --morocco-gold: #C9A227; --morocco-gold-light: #E5C158;
+            --zellige-blue: #1B6B93; --zellige-terracotta: #B5502F;
+        }
+        /* Bandeau drapeau discret en haut de page */
+        body::before { content:''; position:fixed; top:0; left:0; right:0; height:4px; z-index:1001; background: linear-gradient(90deg, var(--morocco-green) 0%, var(--morocco-green) 33%, var(--morocco-gold) 33%, var(--morocco-gold) 66%, var(--primary-dark) 66%, var(--primary-dark) 100%); }
+        /* Motif zellige (mosaïque marocaine) réutilisable */
+        .zellige-pattern { position:relative; }
+        .zellige-pattern::before {
+            content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+            background-image:
+                repeating-conic-gradient(from 45deg at 50% 50%,
+                    rgba(15,102,87,0.06) 0deg 11.25deg,
+                    transparent 11.25deg 22.5deg,
+                    rgba(27,107,147,0.05) 22.5deg 33.75deg,
+                    transparent 33.75deg 45deg);
+            background-size: 72px 72px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+                    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+        }
+        .zellige-pattern-dark::before {
+            background-image:
+                repeating-conic-gradient(from 45deg at 50% 50%,
+                    rgba(255,255,255,0.05) 0deg 11.25deg,
+                    transparent 11.25deg 22.5deg,
+                    rgba(201,162,39,0.08) 22.5deg 33.75deg,
+                    transparent 33.75deg 45deg);
+            background-size: 72px 72px;
+        }
+        /* Frise en arcs mauresques entre les sections */
+        .moorish-divider { height: 26px; width:100%; position:relative; z-index:1; }
+        .moorish-divider.to-warm { background-image: radial-gradient(circle at 13px 0, transparent 13px, var(--bg-warm) 14px); background-size: 26px 26px; background-repeat: repeat-x; background-position: top; }
+        .moorish-divider.to-cream { background-image: radial-gradient(circle at 13px 0, transparent 13px, var(--bg-cream) 14px); background-size: 26px 26px; background-repeat: repeat-x; background-position: top; }
+        .moorish-divider.to-navy { background-image: radial-gradient(circle at 13px 0, transparent 13px, #240046 14px); background-size: 26px 26px; background-repeat: repeat-x; background-position: top; }
+        .moorish-divider.to-dark { background-image: radial-gradient(circle at 13px 0, transparent 13px, var(--text-dark) 14px); background-size: 26px 26px; background-repeat: repeat-x; background-position: top; }
+        .moorish-divider.flip { transform: rotate(180deg); }
+        /* Bordure d'arche mauresque pour la mascotte */
+        .mascot-main { border-image: none; }
+        .mascot-arch-ring { position:absolute; top:50%; left:50%; width:308px; height:308px; margin:-154px 0 0 -154px; border-radius:50%; pointer-events:none; z-index:1;
+            background: conic-gradient(var(--morocco-green) 0deg 90deg, var(--morocco-gold) 90deg 180deg, var(--primary-dark) 180deg 270deg, var(--zellige-blue) 270deg 360deg);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+                    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+            opacity: 0.85; animation: spinRing 24s linear infinite;
+        }
+        @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        /* Étoile à 8 branches (motif zellige) pour puces décoratives */
+        .zellige-star { display:inline-block; width:16px; height:16px; position:relative; }
+        .zellige-star::before, .zellige-star::after { content:''; position:absolute; inset:0; background: currentColor; clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+        .zellige-star::after { transform: rotate(45deg); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito', sans-serif; color: var(--text-dark); background: var(--bg-cream); overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; font-weight: 700; line-height: 1.2; }
+
+        /* NAVIGATION */
+        .navbar { position: fixed; top: 4px; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(232,232,240,0.6); padding: 0 24px; transition: var(--transition); }
+        .navbar.scrolled { box-shadow: var(--shadow-md); }
+        .nav-container { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; position: relative; overflow: hidden; }
+        .logo-icon::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%); animation: shimmer 3s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%) rotate(0deg); } 100% { transform: translateX(100%) rotate(0deg); } }
+        .logo-text { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 22px; color: var(--text-dark); letter-spacing: -0.5px; }
+        .logo-text span { color: var(--primary); }
+        .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-medium); font-weight: 600; font-size: 15px; transition: var(--transition); position: relative; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); border-radius: 2px; transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { display: flex; gap: 12px; align-items: center; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; border: none; transition: var(--transition); position: relative; overflow: hidden; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; box-shadow: 0 4px 16px rgba(15,102,87,0.35); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,102,87,0.45); }
+        .btn-secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-large { padding: 16px 40px; font-size: 17px; border-radius: var(--radius-md); }
+        .btn-ghost { background: transparent; color: var(--text-medium); padding: 10px 20px; }
+        .btn-ghost:hover { background: var(--bg-warm); color: var(--primary); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 24px; color: var(--text-dark); cursor: pointer; }
+
+        /* HERO */
+        .hero { min-height: 100vh; padding-top: 120px; padding-bottom: 80px; position: relative; overflow: hidden; display: flex; align-items: center; }
+        .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 20% 50%, rgba(15,102,87,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(196,30,58,0.06) 0%, transparent 50%); z-index: 0; }
+        .hero-shapes { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; }
+        .hero-shape { position: absolute; border-radius: 50%; opacity: 0.15; animation: float 8s ease-in-out infinite; }
+        .hero-shape-1 { width: 400px; height: 400px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); top: -100px; right: -100px; }
+        .hero-shape-2 { width: 300px; height: 300px; background: linear-gradient(135deg, #C41E3A, #9D0208); bottom: -50px; left: -50px; animation-delay: 2s; }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+        .hero-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(15,102,87,0.1), rgba(20,160,137,0.1)); border: 1px solid rgba(15,102,87,0.2); color: var(--primary); padding: 8px 20px; border-radius: 100px; font-weight: 700; font-size: 13px; margin-bottom: 24px; animation: fadeInUp 0.6s ease-out; }
+        .hero-badge i { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        .hero-title { font-size: clamp(40px, 5vw, 64px); font-weight: 900; color: var(--text-dark); margin-bottom: 24px; line-height: 1.1; animation: fadeInUp 0.6s ease-out 0.1s both; }
+        .hero-title .gradient-text { background: linear-gradient(135deg, var(--primary), #C41E3A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-size: clamp(17px, 2vw, 20px); color: var(--text-medium); margin-bottom: 40px; max-width: 520px; animation: fadeInUp 0.6s ease-out 0.2s both; }
+        .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeInUp 0.6s ease-out 0.3s both; }
+        .hero-stats { display: flex; gap: 40px; margin-top: 48px; animation: fadeInUp 0.6s ease-out 0.4s both; }
+        .hero-stat { text-align: left; }
+        .hero-stat-number { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 800; color: var(--primary); line-height: 1; }
+        .hero-stat-label { font-size: 14px; color: var(--text-light); font-weight: 600; margin-top: 4px; }
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; animation: fadeInUp 0.6s ease-out 0.3s both; }
+        .mascot-container { position: relative; width: 400px; height: 400px; }
+        .mascot-main { width: 280px; height: 280px; background: linear-gradient(135deg, #FFF8F0, #FFECD2); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; box-shadow: var(--shadow-xl); border: 4px solid white; }
+        .mascot-owl { width: 180px; height: 180px; position: relative; }
+        .mascot-owl-body { width: 140px; height: 120px; background: linear-gradient(180deg, #FFFFFF, #F5F5F5); border-radius: 50% 50% 45% 45%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .mascot-owl-head { width: 120px; height: 100px; background: linear-gradient(180deg, #FFFFFF, #F8F8F8); border-radius: 50%; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 2; }
+        .mascot-eye { width: 36px; height: 40px; background: linear-gradient(180deg, #1A1A2E, #2D2D44); border-radius: 50%; position: absolute; top: 30px; overflow: hidden; }
+        .mascot-eye-left { left: 22px; } .mascot-eye-right { right: 22px; }
+        .mascot-eye::after { content: ''; width: 14px; height: 14px; background: white; border-radius: 50%; position: absolute; top: 8px; right: 6px; }
+        .mascot-eye::before { content: ''; width: 6px; height: 6px; background: white; border-radius: 50%; position: absolute; bottom: 8px; left: 6px; opacity: 0.6; }
+        .mascot-beak { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid #14A089; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 3; }
+        .mascot-wing { width: 50px; height: 60px; background: linear-gradient(180deg, #FFFFFF, #F0F0F0); border-radius: 50% 50% 30% 30%; position: absolute; top: 50px; z-index: 1; }
+        .mascot-wing-left { left: -20px; transform: rotate(-20deg); animation: wingWave 3s ease-in-out infinite; }
+        .mascot-wing-right { right: -20px; transform: rotate(20deg); animation: wingWave 3s ease-in-out infinite 0.5s; }
+        @keyframes wingWave { 0%,100% { transform: rotate(-20deg); } 50% { transform: rotate(-35deg); } }
+        .mascot-feet { width: 20px; height: 14px; background: #14A089; border-radius: 50%; position: absolute; bottom: -8px; }
+        .mascot-feet-left { left: 40px; } .mascot-feet-right { right: 40px; }
+        .mascot-fez { width: 50px; height: 30px; background: linear-gradient(180deg, #C41E3A, #9D0208); border-radius: 4px 4px 0 0; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); z-index: 4; }
+        .mascot-fez::after { content: ''; width: 8px; height: 14px; background: linear-gradient(180deg, #FFD700, #F4A900); border-radius: 0 0 4px 4px; position: absolute; bottom: -14px; right: 8px; }
+        .mascot-fez::before { content: ''; width: 54px; height: 6px; background: #9D0208; border-radius: 2px; position: absolute; bottom: -3px; left: -2px; }
+        .mascot-blush { width: 20px; height: 12px; background: rgba(247,37,133,0.2); border-radius: 50%; position: absolute; top: 55px; }
+        .mascot-blush-left { left: 18px; } .mascot-blush-right { right: 18px; }
+        .floating-card { position: absolute; background: white; border-radius: var(--radius-md); padding: 16px 20px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; animation: floatCard 6s ease-in-out infinite; z-index: 3; }
+        .floating-card-1 { top: 20px; right: -20px; animation-delay: 0s; }
+        .floating-card-2 { bottom: 60px; left: -30px; animation-delay: 2s; }
+        .floating-card-3 { bottom: 20px; right: 20px; animation-delay: 4s; }
+        @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .floating-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .floating-icon-1 { background: linear-gradient(135deg, #0F6657, #14A089); color: white; }
+        .floating-icon-2 { background: linear-gradient(135deg, #3A0CA3, #4361EE); color: white; }
+        .floating-icon-3 { background: linear-gradient(135deg, #2DC653, #1B9AAA); color: white; }
+        .floating-text { font-weight: 700; font-size: 14px; color: var(--text-dark); }
+        .floating-sub { font-size: 12px; color: var(--text-light); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* SECTIONS COMMON */
+        .section { padding: 100px 24px; position: relative; }
+        .section-container { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+        .section-header { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(15,102,87,0.1), rgba(20,160,137,0.1)); color: var(--primary); padding: 8px 20px; border-radius: 100px; font-weight: 700; font-size: 13px; margin-bottom: 16px; }
+        .section-title { font-size: clamp(32px, 4vw, 48px); font-weight: 800; color: var(--text-dark); margin-bottom: 16px; }
+        .section-subtitle { font-size: 18px; color: var(--text-medium); line-height: 1.7; }
+
+        /* FEATURES */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .feature-card { background: white; border-radius: var(--radius-lg); padding: 40px 32px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: var(--transition); position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); transform: scaleX(0); transform-origin: left; transition: var(--transition); }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon { width: 60px; height: 60px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 24px; position: relative; }
+        .feature-icon-1 { background: linear-gradient(135deg, rgba(15,102,87,0.1), rgba(20,160,137,0.1)); color: var(--primary); }
+        .feature-icon-2 { background: linear-gradient(135deg, rgba(58,12,163,0.1), rgba(67,97,238,0.1)); color: var(--secondary); }
+        .feature-icon-3 { background: linear-gradient(135deg, rgba(247,37,133,0.1), rgba(255,107,157,0.1)); color: var(--accent); }
+        .feature-icon-4 { background: linear-gradient(135deg, rgba(45,198,83,0.1), rgba(27,154,170,0.1)); color: var(--success); }
+        .feature-icon-5 { background: linear-gradient(135deg, rgba(255,190,11,0.1), rgba(255,140,0,0.1)); color: var(--warning); }
+        .feature-icon-6 { background: linear-gradient(135deg, rgba(15,102,87,0.1), rgba(247,37,133,0.1)); color: var(--primary-dark); }
+        .feature-title { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text-dark); }
+        .feature-desc { font-size: 15px; color: var(--text-medium); line-height: 1.7; }
+
+        /* CECRL PATH */
+        .cecr-section { background: linear-gradient(180deg, var(--bg-cream), var(--bg-warm)); }
+        .cecr-path { display: flex; flex-direction: column; gap: 0; position: relative; }
+        .cecr-path::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent)); border-radius: 2px; transform: translateX(-50%); }
+        .cecr-level { display: flex; align-items: center; gap: 40px; padding: 24px 0; position: relative; }
+        .cecr-level:nth-child(even) { flex-direction: row-reverse; }
+        .cecr-level:nth-child(even) .cecr-content { text-align: right; }
+        .cecr-badge { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 24px; color: white; flex-shrink: 0; position: relative; z-index: 2; box-shadow: var(--shadow-md); transition: var(--transition); }
+        .cecr-badge:hover { transform: scale(1.1); }
+        .cecr-badge-a1 { background: linear-gradient(135deg, #2DC653, #1B9AAA); }
+        .cecr-badge-a2 { background: linear-gradient(135deg, #38B000, #2B9348); }
+        .cecr-badge-b1 { background: linear-gradient(135deg, #14A089, #0F6657); }
+        .cecr-badge-b2 { background: linear-gradient(135deg, #0F6657, #0B4A40); }
+        .cecr-badge-c1 { background: linear-gradient(135deg, #0B4A40, #9D0208); }
+        .cecr-badge-c2 { background: linear-gradient(135deg, #3A0CA3, #7209B7); }
+        .cecr-content { flex: 1; background: white; padding: 28px 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: var(--transition); }
+        .cecr-content:hover { box-shadow: var(--shadow-md); transform: translateX(5px); }
+        .cecr-level:nth-child(even) .cecr-content:hover { transform: translateX(-5px); }
+        .cecr-title { font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+        .cecr-desc { font-size: 15px; color: var(--text-medium); }
+        .cecr-skills { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .cecr-skill { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 100px; background: var(--bg-warm); color: var(--primary); }
+
+        /* AI ASSISTANT */
+        .ai-section { background: linear-gradient(135deg, var(--secondary), #240046); color: white; position: relative; overflow: hidden; }
+        .ai-section .section-title, .ai-section .section-subtitle { color: white; }
+        .ai-section .section-subtitle { opacity: 0.85; }
+        .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .ai-chat-preview { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border-radius: var(--radius-xl); padding: 32px; border: 1px solid rgba(255,255,255,0.15); }
+        .ai-chat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .ai-avatar { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .ai-name { font-weight: 700; font-size: 16px; }
+        .ai-status { font-size: 13px; opacity: 0.7; display: flex; align-items: center; gap: 6px; }
+        .ai-status-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: blink 2s infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .ai-message { display: flex; gap: 12px; margin-bottom: 16px; animation: messageSlide 0.4s ease-out; }
+        .ai-message-user { flex-direction: row-reverse; }
+        .ai-message-bubble { background: rgba(255,255,255,0.15); padding: 14px 18px; border-radius: 18px; border-bottom-left-radius: 4px; max-width: 80%; font-size: 14px; line-height: 1.6; }
+        .ai-message-user .ai-message-bubble { background: var(--primary); border-bottom-left-radius: 18px; border-bottom-right-radius: 4px; }
+        .ai-message-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .ai-message-avatar-bot { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+        .ai-message-avatar-user { background: var(--secondary-light); }
+        .ai-input { display: flex; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .ai-input-field { flex: 1; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 12px 20px; color: white; font-family: 'Nunito', sans-serif; font-size: 14px; outline: none; }
+        .ai-input-field::placeholder { color: rgba(255,255,255,0.5); }
+        .ai-input-btn { width: 44px; height: 44px; background: var(--primary); border: none; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .ai-input-btn:hover { background: var(--primary-light); transform: scale(1.1); }
+        @keyframes messageSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .ai-features-list { display: flex; flex-direction: column; gap: 20px; }
+        .ai-feature-item { display: flex; align-items: flex-start; gap: 16px; }
+        .ai-feature-icon { width: 48px; height: 48px; background: rgba(255,255,255,0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .ai-feature-text h4 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .ai-feature-text p { font-size: 15px; opacity: 0.8; line-height: 1.6; }
+
+        /* PARENTS */
+        .parents-section { background: var(--bg-white); }
+        .parents-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .parents-visual { position: relative; }
+        .parents-image { width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); object-fit: cover; height: 480px; }
+        .parents-card { position: absolute; bottom: -20px; right: -20px; background: white; border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-lg); max-width: 280px; animation: floatCard 5s ease-in-out infinite; }
+        .parents-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .parents-card-avatar { width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+        .parents-card-info h4 { font-size: 15px; font-weight: 700; }
+        .parents-card-info p { font-size: 13px; color: var(--text-light); }
+        .parents-card-body { font-size: 14px; color: var(--text-medium); line-height: 1.6; }
+        .parents-features { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+        .parents-feature { display: flex; align-items: flex-start; gap: 16px; }
+        .parents-feature-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .parents-feature-text h4 { font-size: 18px; font-weight: 700; margin-bottom: 4px; color: var(--text-dark); }
+        .parents-feature-text p { font-size: 15px; color: var(--text-medium); line-height: 1.6; }
+
+        /* TEACHERS */
+        .teachers-section { background: linear-gradient(180deg, var(--bg-warm), var(--bg-cream)); }
+        .teachers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .teachers-grid .parents-visual { order: 2; }
+        .teachers-grid .parents-content { order: 1; }
+        .teacher-tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+        .teacher-tool { background: white; border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: var(--transition); display: flex; align-items: center; gap: 12px; }
+        .teacher-tool:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+        .teacher-tool-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .teacher-tool-text { font-weight: 700; font-size: 14px; color: var(--text-dark); }
+
+
+        /* FINAL CTA */
+        .final-cta-section { background: linear-gradient(135deg, var(--primary), var(--primary-dark), var(--secondary)); color: white; text-align: center; position: relative; overflow: hidden; }
+        .final-cta-section::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); animation: rotate 30s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .final-cta-container { position: relative; z-index: 1; }
+        .final-cta-title { font-size: clamp(32px, 4vw, 52px); font-weight: 900; margin-bottom: 20px; }
+        .final-cta-subtitle { font-size: 18px; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .final-cta-btn { background: white; color: var(--primary); font-size: 18px; padding: 18px 48px; border-radius: var(--radius-md); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+        .final-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+        .final-cta-trust { display: flex; justify-content: center; gap: 40px; margin-top: 48px; opacity: 0.8; }
+        .final-cta-trust-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+
+        /* FOOTER */
+        .footer { background: var(--text-dark); color: white; padding: 80px 24px 40px; border-top: 3px solid var(--morocco-gold); }
+        .footer-container { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand { max-width: 320px; }
+        .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .footer-logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; }
+        .footer-logo-text { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 20px; color: white; }
+        .footer-logo-text span { color: var(--primary-light); }
+        .footer-desc { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 24px; }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: var(--transition); font-size: 16px; }
+        .footer-social a:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-column h4 { font-size: 16px; font-weight: 700; margin-bottom: 20px; color: white; }
+        .footer-column ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer-column a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+        .footer-column a:hover { color: white; transform: translateX(4px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .footer-copyright { font-size: 14px; color: rgba(255,255,255,0.5); }
+        .footer-credits { font-size: 14px; color: rgba(255,255,255,0.5); text-align: right; }
+        .footer-credits strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+
+        /* ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-container, .ai-grid, .parents-grid, .teachers-grid { grid-template-columns: 1fr; gap: 40px; }
+            .teachers-grid .parents-visual, .teachers-grid .parents-content { order: unset; }
+            .mascot-container { width: 300px; height: 300px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta .btn-ghost { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .cecr-level { flex-direction: column !important; text-align: center; }
+            .cecr-level:nth-child(even) .cecr-content { text-align: center; }
+            .teacher-tools-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .final-cta-trust { flex-direction: column; gap: 16px; }
+            .section { padding: 60px 20px; }
+            .floating-card { display: none; }
+        }
+        @media (max-width: 480px) {
+            .hero-cta-group { flex-direction: column; width: 100%; }
+            .btn-large { width: 100%; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+        .mobile-menu { position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); z-index: 999; padding: 32px 24px; transform: translateX(100%); transition: transform 0.3s ease; display: flex; flex-direction: column; gap: 8px; }
+        .mobile-menu.active { transform: translateX(0); }
+        .mobile-menu a { padding: 16px 20px; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 17px; transition: var(--transition); }
+        .mobile-menu a:hover { background: var(--bg-warm); color: var(--primary); }
+        .mobile-menu .btn-primary { margin-top: 16px; justify-content: center; }
+
+        /* Personnalisation accessible depuis la landing page */
+        .hero-personalization {
+            margin-top: 22px;
+            padding: 14px;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(15,102,87,0.16);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 540px;
+        }
+        .hero-personalization-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .hero-personalization-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .hero-personalization-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-medium);
+            min-width: 90px;
+        }
+        .hero-personalization .m3a-lang-btn,
+        .hero-personalization .m3a-profile-btn {
+            border: 1px solid rgba(15,102,87,0.2);
+            background: white;
+            color: var(--text-dark);
+            border-radius: 999px;
+            padding: 7px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .hero-personalization .m3a-lang-btn.active,
+        .hero-personalization .m3a-profile-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        @media (max-width: 768px) {
+            .hero-personalization {
+                max-width: 100%;
+                padding: 12px;
+            }
+            .hero-personalization-label {
+                min-width: auto;
+            }
+        }
+    
+        /* Drapeau Maroc sur la poitrine de la mascotte */
+        .mascot-flag-chest {
+            position: absolute;
+            bottom: 38px;
+            right: 18px;
+            z-index: 5;
+            width: 22px;
+            height: 16px;
+            background: #C41E3A;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+            transform: rotate(-8deg);
+        }
+        .mascot-flag-chest svg {
+            width: 14px;
+            height: 10px;
+        }
+
+        /* Bouton flottant — emplacement pour l'intégration du chatbot Mo3allimAI */
+        .chatbot-launcher {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 1002;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 100px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(15,102,87,0.4);
+            transition: var(--transition);
+        }
+        .chatbot-launcher:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(15,102,87,0.5); }
+        .chatbot-launcher i { font-size: 20px; }
+        .chatbot-launcher-pulse {
+            position: absolute;
+            top: -3px; right: -3px;
+            width: 14px; height: 14px;
+            background: #C41E3A;
+            border-radius: 50%;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+        @media (max-width: 480px) {
+            .chatbot-launcher { padding: 14px; border-radius: 50%; }
+            .chatbot-launcher span { display: none; }
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">
+            <div class="logo-icon">🦉</div>
+            <div class="logo-text">Mo3allim<span>AI</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#cecr">Parcours CECRL</a></li>
+            <li><a href="#ai">Assistant IA</a></li>
+            <li><a href="#parents">Parents</a></li>
+            <li><a href="#teachers">Enseignants</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="#" class="btn btn-ghost">Se connecter</a>
+            <a href="../static/index.html" class="btn btn-primary" data-chat-cta="true">Commencer gratuitement</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Fonctionnalités</a>
+    <a href="#cecr">Parcours CECRL</a>
+    <a href="#ai">Assistant IA</a>
+    <a href="#parents">Parents</a>
+    <a href="#teachers">Enseignants</a>
+    <a href="../static/index.html" class="btn btn-primary" data-chat-cta="true">Commencer gratuitement</a>
+</div>
+
+<!-- HERO -->
+<section class="hero zellige-pattern">
+    <div class="hero-bg"></div>
+    <div class="hero-shapes">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-sparkles"></i>Propulsé par l'Intelligence Artificielle</div>
+            <h1 class="hero-title">Mo3allimAI<br><span class="gradient-text">L'arabe qui donne envie d'apprendre</span></h1>
+            <p class="hero-subtitle">Mo3allimAI accompagne les enfants marocains à l'étranger dans leur apprentissage de la langue arabe grâce à des leçons personnalisées, des quiz ludiques et un assistant IA toujours disponible.</p>
+            <div class="hero-cta-group">
+                <a href="../static/index.html" class="btn btn-primary btn-large" data-chat-cta="true"><i class="fas fa-rocket"></i>Essayer gratuitement</a>
+                <a href="#features" class="btn btn-secondary btn-large"><i class="fas fa-play-circle"></i>Voir la démo</a>
+            </div>
+            <div class="hero-personalization" aria-label="Préférences utilisateur">
+                <div class="hero-personalization-title">Personnaliser avant de commencer</div>
+                <div class="hero-personalization-row">
+                    <span class="hero-personalization-label">Langue</span>
+                    <div id="landingLangSwitcher"></div>
+                </div>
+                <div class="hero-personalization-row">
+                    <span class="hero-personalization-label">Profil</span>
+                    <div id="landingProfileSwitcher"></div>
+                </div>
+                <div class="hero-personalization-row">
+                    <span class="hero-personalization-label">Niveau</span>
+                    <div id="landingLevelSwitcher"></div>
+                </div>
+            </div>
+            <div class="hero-morocco-flag" style="margin-top:28px;display:flex;align-items:center;gap:14px;">
+                <div style="width:44px;height:30px;background:#C41E3A;border-radius:4px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(196,30,58,0.3);border:2px solid rgba(255,255,255,0.4);">
+                    <svg viewBox="0 0 200 140" width="32" height="22" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="100,35 115,78 165,78 124,108 138,155 100,125 62,155 76,108 35,78 85,78" fill="#006233"/>
+                    </svg>
+                </div>
+                <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;color:var(--text-medium);letter-spacing:0.5px;">🇲🇦 Pour les enfants marocains du monde entier</span>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="hero-stat-number">15 000+</div><div class="hero-stat-label">Élèves actifs</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">98%</div><div class="hero-stat-label">Satisfaction parents</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">50+</div><div class="hero-stat-label">Pays couverts</div></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="mascot-container">
+                <div class="mascot-arch-ring"></div>
+                <div class="mascot-main">
+                    <div class="mascot-owl">
+                        <div class="mascot-owl-head">
+                            <div class="mascot-fez"></div>
+                            <div class="mascot-eye mascot-eye-left"></div>
+                            <div class="mascot-eye mascot-eye-right"></div>
+                            <div class="mascot-beak"></div>
+                            <div class="mascot-blush mascot-blush-left"></div>
+                            <div class="mascot-blush mascot-blush-right"></div>
+                        </div>
+                        <div class="mascot-owl-body">
+                            <div class="mascot-wing mascot-wing-left"></div>
+                            <div class="mascot-wing mascot-wing-right"></div>
+                            <div class="mascot-flag-chest">
+                                <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="140" fill="#C41E3A"/>
+                                    <!-- Pentagramme du Sceau de Salomon - étoile pleine verte -->
+                                    <polygon points="100,35 115,78 165,78 124,108 138,155 100,125 62,155 76,108 35,78 85,78" 
+                                             fill="#006233"/>
+                                </svg>
+                            </div>
+                            <div class="mascot-feet mascot-feet-left"></div>
+                            <div class="mascot-feet mascot-feet-right"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-1">
+                    <div class="floating-icon floating-icon-1"><i class="fas fa-fire"></i></div>
+                    <div><div class="floating-text">Série de 12 jours !</div><div class="floating-sub">Continue comme ça</div></div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <div class="floating-icon floating-icon-2"><i class="fas fa-brain"></i></div>
+                    <div><div class="floating-text">IA adaptative</div><div class="floating-sub">Leçon sur mesure</div></div>
+                </div>
+                <div class="floating-card floating-card-3">
+                    <div class="floating-icon floating-icon-3"><i class="fas fa-trophy"></i></div>
+                    <div><div class="floating-text">Niveau B1 atteint</div><div class="floating-sub">Félicitations !</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-star"></i>Fonctionnalités</div>
+            <h2 class="section-title">Tout ce qu'il faut pour apprendre l'arabe</h2>
+            <p class="section-subtitle">Une plateforme complète qui combine pédagogie, technologie et plaisir pour un apprentissage efficace et durable.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal reveal-delay-1">
+                <div class="feature-icon feature-icon-1"><i class="fas fa-robot"></i></div>
+                <h3 class="feature-title">Assistant IA personnel</h3>
+                <p class="feature-desc">Notre intelligence artificielle adapte chaque leçon au rythme et au niveau de votre enfant. Questions, corrections et encouragements en temps réel.</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-2">
+                <div class="feature-icon feature-icon-2"><i class="fas fa-gamepad"></i></div>
+                <h3 class="feature-title">Gamification ludique</h3>
+                <p class="feature-desc">Points, badges, niveaux et défis quotidiens transforment l'apprentissage en aventure. Votre enfant apprend sans même s'en rendre compte.</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-3">
+                <div class="feature-icon feature-icon-3"><i class="fas fa-microphone"></i></div>
+                <h3 class="feature-title">Pronunciation AI</h3>
+                <p class="feature-desc">Notre technologie de reconnaissance vocale analyse la prononciation et donne des conseils personnalisés pour un accent parfait.</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-1">
+                <div class="feature-icon feature-icon-4"><i class="fas fa-chart-line"></i></div>
+                <h3 class="feature-title">Suivi de progression</h3>
+                <p class="feature-desc">Tableau de bord détaillé pour les parents et les enseignants. Visualisez les progrès, identifiez les points forts et les axes d'amélioration.</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-2">
+                <div class="feature-icon feature-icon-5"><i class="fas fa-book-open"></i></div>
+                <h3 class="feature-title">Contenu culturel riche</h3>
+                <p class="feature-desc">Histoires, chansons, poésies et traditions marocaines intégrées dans les leçons. L'apprentissage de la langue passe par la culture.</p>
+            </div>
+            <div class="feature-card reveal reveal-delay-3">
+                <div class="feature-icon feature-icon-6"><i class="fas fa-mobile-screen"></i></div>
+                <h3 class="feature-title">Multi-plateformes</h3>
+                <p class="feature-desc">Apprenez sur ordinateur, tablette ou smartphone. La synchronisation cloud permet de reprendre exactement où vous vous étiez arrêtés.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CECRL PATH -->
+<div class="moorish-divider to-warm"></div>
+<section class="section cecr-section zellige-pattern" id="cecr">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-route"></i>Parcours d'apprentissage</div>
+            <h2 class="section-title">Du débutant à l'expert, étape par étape</h2>
+            <p class="section-subtitle">Notre programme suit le Cadre Européen Commun de Référence pour les Langues (CECRL), avec des niveaux adaptés à chaque âge et chaque objectif.</p>
+        </div>
+        <div class="cecr-path">
+            <div class="cecr-level reveal">
+                <div class="cecr-badge cecr-badge-a1">A1</div>
+                <div class="cecr-content">
+                    <h3 class="cecr-title">Débutant — Découverte</h3>
+                    <p class="cecr-desc">L'enfant découvre l'alphabet arabe, les sons de base et les premiers mots du quotidien. Jeux de reconnaissance, chansons et histoires simples.</p>
+                    <div class="cecr-skills"><span class="cecr-skill">Alphabet</span><span class="cecr-skill">Salutations</span><span class="cecr-skill">Nombres 1-10</span></div>
+                </div>
+            </div>
+            <div class="cecr-level reveal">
+                <div class="cecr-badge cecr-badge-a2">A2</div>
+                <div class="cecr-content">
+                    <h3 class="cecr-title">Élémentaire — Premiers pas</h3>
+                    <p class="cecr-desc">Construction de phrases simples, vocabulaire familier, présentation de soi. L'enfant commence à comprendre et à s'exprimer dans des situations courantes.</p>
+                    <div class="cecr-skills"><span class="cecr-skill">Phrases simples</span><span class="cecr-skill">Famille</span><span class="cecr-skill">Présentation</span></div>
+                </div>
+            </div>
+            <div class="cecr-level reveal">
+                <div class="cecr-badge cecr-badge-b1">B1</div>
+                <div class="cecr-content">
+                    <h3 class="cecr-title">Intermédiaire — Autonomie</h3>
+                    <p class="cecr-desc">Compréhension des textes courants, expression orale fluide sur des sujets familiers. L'enfant peut lire des histoires et raconter ses expériences en arabe.</p>
+                    <div class="cecr-skills"><span class="cecr-skill">Lecture</span><span class="cecr-skill">Expression orale</span><span class="cecr-skill">Histoires</span></div>
+                </div>
+            </div>
+            <div class="cecr-level reveal">
+                <div class="cecr-badge cecr-badge-b2">B2</div>
+                <div class="cecr-content">
+                    <h3 class="cecr-title">Avancé — Maîtrise</h3>
+                    <p class="cecr-desc">Compréhension de textes complexes, expression écrite structurée, conversations sur des sujets abstraits. L'enfant maîtrise la langue dans la vie quotidienne.</p>
+                    <div class="cecr-skills"><span class="cecr-skill">Textes complexes</span><span class="cecr-skill">Expression écrite</span><span class="cecr-skill">Débats</span></div>
+                </div>
+            </div>
+            <div class="cecr-level reveal">
+                <div class="cecr-badge cecr-badge-c1">C1</div>
+                <div class="cecr-content">
+                    <h3 class="cecr-title">Autonome — Excellence</h3>
+                    <p class="cecr-desc">Compréhension de longs discours, expression spontanée et fluide, utilisation de la langue à des fins sociales, académiques et professionnelles.</p>
+                    <div class="cecr-skills"><span class="cecr-skill">Discours</span><span class="cecr-skill">Expression spontanée</span><span class="cecr-skill">Usage académique</span></div>
+                </div>
+            </div>
+            <div class="cecr-level reveal">
+                <div class="cecr-badge cecr-badge-c2">C2</div>
+                <div class="cecr-content">
+                    <h3 class="cecr-title">Maîtrise — Bilinguisme</h3>
+                    <p class="cecr-desc">Compréhension sans effort de tout ce qui est entendu ou lu. Expression précise et nuancée. L'enfant est pleinement bilingue et peut étudier en arabe.</p>
+                    <div class="cecr-skills"><span class="cecr-skill">Bilinguisme</span><span class="cecr-skill">Expression nuancée</span><span class="cecr-skill">Études supérieures</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<div class="moorish-divider to-navy"></div>
+<section class="section ai-section zellige-pattern zellige-pattern-dark" id="ai">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-label"><i class="fas fa-wand-magic-sparkles"></i>Assistant IA</div>
+            <h2 class="section-title">Un professeur personnel disponible 24h/24</h2>
+            <p class="section-subtitle">Notre intelligence artificielle ne se contente pas de corriger — elle comprend, explique et encourage chaque élève à son rythme.</p>
+        </div>
+        <div class="ai-grid">
+            <div class="ai-chat-preview reveal">
+                <div class="ai-chat-header">
+                    <div class="ai-avatar">🦉</div>
+                    <div><div class="ai-name">Mo3allimAI</div><div class="ai-status"><span class="ai-status-dot"></span>En ligne</div></div>
+                </div>
+                <div class="ai-message">
+                    <div class="ai-message-avatar ai-message-avatar-user">👧</div>
+                    <div class="ai-message-bubble">Bonjour ! Je ne comprends pas la différence entre « hada » et « hadihi »...</div>
+                </div>
+                <div class="ai-message ai-message-user">
+                    <div class="ai-message-avatar ai-message-avatar-bot">🦉</div>
+                    <div class="ai-message-bubble">Salam ! Pas de souci, je t'explique avec un exemple simple : « Hada » = masculin (ce livre), « Hadihi » = féminin (cette maison). Essaye avec « ce stylo » et « cette table » !</div>
+                </div>
+                <div class="ai-message">
+                    <div class="ai-message-avatar ai-message-avatar-user">👧</div>
+                    <div class="ai-message-bubble">Ah ! Donc « hada qalam » et « hadihi tawila » ?</div>
+                </div>
+                <div class="ai-message ai-message-user">
+                    <div class="ai-message-avatar ai-message-avatar-bot">🦉</div>
+                    <div class="ai-message-bubble">Exactement ! Tu as tout compris. Bravo ! 🎉 Tu gagnes 15 points pour cette leçon. Veux-tu passer au niveau suivant ?</div>
+                </div>
+                <div class="ai-input">
+                    <input type="text" class="ai-input-field" placeholder="Écris ta question ici...">
+                    <button class="ai-input-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="ai-features-list reveal">
+                <div class="ai-feature-item">
+                    <div class="ai-feature-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="ai-feature-text"><h4>Réponses instantanées</h4><p>Pas d'attente. L'IA répond en quelques secondes, jour et nuit, pour ne jamais bloquer l'apprentissage.</p></div>
+                </div>
+                <div class="ai-feature-item">
+                    <div class="ai-feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="ai-feature-text"><h4>Corrections ciblées</h4><p>L'IA identifie précisément les erreurs et explique pourquoi, avec des exemples adaptés au niveau de l'élève.</p></div>
+                </div>
+                <div class="ai-feature-item">
+                    <div class="ai-feature-icon"><i class="fas fa-heart"></i></div>
+                    <div class="ai-feature-text"><h4>Encouragements personnalisés</h4><p>Chaque progrès est célébré. L'IA adapte son ton et ses félicitations à la personnalité de chaque enfant.</p></div>
+                </div>
+                <div class="ai-feature-item">
+                    <div class="ai-feature-icon"><i class="fas fa-language"></i></div>
+                    <div class="ai-feature-text"><h4>Traduction contextuelle</h4><p>Explications en français quand c'est nécessaire, puis progressivement en arabe pour immerger l'élève.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="moorish-divider to-cream flip"></div>
+
+<!-- PARENTS -->
+<section class="section parents-section" id="parents">
+    <div class="section-container">
+        <div class="parents-grid">
+            <div class="parents-visual reveal">
+                <div style="width:100%;height:480px;background:linear-gradient(135deg, var(--primary), var(--accent));border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow-xl);">
+                    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\'><circle cx=\'30\' cy=\'30\' r=\'2\' fill=\'rgba(255,255,255,0.1)\'/></svg>');opacity:0.5;"></div>
+                    <div style="text-align:center;color:white;position:relative;z-index:1;padding:40px;">
+                        <div style="font-size:80px;margin-bottom:20px;">👨‍👩‍👧‍👦</div>
+                        <h3 style="font-size:28px;font-weight:800;margin-bottom:12px;">Parents au cœur de l'apprentissage</h3>
+                        <p style="font-size:16px;opacity:0.9;max-width:320px;margin:0 auto;line-height:1.6;">Suivez les progrès de vos enfants en temps réel et participez activement à leur réussite.</p>
+                    </div>
+                </div>
+                <div class="parents-card">
+                    <div class="parents-card-header">
+                        <div class="parents-card-avatar">S</div>
+                        <div class="parents-card-info"><h4>Sophie M.</h4><p>Parent, Paris</p></div>
+                    </div>
+                    <div class="parents-card-body">« Ma fille de 8 ans a progressé plus en 3 mois sur Mo3allimAI qu'en 2 ans de cours traditionnels. »</div>
+                </div>
+            </div>
+            <div class="parents-content reveal">
+                <div class="section-label"><i class="fas fa-users"></i>Pour les parents</div>
+                <h2 class="section-title" style="text-align:left;">Restez connectés au parcours de vos enfants</h2>
+                <p class="section-subtitle" style="text-align:left;">Mo3allimAI vous donne les outils pour accompagner l'apprentissage de l'arabe, même si vous ne parlez pas la langue vous-même.</p>
+                <div class="parents-features">
+                    <div class="parents-feature">
+                        <div class="parents-feature-icon feature-icon-1"><i class="fas fa-chart-pie"></i></div>
+                        <div class="parents-feature-text"><h4>Tableau de bord parental</h4><p>Visualisez le temps d'apprentissage, les leçons complétées, les points forts et les axes de progression en un coup d'œil.</p></div>
+                    </div>
+                    <div class="parents-feature">
+                        <div class="parents-feature-icon feature-icon-2"><i class="fas fa-bell"></i></div>
+                        <div class="parents-feature-text"><h4>Alertes et notifications</h4><p>Recevez des alertes quand votre enfant atteint un objectif, ou quand un coup de pouce serait bienvenu.</p></div>
+                    </div>
+                    <div class="parents-feature">
+                        <div class="parents-feature-icon feature-icon-4"><i class="fas fa-calendar-check"></i></div>
+                        <div class="parents-feature-text"><h4>Planification flexible</h4><p>Définissez des rappels de pratique quotidiens adaptés à l'emploi du temps familial, avec des suggestions de routines.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="section teachers-section" id="teachers">
+    <div class="section-container">
+        <div class="teachers-grid">
+            <div class="parents-content reveal">
+                <div class="section-label"><i class="fas fa-chalkboard-user"></i>Pour les enseignants</div>
+                <h2 class="section-title" style="text-align:left;">Multipliez votre impact avec l'IA</h2>
+                <p class="section-subtitle" style="text-align:left;">Mo3allimAI n'est pas là pour remplacer les enseignants, mais pour les amplifier. Gagnez du temps sur les tâches répétitives et concentrez-vous sur l'essentiel.</p>
+                <div class="teacher-tools-grid">
+                    <div class="teacher-tool">
+                        <div class="teacher-tool-icon feature-icon-1"><i class="fas fa-file-alt"></i></div>
+                        <div class="teacher-tool-text">Génération de leçons</div>
+                    </div>
+                    <div class="teacher-tool">
+                        <div class="teacher-tool-icon feature-icon-2"><i class="fas fa-check-double"></i></div>
+                        <div class="teacher-tool-text">Correction automatique</div>
+                    </div>
+                    <div class="teacher-tool">
+                        <div class="teacher-tool-icon feature-icon-3"><i class="fas fa-users-class"></i></div>
+                        <div class="teacher-tool-text">Gestion de classe</div>
+                    </div>
+                    <div class="teacher-tool">
+                        <div class="teacher-tool-icon feature-icon-4"><i class="fas fa-file-export"></i></div>
+                        <div class="teacher-tool-text">Rapports d'activité</div>
+                    </div>
+                    <div class="teacher-tool">
+                        <div class="teacher-tool-icon feature-icon-5"><i class="fas fa-puzzle-piece"></i></div>
+                        <div class="teacher-tool-text">Exercices personnalisés</div>
+                    </div>
+                    <div class="teacher-tool">
+                        <div class="teacher-tool-icon feature-icon-6"><i class="fas fa-video"></i></div>
+                        <div class="teacher-tool-text">Contenus multimédia</div>
+                    </div>
+                </div>
+            </div>
+            <div class="parents-visual reveal">
+                <div style="width:100%;height:480px;background:linear-gradient(135deg, var(--secondary), var(--accent));border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow-xl);">
+                    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\'><circle cx=\'30\' cy=\'30\' r=\'2\' fill=\'rgba(255,255,255,0.1)\'/></svg>');opacity:0.5;"></div>
+                    <div style="text-align:center;color:white;position:relative;z-index:1;padding:40px;">
+                        <div style="font-size:80px;margin-bottom:20px;">👩‍🏫</div>
+                        <h3 style="font-size:28px;font-weight:800;margin-bottom:12px;">Enseignants, votre allié au quotidien</h3>
+                        <p style="font-size:16px;opacity:0.9;max-width:320px;margin:0 auto;line-height:1.6;">Gagnez du temps précieux et offrez une attention personnalisée à chaque élève.</p>
+                    </div>
+                </div>
+                <div class="parents-card" style="left:-20px;right:auto;animation-delay:1s;">
+                    <div class="parents-card-header">
+                        <div class="parents-card-avatar">K</div>
+                        <div class="parents-card-info"><h4>Karim B.</h4><p>Enseignant, Bruxelles</p></div>
+                    </div>
+                    <div class="parents-card-body">« Mo3allimAI me fait gagner 5 heures par semaine sur la préparation des cours. Je peux enfin me concentrer sur mes élèves. »</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section final-cta-section">
+    <div class="section-container final-cta-container">
+        <div class="reveal">
+            <h2 class="final-cta-title">Prêt à commencer l'aventure ?</h2>
+            <p class="final-cta-subtitle">Rejoignez les familles marocaines qui font le choix de Mo3allimAI pour transmettre la langue arabe à leurs enfants, où qu'ils vivent dans le monde. L'inscription prend moins d'une minute.</p>
+            <a href="../static/index.html" class="btn final-cta-btn" data-chat-cta="true"><i class="fas fa-rocket"></i>Commencer gratuitement</a>
+            <div class="final-cta-trust">
+                <div class="final-cta-trust-item"><i class="fas fa-check-circle"></i>Sans engagement</div>
+                <div class="final-cta-trust-item"><i class="fas fa-check-circle"></i>Annulation à tout moment</div>
+                <div class="final-cta-trust-item"><i class="fas fa-check-circle"></i>Support 7j/7</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<div class="moorish-divider to-dark"></div>
+
+<!-- FOOTER -->
+<footer class="footer zellige-pattern zellige-pattern-dark">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">🦉</div>
+                    <div class="footer-logo-text">Mo3allim<span>AI</span></div>
+                </div>
+                <p class="footer-desc">La première plateforme d'apprentissage de l'arabe propulsée par l'IA, conçue pour les enfants marocains à l'étranger et leurs familles.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Produit</h4>
+                <ul>
+                    <li><a href="#features"><i class="fas fa-chevron-right"></i>Fonctionnalités</a></li>
+                    <li><a href="#cecr"><i class="fas fa-chevron-right"></i>Parcours CECRL</a></li>
+                    <li><a href="#ai"><i class="fas fa-chevron-right"></i>Assistant IA</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Tarifs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Application mobile</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Centre d'aide</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Blog</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Communauté</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Webinaires</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>API pour développeurs</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>À propos</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Carrières</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Presse</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Contact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">© 2026 Mo3allimAI. Tous droits réservés.</div>
+            <div class="footer-credits">
+                <strong>Réalisé par :</strong><br>
+                • LAAFAR Othman<br>
+                • LATIFI Noura<br>
+                • LASSANA Kouma
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- CHATBOT LAUNCHER (emplacement — à connecter au chatbot Mo3allimAI existant) -->
+<button class="chatbot-launcher" id="chatbotLauncherBtn" aria-label="Discuter avec Mo3allimAI">
+    <span class="chatbot-launcher-pulse"></span>
+    <i class="fas fa-comment-dots"></i>
+    <span>Discuter avec Mo3allimAI</span>
+</button>
+
+<!-- JAVASCRIPT -->
+<script src="../static/personalization.js"></script>
+<script>
+    if (window.Mo3allimPersonalization) {
+        Mo3allimPersonalization.applyLanguageToPage();
+        Mo3allimPersonalization.initLanguageSelector({ container: '#landingLangSwitcher' });
+        Mo3allimPersonalization.initProfileSelector({ container: '#landingProfileSwitcher' });
+        Mo3allimPersonalization.initLevelSelector({ container: '#landingLevelSwitcher' });
+
+        document.querySelectorAll('[data-chat-cta="true"]').forEach((cta) => {
+            cta.addEventListener('click', (event) => {
+                event.preventDefault();
+                const language = Mo3allimPersonalization.getLanguage();
+                const profile = Mo3allimPersonalization.getProfile();
+                const level = Mo3allimPersonalization.getLevel();
+                const target = new URL('../static/index.html', window.location.href);
+                target.searchParams.set('language', language);
+                target.searchParams.set('profile', profile);
+                target.searchParams.set('level', level);
+                window.location.href = target.toString();
+            });
+        });
+    }
+
+    // Sticky navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            // Close all
+            faqItems.forEach(i => i.classList.remove('active'));
+            // Open clicked if wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // AI chat input animation
+    const aiInputBtn = document.querySelector('.ai-input-btn');
+    const aiInputField = document.querySelector('.ai-input-field');
+    if (aiInputBtn && aiInputField) {
+        aiInputBtn.addEventListener('click', () => {
+            if (aiInputField.value.trim()) {
+                aiInputField.value = '';
+                aiInputField.placeholder = 'Message envoyé !';
+                setTimeout(() => {
+                    aiInputField.placeholder = 'Écris ta question ici...';
+                }, 2000);
+            }
+        });
+        aiInputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                aiInputBtn.click();
+            }
+        });
+    }
+// Ouvrir le chatbot Mo3allimAI
+const chatbotLauncherBtn = document.getElementById('chatbotLauncherBtn');
+
+chatbotLauncherBtn.addEventListener('click', () => {
+    window.location.href = 'https://tattoo-trekker-unworldly.ngrok-free.dev/';
+});
+</script>
+
+</body>
+</html>

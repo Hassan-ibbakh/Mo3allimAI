@@ -1,0 +1,126 @@
+.profile-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-gray-50),
+    var(--color-primary-lighter)
+  );
+}
+
+.profile-container {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.profile-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.profile-logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 12px;
+  font-family: var(--font-arabic);
+}
+
+.profile-logo span span {
+  color: var(--color-secondary);
+}
+
+.profile-container h1 {
+  color: var(--color-gray-900);
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-subtitle {
+  color: var(--color-gray-600);
+  margin-bottom: 2.5rem;
+}
+
+.profile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.profile-card {
+  padding: 2.5rem 2rem;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+
+.profile-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-xl);
+}
+
+.profile-card--teacher:hover {
+  border-color: var(--color-secondary);
+}
+
+.profile-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.profile-card h2 {
+  color: var(--color-gray-900);
+  margin-bottom: 0.75rem;
+}
+
+.profile-card p {
+  color: var(--color-gray-600);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.profile-action {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.profile-card--teacher .profile-action {
+  color: var(--color-secondary-dark);
+}
+
+.profile-back {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--color-gray-500);
+}
+
+@media (max-width: 700px) {
+  .profile-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-container h1 {
+    font-size: 1.7rem;
+  }
+}

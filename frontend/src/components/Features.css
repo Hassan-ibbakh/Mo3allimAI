@@ -1,0 +1,203 @@
+/* ============================================
+   FEATURES SECTION - Ivoire & Zellige
+   ============================================ */
+
+.features {
+  position: relative;
+  background: linear-gradient(180deg, var(--color-ivory) 0%, var(--color-cream) 50%, var(--color-ivory) 100%);
+  overflow: hidden;
+}
+
+/* Decorative elements */
+.features__decor {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.features__decor--1 {
+  width: 400px;
+  height: 400px;
+  top: -150px;
+  right: -100px;
+  background: linear-gradient(135deg, var(--color-secondary-pale) 0%, var(--color-cream) 100%);
+}
+
+.features__decor--2 {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -80px;
+  background: linear-gradient(135deg, var(--color-primary-lighter) 0%, var(--color-primary-soft) 100%);
+}
+
+.features__container {
+  position: relative;
+  z-index: 1;
+}
+
+.features__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--spacing-3xl);
+}
+
+.features__label {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-primary-lighter) 0%, var(--color-primary-soft) 100%);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid var(--color-primary-soft);
+}
+
+.features__title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--color-gray-900);
+  line-height: 1.15;
+  margin-bottom: var(--spacing-lg);
+}
+
+.features__description {
+  font-size: 1.125rem;
+  color: var(--color-gray-600);
+  line-height: 1.7;
+}
+
+/* Cards Grid */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+}
+
+.features__card {
+  position: relative;
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-2xl);
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  transition: all var(--transition-base);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.features__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Card glow effect on hover */
+.features__card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(26, 95, 74, 0.03) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.features__card:hover .features__card-glow {
+  opacity: 1;
+}
+
+/* Bottom accent line */
+.features__card-accent {
+  position: absolute;
+  bottom: 0;
+  left: var(--spacing-xl);
+  right: var(--spacing-xl);
+  height: 3px;
+  border-radius: var(--radius-full) var(--radius-full) 0 0;
+  transition: all var(--transition-base);
+}
+
+.features__card-accent--green {
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+}
+
+.features__card-accent--gold {
+  background: linear-gradient(90deg, var(--color-secondary-dark) 0%, var(--color-secondary) 50%, var(--color-secondary-light) 100%);
+}
+
+.features__card-accent--red {
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+}
+
+.features__card:hover .features__card-accent {
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  height: 4px;
+}
+
+/* Card variants with subtle backgrounds */
+.features__card--green {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-primary-lighter) 100%);
+}
+
+.features__card--gold {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-secondary-pale) 100%);
+}
+
+.features__card--red {
+  background: linear-gradient(180deg, var(--color-white) 0%, var(--color-accent-pale) 100%);
+}
+
+/* Card content */
+.features__card-icon {
+  font-size: 2.75rem;
+  margin-bottom: var(--spacing-lg);
+  display: inline-block;
+  transition: transform var(--transition-bounce);
+}
+
+.features__card:hover .features__card-icon {
+  transform: scale(1.15) rotate(-3deg);
+}
+
+.features__card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: var(--spacing-sm);
+}
+
+.features__card-description {
+  font-size: 0.9375rem;
+  color: var(--color-gray-600);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features__title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features__title {
+    font-size: 1.875rem;
+  }
+
+  .features__card {
+    padding: var(--spacing-xl);
+  }
+}

@@ -1,0 +1,974 @@
+/**
+ * personalization.js
+ * ------------------------------------------------------------------
+ * Widget de personnalisation Mo3allimAI : petite fenetre d'accueil
+ * (modale) pour choisir sa langue, son profil (enseignant/apprenant),
+ * son niveau et ses centres d'interet ; stockage local (pas besoin de
+ * compte), et integration avec le backend (/api/topics, /api/chat,
+ * /api/recommend).
+ *
+ * INTEGRATION DANS index.html :
+ *
+ *   <script src="/static/personalization.js"></script>
+ *   <script>
+ *     Mo3allimPersonalization.init({
+ *       apiBase: "",                          // "" si meme origine, sinon "http://host:8000"
+ *       recommendContainer: "#recommendations" // optionnel : div ou afficher "recommande pour toi"
+ *     });
+ *   </script>
+ *
+ * La fenetre d'accueil (modale) s'affiche automatiquement au 1er
+ * lancement, par-dessus le reste de la page, sans avoir besoin d'un
+ * conteneur dedie dans le HTML.
+ *
+ * Pour permettre a l'utilisateur de changer d'avis plus tard, on peut
+ * rouvrir la modale a tout moment avec :
+ *   Mo3allimPersonalization.openSettings();
+ *
+ * Puis, quand tu envoies une question au chatbot, ajoute les champs
+ * suivants au body de ta requete /api/chat :
+ *
+ *   fetch(`${apiBase}/api/chat`, {
+ *     method: "POST",
+ *     headers: { "Content-Type": "application/json" },
+ *     body: JSON.stringify({
+ *       message: userMessage,
+ *       history: history,
+ *       interests: Mo3allimPersonalization.getInterests(),
+ *       language: Mo3allimPersonalization.getLanguage(),
+ *       profile: Mo3allimPersonalization.getProfile(),
+ *       level: Mo3allimPersonalization.getLevel(),
+ *     }),
+ *   });
+ * ------------------------------------------------------------------
+ */
+(function (global) {
+  const STORAGE_KEY = "mo3allimai_interests";
+  const LANGUAGE_STORAGE_KEY = "mo3allimai_language";
+  const PROFILE_STORAGE_KEY = "mo3allimai_profile";
+  const LEVEL_STORAGE_KEY = "mo3allimai_level";
+  const NAME_STORAGE_KEY = "mo3allimai_user_name";
+  const CIVILITY_STORAGE_KEY = "mo3allimai_user_civility";
+
+  const LANGUAGE_OPTIONS = [
+    { code: "fr", label: "Français", flag: "🇫🇷" },
+    { code: "es", label: "Español", flag: "🇪🇸" },
+    { code: "it", label: "Italiano", flag: "🇮🇹" },
+    { code: "de", label: "Deutsch", flag: "🇩🇪" },
+    { code: "nl", label: "Nederlands", flag: "🇳🇱" },
+    { code: "en", label: "English", flag: "🇬🇧" },
+  ];
+
+  const LEVEL_OPTIONS = [
+    { code: "debutant", icon: "🌱" },
+    { code: "intermediaire", icon: "🚀" },
+    { code: "avance", icon: "🏆" },
+  ];
+
+  const LEVEL_LABELS = {
+    fr: { debutant: "Débutant", intermediaire: "Intermédiaire", avance: "Avancé", title: "Niveau" },
+    es: { debutant: "Principiante", intermediaire: "Intermedio", avance: "Avanzado", title: "Nivel" },
+    it: { debutant: "Principiante", intermediaire: "Intermedio", avance: "Avanzato", title: "Livello" },
+    de: { debutant: "Anfänger", intermediaire: "Mittelstufe", avance: "Fortgeschritten", title: "Niveau" },
+    nl: { debutant: "Beginner", intermediaire: "Gemiddeld", avance: "Gevorderd", title: "Niveau" },
+    en: { debutant: "Beginner", intermediaire: "Intermediate", avance: "Advanced", title: "Level" },
+    ar: { debutant: "مبتدئ", intermediaire: "متوسط", avance: "متقدم", title: "المستوى" },
+  };
+
+  const PROFILE_LABELS = {
+    fr: { teacher: "Enseignant", learner: "Apprenant", title: "Profil" },
+    es: { teacher: "Docente", learner: "Aprendiz", title: "Perfil" },
+    it: { teacher: "Insegnante", learner: "Studente", title: "Profilo" },
+    de: { teacher: "Lehrkraft", learner: "Lernender", title: "Profil" },
+    nl: { teacher: "Docent", learner: "Lerenden", title: "Profiel" },
+    en: { teacher: "Teacher", learner: "Learner", title: "Profile" },
+    ar: { teacher: "معلّم", learner: "متعلّم", title: "الملف الشخصي" },
+  };
+
+  const RECOMMEND_TITLES = {
+    fr: "Recommandé pour toi :",
+    es: "Recomendado para ti:",
+    it: "Consigliato per te:",
+    de: "Für dich empfohlen:",
+    nl: "Aanbevolen voor jou:",
+    en: "Recommended for you:",
+    ar: "مقترح لك:",
+  };
+
+  // Utilises pour construire l'accueil personnalise "Bonjour Monsieur/
+  // Madame [Nom]" (apprenant) ou "Bonjour Professeur [Nom]" (enseignant)
+  // quand le nom est transmis par le site (voir readNameFromUrl).
+  const GREETING_WORDS = { fr: "Bonjour", es: "Hola", it: "Ciao", de: "Hallo", nl: "Hallo", en: "Hello" };
+  const CIVILITY_LABELS = {
+    fr: { M: "Monsieur", Mme: "Madame" },
+    es: { M: "Señor", Mme: "Señora" },
+    it: { M: "Signor", Mme: "Signora" },
+    de: { M: "Herr", Mme: "Frau" },
+    nl: { M: "Meneer", Mme: "Mevrouw" },
+    en: { M: "Mr.", Mme: "Mrs." },
+  };
+  const TEACHER_TITLE = { fr: "Professeur", es: "Profesor/a", it: "Professore/essa", de: "Professor", nl: "Professor", en: "Professor" };
+
+  const LANGUAGE_TRANSLATIONS = {
+    fr: {
+      brandTagline: "Assistant des cours d'arabe",
+      placeholder: "Écris ta question ici...",
+      sendTitle: "Envoyer",
+      profiles: {
+        teacher: {
+          welcomeTitle: "Bienvenue, enseignant 👩‍🏫",
+          welcomeText: "Prépare tes cours, trouve des idées d'activités et fais découvrir l'arabe à tes élèves avec un accompagnement plus structuré.",
+          chips: ["📘 Prépare un cours", "✍️ Propose une activité", "📄 Consulte un support"],
+          chipQuestions: [
+            "Peux-tu m'aider à préparer un cours d'arabe pour mes élèves ?",
+            "Propose-moi une activité simple pour apprendre les lettres arabes.",
+            "Quel support pédagogique pourrais-je utiliser aujourd'hui ?",
+          ],
+        },
+        learner: {
+          welcomeTitle: "Bonjour, apprenant 👋",
+          welcomeText: "Je t'aide à apprendre l'arabe pas à pas avec des explications simples, des exemples pratiques et des activités adaptées à ton niveau.",
+          chips: ["📘 Révise une leçon", "✍️ Fais un exercice", "📄 Comprends un support"],
+          chipQuestions: [
+            "Peux-tu m'expliquer cette leçon d'arabe simplement ?",
+            "Fais-moi un exercice pour pratiquer l'arabe.",
+            "Aide-moi à comprendre ce support de cours.",
+          ],
+        },
+      },
+    },
+    es: {
+      brandTagline: "Asistente de clases de árabe",
+      placeholder: "Escribe tu pregunta aquí...",
+      sendTitle: "Enviar",
+      profiles: {
+        teacher: {
+          welcomeTitle: "Bienvenido, docente 👩‍🏫",
+          welcomeText: "Prepara tus clases, encuentra ideas de actividades y acompaña a tus alumnos con un enfoque más estructurado.",
+          chips: ["📘 Prepara una clase", "✍️ Propón una actividad", "📄 Revisa un material"],
+          chipQuestions: [
+            "¿Puedes ayudarme a preparar una clase de árabe para mis alumnos?",
+            "Propón una actividad sencilla para aprender las letras árabes.",
+            "¿Qué material pedagógico podría usar hoy?",
+          ],
+        },
+        learner: {
+          welcomeTitle: "Hola, aprendiz 👋",
+          welcomeText: "Te ayudo a aprender árabe paso a paso con explicaciones sencillas, ejemplos prácticos y actividades adaptadas a tu nivel.",
+          chips: ["📘 Repasa una lección", "✍️ Haz un ejercicio", "📄 Entiende un material"],
+          chipQuestions: [
+            "¿Puedes explicarme esta lección de árabe de forma sencilla?",
+            "Hazme un ejercicio para practicar árabe.",
+            "Ayúdame a entender este material de clase.",
+          ],
+        },
+      },
+    },
+    it: {
+      brandTagline: "Assistente per le lezioni di arabo",
+      placeholder: "Scrivi la tua domanda qui...",
+      sendTitle: "Invia",
+      profiles: {
+        teacher: {
+          welcomeTitle: "Benvenuto, insegnante 👩‍🏫",
+          welcomeText: "Prepara le tue lezioni, trova idee per attività e accompagna gli studenti con un approccio più strutturato.",
+          chips: ["📘 Prepara una lezione", "✍️ Proponi un'attività", "📄 Consulta un supporto"],
+          chipQuestions: [
+            "Puoi aiutarmi a preparare una lezione di arabo per i miei studenti?",
+            "Proponi un'attività semplice per imparare le lettere arabe.",
+            "Quale supporto pedagogico potrei usare oggi?",
+          ],
+        },
+        learner: {
+          welcomeTitle: "Ciao, studente 👋",
+          welcomeText: "Ti aiuto a imparare l'arabo passo dopo passo con spiegazioni semplici, esempi pratici e attività adatte al tuo livello.",
+          chips: ["📘 Ripassa una lezione", "✍️ Fai un esercizio", "📄 Comprendi un supporto"],
+          chipQuestions: [
+            "Puoi spiegarmi questa lezione di arabo in modo semplice?",
+            "Fammi un esercizio per praticare l'arabo.",
+            "Aiutami a capire questo supporto di lezione.",
+          ],
+        },
+      },
+    },
+    de: {
+      brandTagline: "Assistent für Arabischkurse",
+      placeholder: "Schreibe deine Frage hier...",
+      sendTitle: "Senden",
+      profiles: {
+        teacher: {
+          welcomeTitle: "Willkommen, Lehrkraft 👩‍🏫",
+          welcomeText: "Bereite deine Unterrichtsstunden vor, finde Ideen für Aktivitäten und begleite deine Schüler mit einem strukturierten Ansatz.",
+          chips: ["📘 Bereite eine Stunde vor", "✍️ Schlage eine Aktivität vor", "📄 Prüfe ein Material"],
+          chipQuestions: [
+            "Kannst du mir helfen, eine Arabischstunde für meine Schüler vorzubereiten?",
+            "Schlage eine einfache Aktivität vor, um die arabischen Buchstaben zu lernen.",
+            "Welches pädagogische Material könnte ich heute nutzen?",
+          ],
+        },
+        learner: {
+          welcomeTitle: "Hallo, Lernender 👋",
+          welcomeText: "Ich helfe dir, Arabisch Schritt für Schritt zu lernen mit einfachen Erklärungen, praktischen Beispielen und passenden Übungen.",
+          chips: ["📘 Wiederhole eine Lektion", "✍️ Mache eine Übung", "📄 Verstehe ein Material"],
+          chipQuestions: [
+            "Kannst du mir diese Arabischlektion einfach erklären?",
+            "Mach mir eine Übung zum Üben von Arabisch.",
+            "Hilf mir, dieses Unterrichtsmaterial zu verstehen.",
+          ],
+        },
+      },
+    },
+    nl: {
+      brandTagline: "Assistent voor Arabische lessen",
+      placeholder: "Typ je vraag hier...",
+      sendTitle: "Verzenden",
+      profiles: {
+        teacher: {
+          welcomeTitle: "Welkom, docent 👩‍🏫",
+          welcomeText: "Bereid je lessen voor, vind ideeën voor activiteiten en begeleid je leerlingen met een meer gestructureerde aanpak.",
+          chips: ["📘 Bereid een les voor", "✍️ Stel een activiteit voor", "📄 Bekijk een document"],
+          chipQuestions: [
+            "Kun je me helpen een Arabische les voor mijn leerlingen voor te bereiden?",
+            "Stel een eenvoudige activiteit voor om Arabische letters te leren.",
+            "Welk pedagogisch materiaal zou ik vandaag kunnen gebruiken?",
+          ],
+        },
+        learner: {
+          welcomeTitle: "Hallo, leerling 👋",
+          welcomeText: "Ik help je Arabisch stap voor stap te leren met eenvoudige uitleg, praktische voorbeelden en oefeningen passend bij jouw niveau.",
+          chips: ["📘 Herhaal een les", "✍️ Maak een oefening", "📄 Begrijp een document"],
+          chipQuestions: [
+            "Kun je deze Arabische les eenvoudig uitleggen?",
+            "Maak een oefening om Arabisch te oefenen.",
+            "Help me dit lesmateriaal te begrijpen.",
+          ],
+        },
+      },
+    },
+    en: {
+      brandTagline: "Arabic language learning assistant",
+      placeholder: "Type your question here...",
+      sendTitle: "Send",
+      profiles: {
+        teacher: {
+          welcomeTitle: "Welcome, teacher 👩‍🏫",
+          welcomeText: "Prepare your lessons, find activity ideas and support your students with a more structured approach.",
+          chips: ["📘 Prepare a lesson", "✍️ Suggest an activity", "📄 Review a resource"],
+          chipQuestions: [
+            "Can you help me prepare an Arabic lesson for my students?",
+            "Suggest a simple activity to learn Arabic letters.",
+            "What teaching resource could I use today?",
+          ],
+        },
+        learner: {
+          welcomeTitle: "Hello, learner 👋",
+          welcomeText: "I help you learn Arabic step by step with simple explanations, practical examples and activities suited to your level.",
+          chips: ["📘 Review a lesson", "✍️ Do an exercise", "📄 Understand a resource"],
+          chipQuestions: [
+            "Can you explain this Arabic lesson in a simple way?",
+            "Give me an exercise to practice Arabic.",
+            "Help me understand this lesson resource.",
+          ],
+        },
+      },
+    },
+    ar: {
+      brandTagline: "مساعد دروس اللغة العربية",
+      placeholder: "اكتب سؤالك هنا...",
+      sendTitle: "إرسال",
+      profiles: {
+        teacher: {
+          welcomeTitle: "أهلاً بك، معلم 👩‍🏫",
+          welcomeText: "جهّز دروسك، وابحث عن أفكار الأنشطة، وادعم طلابك بمنهجية أكثر تنظيمًا.",
+          chips: ["📘 جهّز درسًا", "✍️ اقترح نشاطًا", "📄 راجع مصدرًا"],
+          chipQuestions: [
+            "هل تستطيع مساعدتي في إعداد درس عربي لطلابي؟",
+            "اقترح نشاطًا بسيطًا لتعلم الحروف العربية.",
+            "ما المصدر التعليمي الذي يمكنني استخدامه اليوم؟",
+          ],
+        },
+        learner: {
+          welcomeTitle: "أهلاً بك، متعلم 👋",
+          welcomeText: "سأساعدك على تعلم العربية خطوة بخطوة مع شروحات بسيطة وأمثلة عملية وأنشطة مناسبة لمستواك.",
+          chips: ["📘 راجع درسًا", "✍️ حل تمرينًا", "📄 افهم مصدرًا"],
+          chipQuestions: [
+            "هل يمكنك شرح هذا الدرس العربي بطريقة بسيطة؟",
+            "اعطني تمرينًا لممارسة العربية.",
+            "ساعدني على فهم هذا المصدر الدراسي.",
+          ],
+        },
+      },
+    },
+  };
+
+  let _apiBase = "";
+  let _topicsCache = null;
+  let _recommendContainerSelector = null;
+
+  // ---------- Centres d'interet ----------
+
+  function getInterests() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setInterests(ids) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+  }
+
+  function hasChosenInterests() {
+    return localStorage.getItem(STORAGE_KEY) !== null;
+  }
+
+  async function fetchTopics() {
+    if (_topicsCache) return _topicsCache;
+    const res = await fetch(`${_apiBase}/api/topics`);
+    const data = await res.json();
+    _topicsCache = data.topics; // [{id, label, emoji}, ...]
+    return _topicsCache;
+  }
+
+  // ---------- Langue / Profil / Niveau ----------
+
+  function getLanguageOptions() {
+    return LANGUAGE_OPTIONS;
+  }
+
+  function getLanguage() {
+    try {
+      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      return stored && LANGUAGE_TRANSLATIONS[stored] ? stored : "fr";
+    } catch (e) {
+      return "fr";
+    }
+  }
+
+  function setLanguage(code) {
+    const normalized = LANGUAGE_OPTIONS.some((o) => o.code === code) ? code : "fr";
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, normalized);
+    } catch (e) {
+      /* stockage indisponible : on garde la valeur en memoire seulement */
+    }
+    return normalized;
+  }
+
+  function getProfile() {
+    try {
+      const stored = localStorage.getItem(PROFILE_STORAGE_KEY);
+      return stored === "teacher" || stored === "learner" ? stored : "learner";
+    } catch (e) {
+      return "learner";
+    }
+  }
+
+  function hasChosenProfile() {
+    try {
+      return localStorage.getItem(PROFILE_STORAGE_KEY) !== null;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getUserName() {
+    try {
+      return localStorage.getItem(NAME_STORAGE_KEY) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function getUserCivility() {
+    try {
+      const stored = localStorage.getItem(CIVILITY_STORAGE_KEY);
+      return stored === "Mme" ? "Mme" : "M";
+    } catch (e) {
+      return "M";
+    }
+  }
+
+  function setUserIdentity(name, civility) {
+    try {
+      if (name) localStorage.setItem(NAME_STORAGE_KEY, name);
+      if (civility === "Mme" || civility === "M") localStorage.setItem(CIVILITY_STORAGE_KEY, civility);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function setProfile(profile) {
+    const normalized = profile === "teacher" ? "teacher" : "learner";
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, normalized);
+    } catch (e) {
+      /* stockage indisponible */
+    }
+    return normalized;
+  }
+
+  function getLevel() {
+    try {
+      const stored = localStorage.getItem(LEVEL_STORAGE_KEY);
+      return LEVEL_OPTIONS.some((o) => o.code === stored) ? stored : "intermediaire";
+    } catch (e) {
+      return "intermediaire";
+    }
+  }
+
+  function setLevel(level) {
+    const normalized = LEVEL_OPTIONS.some((o) => o.code === level) ? level : "intermediaire";
+    try {
+      localStorage.setItem(LEVEL_STORAGE_KEY, normalized);
+    } catch (e) {
+      /* stockage indisponible */
+    }
+    return normalized;
+  }
+
+  // Applique la langue/le profil/le niveau courants aux elements de la page
+  // qui existent deja dans index.html (tagline, placeholder, bouton envoyer,
+  // titre + texte de bienvenue, chips de suggestion).
+  function applyLanguageToPage(code) {
+    const normalized = setLanguage(code || getLanguage());
+    const translation = LANGUAGE_TRANSLATIONS[normalized] || LANGUAGE_TRANSLATIONS.fr;
+
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = normalized;
+
+      const tagline = document.querySelector(".brand-text .tagline");
+      if (tagline) tagline.textContent = translation.brandTagline;
+
+      const input = document.getElementById("input");
+      if (input) input.placeholder = translation.placeholder;
+
+      const sendBtn = document.getElementById("sendBtn");
+      if (sendBtn) sendBtn.title = translation.sendTitle;
+    }
+
+    applyProfileToPage(getProfile());
+    applyLevelToPage(getLevel());
+    return { code: normalized, translation };
+  }
+
+  function buildGreetingTitle(normalizedProfile, fallbackTitle) {
+    const name = getUserName();
+    if (!name) return fallbackTitle;
+    const lang = getLanguage();
+    const greetingWord = GREETING_WORDS[lang] || GREETING_WORDS.fr;
+    if (normalizedProfile === "teacher") {
+      const title = TEACHER_TITLE[lang] || TEACHER_TITLE.fr;
+      return `${greetingWord} ${title} ${name} 👩‍🏫`;
+    }
+    const civilityLabels = CIVILITY_LABELS[lang] || CIVILITY_LABELS.fr;
+    const civilityLabel = civilityLabels[getUserCivility()];
+    return `${greetingWord} ${civilityLabel} ${name} 👋`;
+  }
+
+  function applyProfileToPage(profile) {
+    const normalizedProfile = setProfile(profile || getProfile());
+    const currentLevel = getLevel();
+    const translation = LANGUAGE_TRANSLATIONS[getLanguage()] || LANGUAGE_TRANSLATIONS.fr;
+    const levelLabels = LEVEL_LABELS[getLanguage()] || LEVEL_LABELS.fr;
+    const profileContent = translation.profiles[normalizedProfile] || translation.profiles.learner;
+
+    if (typeof document !== "undefined") {
+      const welcomeTitle = document.getElementById("welcomeTitle");
+      if (welcomeTitle) welcomeTitle.textContent = buildGreetingTitle(normalizedProfile, profileContent.welcomeTitle);
+
+      const welcomeText = document.getElementById("welcomeText");
+      if (welcomeText) {
+        // Le niveau ne concerne que les apprenants (voir masquage de la
+        // section "Niveau" dans la modale pour le profil enseignant).
+        welcomeText.textContent = normalizedProfile === "teacher"
+          ? profileContent.welcomeText
+          : `${profileContent.welcomeText} ${levelLabels.title} : ${levelLabels[currentLevel]}.`;
+      }
+
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      chips.forEach((chip, index) => {
+        if (profileContent.chips[index]) chip.textContent = profileContent.chips[index];
+        if (profileContent.chipQuestions[index]) chip.dataset.q = profileContent.chipQuestions[index];
+      });
+    }
+
+    return { profile: normalizedProfile, content: profileContent };
+  }
+
+  function applyLevelToPage(level) {
+    const normalizedLevel = setLevel(level || getLevel());
+    // Le niveau s'affiche dans le texte de bienvenue, donc on redessine
+    // via applyProfileToPage (qui lit deja getLevel() a jour).
+    applyProfileToPage(getProfile());
+    return { level: normalizedLevel };
+  }
+
+  // Selecteurs autonomes (optionnels), pour un usage hors de la modale
+  // d'accueil si besoin plus tard.
+  function initLanguageSelector(options) {
+    const container = options && options.container ? document.querySelector(options.container) : null;
+    if (!container) return;
+    container.innerHTML = "";
+    const current = getLanguage();
+    LANGUAGE_OPTIONS.forEach((option) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m3a-lang-btn" + (option.code === current ? " active" : "");
+      btn.dataset.lang = option.code;
+      btn.innerHTML = `<span>${option.flag}</span><span>${option.label}</span>`;
+      btn.addEventListener("click", () => {
+        applyLanguageToPage(option.code);
+        container.querySelectorAll(".m3a-lang-btn").forEach((el) => {
+          el.classList.toggle("active", el.dataset.lang === option.code);
+        });
+        document.dispatchEvent(new CustomEvent("m3a:personalization-changed"));
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function initProfileSelector(options) {
+    const container = options && options.container ? document.querySelector(options.container) : null;
+    if (!container) return;
+    container.innerHTML = "";
+    const current = getProfile();
+    const labels = PROFILE_LABELS[getLanguage()] || PROFILE_LABELS.fr;
+    [
+      { code: "teacher", label: labels.teacher, icon: "👩‍🏫" },
+      { code: "learner", label: labels.learner, icon: "🎓" },
+    ].forEach((option) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m3a-profile-btn" + (option.code === current ? " active" : "");
+      btn.dataset.profile = option.code;
+      btn.innerHTML = `<span>${option.icon}</span><span>${option.label}</span>`;
+      btn.addEventListener("click", () => {
+        applyProfileToPage(option.code);
+        container.querySelectorAll(".m3a-profile-btn").forEach((el) => {
+          el.classList.toggle("active", el.dataset.profile === option.code);
+        });
+        document.dispatchEvent(new CustomEvent("m3a:personalization-changed"));
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function initLevelSelector(options) {
+    const container = options && options.container ? document.querySelector(options.container) : null;
+    if (!container) return;
+    container.innerHTML = "";
+    const current = getLevel();
+    const labels = LEVEL_LABELS[getLanguage()] || LEVEL_LABELS.fr;
+    LEVEL_OPTIONS.forEach((option) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m3a-profile-btn" + (option.code === current ? " active" : "");
+      btn.dataset.level = option.code;
+      btn.innerHTML = `<span>${option.icon}</span><span>${labels[option.code]}</span>`;
+      btn.addEventListener("click", () => {
+        applyLevelToPage(option.code);
+        container.querySelectorAll(".m3a-profile-btn").forEach((el) => {
+          el.classList.toggle("active", el.dataset.level === option.code);
+        });
+        document.dispatchEvent(new CustomEvent("m3a:personalization-changed"));
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  // ---------- Modale d'accueil (langue + profil + niveau + centres d'interet) ----------
+
+  function injectStyles() {
+    if (document.getElementById("mo3allim-personalization-styles")) return;
+    const style = document.createElement("style");
+    style.id = "mo3allim-personalization-styles";
+    style.textContent = `
+      .m3a-overlay {
+        position: fixed; inset: 0; z-index: 9999;
+        background: rgba(26, 26, 46, 0.55);
+        backdrop-filter: blur(6px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 20px;
+        opacity: 0; transition: opacity 0.2s ease;
+      }
+      .m3a-overlay.m3a-visible { opacity: 1; }
+      .m3a-modal {
+        background: var(--bg-white, #fff);
+        border-radius: var(--radius-lg, 20px);
+        box-shadow: var(--shadow-lg, 0 16px 48px rgba(0,0,0,0.2));
+        max-width: 460px; width: 100%;
+        max-height: 88vh; overflow-y: auto;
+        padding: 28px 26px 24px;
+        font-family: 'Nunito', inherit;
+        color: var(--text-dark, #1A1A2E);
+        transform: scale(0.95) translateY(8px);
+        transition: transform 0.2s ease;
+      }
+      .m3a-overlay.m3a-visible .m3a-modal { transform: scale(1) translateY(0); }
+      .m3a-modal-icon { font-size: 30px; margin-bottom: 6px; }
+      .m3a-modal-icon--mascot { display: flex; }
+      .m3a-mascot-icon-img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
+      .m3a-modal h3 {
+        font-family: 'Outfit', inherit; font-weight: 800;
+        margin: 0 0 4px; font-size: 1.25em;
+        color: var(--text-dark, #1A1A2E);
+      }
+      .m3a-modal p.m3a-sub {
+        margin: 0 0 16px; opacity: 0.75; font-size: 0.92em; line-height: 1.4;
+      }
+      .m3a-section-label {
+        font-size: 0.78em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+        opacity: 0.55; margin: 14px 0 8px;
+      }
+      .m3a-section-label:first-of-type { margin-top: 0; }
+      .m3a-lang-grid, .m3a-profile-grid, .m3a-level-grid, .m3a-chip-grid {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;
+      }
+      .m3a-chip-grid { margin-bottom: 18px; }
+      .m3a-lang-btn, .m3a-profile-btn {
+        border: 1.5px solid var(--border, rgba(0,0,0,0.12));
+        border-radius: 999px;
+        padding: 7px 13px;
+        cursor: pointer;
+        background: transparent;
+        font-size: 0.86em;
+        font-weight: 700;
+        display: flex; align-items: center; gap: 6px;
+        transition: all 0.15s ease;
+        color: var(--text-medium, #4A4A68);
+      }
+      .m3a-lang-btn:hover, .m3a-profile-btn:hover { border-color: var(--primary, #0F6657); color: var(--primary, #0F6657); }
+      .m3a-lang-btn.active, .m3a-profile-btn.active {
+        background: linear-gradient(135deg, var(--primary, #0F6657), var(--primary-light, #14A089));
+        color: white;
+        border-color: transparent;
+      }
+      .m3a-chip {
+        border: 1.5px solid var(--border, rgba(0,0,0,0.12));
+        border-radius: 999px;
+        padding: 8px 14px;
+        cursor: pointer;
+        background: transparent;
+        font-size: 0.9em;
+        font-weight: 600;
+        transition: all 0.15s ease;
+        user-select: none;
+        color: var(--text-medium, #4A4A68);
+      }
+      .m3a-chip:hover { border-color: var(--primary, #0F6657); color: var(--primary, #0F6657); }
+      .m3a-chip.m3a-selected {
+        background: linear-gradient(135deg, var(--primary, #0F6657), var(--primary-light, #14A089));
+        color: white;
+        border-color: transparent;
+      }
+      .m3a-modal-actions { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+      .m3a-modal button.m3a-save {
+        border: none;
+        border-radius: 100px;
+        padding: 11px 22px;
+        background: linear-gradient(135deg, var(--primary, #0F6657), var(--primary-light, #14A089));
+        color: white;
+        cursor: pointer;
+        font-size: 0.95em;
+        font-weight: 700;
+        transition: opacity 0.15s ease;
+      }
+      .m3a-modal button.m3a-save:disabled { opacity: 0.45; cursor: default; }
+      .m3a-skip {
+        background: none; border: none; opacity: 0.65; cursor: pointer;
+        font-size: 0.88em; text-decoration: underline; color: var(--text-medium, #4A4A68);
+      }
+      .m3a-recommend-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+      .m3a-recommend-title { font-size: 0.85em; font-weight: 700; opacity: 0.7; margin-bottom: 2px; }
+      .m3a-recommend-item {
+        border: 1px solid var(--border, rgba(0,0,0,0.1));
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 0.88em;
+        display: flex; flex-direction: column; gap: 2px;
+      }
+      .m3a-recommend-item b { font-weight: 700; }
+      .m3a-recommend-item .m3a-recommend-topics { opacity: 0.65; }
+      .m3a-recommend-item .m3a-recommend-reason { opacity: 0.55; font-size: 0.92em; font-style: italic; }
+      @media (max-width: 480px) {
+        .m3a-modal { padding: 22px 18px 18px; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function closeModal(overlay) {
+    overlay.classList.remove("m3a-visible");
+    setTimeout(() => overlay.remove(), 200);
+  }
+
+  function renderPickerButtons(container, options, currentCode, getBtnLabel, dataAttr, onPick) {
+    container.innerHTML = "";
+    options.forEach((option) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = option.code === currentCode;
+      btn.className = "m3a-lang-btn" + (isActive ? " active" : "");
+      btn.dataset[dataAttr] = option.code;
+      btn.innerHTML = getBtnLabel(option);
+      btn.addEventListener("click", () => {
+        onPick(option.code);
+        container.querySelectorAll("button").forEach((el) => {
+          el.classList.toggle("active", el.dataset[dataAttr] === option.code);
+        });
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  async function showOnboardingModal() {
+    injectStyles();
+    const topics = await fetchTopics();
+    const selected = new Set(getInterests());
+
+    // Evite d'empiler plusieurs modales si on l'ouvre deux fois vite.
+    const existing = document.querySelector(".m3a-overlay");
+    if (existing) existing.remove();
+
+    const isTeacher = getProfile() === "teacher";
+    const subtitle = isTeacher
+      ? "Choisis ta langue : Mo3allimAI adaptera ses réponses pour t'aider à préparer tes cours d'arabe et de culture marocaine."
+      : "Choisis ta langue, ton niveau et quelques centres d'intérêt : le chatbot adaptera ses réponses et ses exemples pour apprendre l'arabe et la culture marocaine de façon plus ludique.";
+
+    const overlay = document.createElement("div");
+    overlay.className = "m3a-overlay";
+    overlay.innerHTML = `
+      <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Personnalisation de l'apprentissage">
+        <div class="m3a-modal-icon m3a-modal-icon--mascot"><img src="/static/assets/mascot-mo3allimai.png" alt="Mo3allimAI" class="m3a-mascot-icon-img"></div>
+        <h3>Personnalise ton apprentissage 🎯</h3>
+        <p class="m3a-sub">${subtitle}</p>
+
+        <div class="m3a-section-label">Langue</div>
+        <div class="m3a-lang-grid" data-role="lang"></div>
+
+        <div data-role="level-section">
+          <div class="m3a-section-label">Niveau</div>
+          <div class="m3a-level-grid" data-role="level"></div>
+        </div>
+
+        <div data-role="interests-section">
+          <div class="m3a-section-label">Centres d'intérêt</div>
+          <div class="m3a-chip-grid" data-role="chips"></div>
+        </div>
+
+        <div class="m3a-modal-actions">
+          <button class="m3a-save" disabled>Enregistrer</button>
+          <button class="m3a-skip">Passer pour l'instant</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add("m3a-visible"));
+
+    // Langue
+    const langGrid = overlay.querySelector('[data-role="lang"]');
+    renderPickerButtons(
+      langGrid, LANGUAGE_OPTIONS, getLanguage(),
+      (o) => `<span>${o.flag}</span><span>${o.label}</span>`,
+      "lang",
+      (code) => applyLanguageToPage(code)
+    );
+
+    // Le profil (enseignant/apprenant) est fixe des l'inscription sur le
+    // site : on ne le redemande plus jamais dans le chatbot. Le niveau et
+    // les centres d'interet ne concernent que les apprenants, donc on les
+    // masque entierement pour un profil enseignant.
+    const levelSection = overlay.querySelector('[data-role="level-section"]');
+    const interestsSection = overlay.querySelector('[data-role="interests-section"]');
+    if (isTeacher) {
+      if (levelSection) levelSection.style.display = "none";
+      if (interestsSection) interestsSection.style.display = "none";
+    }
+
+    // Niveau
+    const levelGrid = overlay.querySelector('[data-role="level"]');
+    const levelLabels = LEVEL_LABELS[getLanguage()] || LEVEL_LABELS.fr;
+    renderPickerButtons(
+      levelGrid, LEVEL_OPTIONS, getLevel(),
+      (o) => `<span>${o.icon}</span><span>${levelLabels[o.code]}</span>`,
+      "level",
+      (code) => applyLevelToPage(code)
+    );
+
+    // Centres d'interet
+    const grid = overlay.querySelector('[data-role="chips"]');
+    const saveBtn = overlay.querySelector(".m3a-save");
+    topics.forEach((t) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "m3a-chip" + (selected.has(t.id) ? " m3a-selected" : "");
+      chip.textContent = `${t.emoji} ${t.label}`;
+      chip.dataset.id = t.id;
+      chip.addEventListener("click", () => {
+        chip.classList.toggle("m3a-selected");
+        saveBtn.disabled = grid.querySelectorAll(".m3a-selected").length === 0;
+      });
+      grid.appendChild(chip);
+    });
+    saveBtn.disabled = isTeacher ? false : selected.size === 0;
+
+    saveBtn.addEventListener("click", () => {
+      const ids = Array.from(grid.querySelectorAll(".m3a-selected")).map((el) => el.dataset.id);
+      setInterests(ids);
+      closeModal(overlay);
+      document.dispatchEvent(new CustomEvent("m3a:interests-saved", { detail: ids }));
+      document.dispatchEvent(new CustomEvent("m3a:personalization-changed"));
+
+      showConfirmationPopup();
+    });
+
+    overlay.querySelector(".m3a-skip").addEventListener("click", () => {
+      setInterests(getInterests()); // marque "deja repondu" sans changer la selection existante
+      closeModal(overlay);
+      document.dispatchEvent(new CustomEvent("m3a:personalization-changed"));
+    });
+
+    // Clic sur le fond = "passer pour l'instant" (on ne force pas l'utilisateur).
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) {
+        setInterests(getInterests());
+        closeModal(overlay);
+        document.dispatchEvent(new CustomEvent("m3a:personalization-changed"));
+      }
+    });
+  }
+
+  async function renderRecommendations(container) {
+    if (!container) return;
+    // On ne rend rien — la recommandation (et l'affichage des references
+    // de documents qu'elle impliquait) est supprimee, comme dans la
+    // version de reference.
+    container.innerHTML = "";
+  }
+
+  function readProfileFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const p = params.get("profile");
+      return p === "teacher" || p === "learner" ? p : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readIdentityFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return { name: params.get("name") || "", civility: params.get("civility") || "" };
+    } catch (e) {
+      return { name: "", civility: "" };
+    }
+  }
+
+  function showRegistrationRequiredGate() {
+    injectStyles();
+    const overlay = document.createElement("div");
+    overlay.className = "m3a-overlay m3a-visible";
+    overlay.innerHTML = `
+      <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Inscription requise">
+        <div class="m3a-modal-icon">🔒</div>
+        <h3>Inscription requise</h3>
+        <p class="m3a-sub">Pour discuter avec Mo3allimAI, inscris-toi d'abord et choisis ton profil (apprenant ou enseignant) depuis le site.</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  function openSettings() {
+    showOnboardingModal();
+  }
+
+  function init(options) {
+    options = options || {};
+    _apiBase = options.apiBase || "";
+    _recommendContainerSelector = options.recommendContainer || null;
+
+    // Le profil (enseignant/apprenant) est choisi une seule fois, lors de
+    // l'inscription sur le site, et transmis ici via ?profile=... dans
+    // l'URL. On ne le redemande plus jamais dans le chatbot.
+    const urlProfile = readProfileFromUrl();
+    if (urlProfile) setProfile(urlProfile);
+
+    // Nom/civilite transmis par le site (pour l'accueil personnalise
+    // "Bonjour Monsieur/Madame [Nom]" / "Bonjour Professeur [Nom]").
+    const { name: urlName, civility: urlCivility } = readIdentityFromUrl();
+    if (urlName) setUserIdentity(urlName, urlCivility);
+
+    if (!hasChosenProfile()) {
+      // Ouverture directe du chatbot sans etre passe par l'inscription :
+      // on bloque l'acces au chat plutot que de redemander le profil ici.
+      showRegistrationRequiredGate();
+      return;
+    }
+
+    // Applique langue/profil/niveau (et le nom si connu) a la page de
+    // bienvenue, meme si la modale ne s'affiche pas.
+    applyProfileToPage(getProfile());
+    applyLanguageToPage(getLanguage());
+
+    if (!hasChosenInterests()) {
+      showOnboardingModal();
+    }
+
+    if (_recommendContainerSelector) {
+      renderRecommendations(document.querySelector(_recommendContainerSelector));
+    }
+  }
+
+  function showConfirmationPopup() {
+    injectStyles();
+
+    const overlay = document.createElement("div");
+    overlay.className = "m3a-overlay";
+    overlay.innerHTML = `
+      <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Préférences enregistrées">
+        <div class="m3a-modal-icon">✨</div>
+        <h3>Parfait !</h3>
+        <p class="m3a-sub">Tes préférences sont enregistrées. Mo3allimAI adaptera désormais ses réponses et ses exemples pour rendre l'apprentissage encore plus ludique et personnalisé. Bonne chance ! 🦉</p>
+        <div class="m3a-modal-actions">
+          <button class="m3a-save" style="width: 100%;">Commencer</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add("m3a-visible"));
+
+    const closeBtn = overlay.querySelector(".m3a-save");
+    closeBtn.addEventListener("click", () => closeModal(overlay));
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal(overlay);
+    });
+  }
+
+  global.Mo3allimPersonalization = {
+    init,
+    getInterests,
+    setInterests,
+    hasChosenInterests,
+    openSettings,
+    renderRecommendations,
+    getLanguageOptions,
+    getLanguage,
+    setLanguage,
+    applyLanguageToPage,
+    initLanguageSelector,
+    getProfile,
+    setProfile,
+    hasChosenProfile,
+    applyProfileToPage,
+    initProfileSelector,
+    getLevel,
+    setLevel,
+    applyLevelToPage,
+    initLevelSelector,
+  };
+})(window);

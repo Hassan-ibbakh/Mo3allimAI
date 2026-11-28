@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mo3allimAI — Assistant des cours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --primary: #0F6657; --primary-light: #14A089; --primary-dark: #0B4A40;
+    --secondary: #3A0CA3; --accent: #F72585;
+    --bg-cream: #FFF8F0; --bg-white: #FFFFFF; --bg-warm: #FEF3E2;
+    --text-dark: #1A1A2E; --text-medium: #4A4A68; --text-light: #8B8BA7;
+    --border: #E8E8F0;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+    --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px;
+    --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    --morocco-green: #006233; --morocco-gold: #C9A227; --zellige-blue: #1B6B93;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:'Nunito',sans-serif; color:var(--text-dark);
+    background: var(--bg-cream);
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  h1,h2,h3 { font-family:'Outfit',sans-serif; font-weight:800; }
+  body::before { content:''; display:block; height:4px; width:100%;
+    background: linear-gradient(90deg, var(--morocco-green) 0 33%, var(--morocco-gold) 33% 66%, var(--primary-dark) 66% 100%); }
+
+  /* ---------- HEADER ---------- */
+  .topbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(16px);
+    border-bottom:1px solid var(--border); padding:14px 24px; box-shadow:var(--shadow-sm); }
+  .topbar-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand-icon { width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:var(--shadow-sm); flex-shrink:0; }
+  .brand-text { line-height:1.15; }
+  .brand-text .name { font-family:'Outfit',sans-serif; font-weight:800; font-size:19px; color:var(--text-dark); }
+  .brand-text .name span { color:var(--primary); }
+  .brand-text .tagline { font-size:12.5px; color:var(--text-light); font-weight:600; }
+  .status-pill { display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--text-medium);
+    background:var(--bg-warm); padding:7px 14px; border-radius:100px; white-space:nowrap; }
+  .status-dot { width:8px; height:8px; border-radius:50%; background:var(--text-light); }
+  .status-dot.ok { background:#2DC653; box-shadow:0 0 0 3px rgba(45,198,83,0.2); }
+  .status-dot.err { background:var(--accent); box-shadow:0 0 0 3px rgba(247,37,133,0.2); }
+
+  /* ---------- CHAT AREA ---------- */
+  .chat-wrap { flex:1; width:100%; max-width:900px; margin:0 auto; padding:24px; display:flex; flex-direction:column; min-height:0; }
+  .chat-card { flex:1; background:var(--bg-white); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+    border:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; min-height:0; }
+
+  .messages { flex:1; overflow-y:auto; padding:28px; display:flex; flex-direction:column; gap:18px; }
+  .messages::-webkit-scrollbar { width:8px; }
+  .messages::-webkit-scrollbar-thumb { background:var(--border); border-radius:8px; }
+
+  .welcome { text-align:center; padding:20px 10px 8px; }
+  .welcome-owl { width:76px; height:76px; margin:0 auto 16px; border-radius:50%;
+    background:linear-gradient(135deg,#FFF8F0,#FFECD2); display:flex; align-items:center; justify-content:center;
+    font-size:38px; box-shadow:var(--shadow-md); border:3px solid white; animation: bobbing 2.5s ease-in-out infinite; }
+  @keyframes bobbing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .welcome h2 { font-size:22px; margin-bottom:8px; }
+  .welcome p { color:var(--text-medium); font-size:15px; max-width:440px; margin:0 auto 22px; line-height:1.6; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .chip { background:var(--bg-warm); border:1px solid var(--border); color:var(--text-medium); font-weight:700;
+    font-size:13.5px; padding:10px 16px; border-radius:100px; cursor:pointer; transition:var(--transition); font-family:'Nunito',sans-serif; }
+  .chip:hover { background:var(--primary); color:white; border-color:var(--primary); transform:translateY(-2px); }
+
+  .msg { display:flex; gap:10px; max-width:82%; animation:fadeIn 0.25s ease-out; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  .msg.user { align-self:flex-end; flex-direction:row-reverse; }
+  .msg-avatar { width:34px; height:34px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:16px; }
+  .msg.bot .msg-avatar { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:white; animation: avatarPulse 1.5s ease-in-out infinite; }
+  .msg.user .msg-avatar { background:var(--bg-warm); color:var(--text-medium); }
+  @keyframes avatarPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .mascot-icon { width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; }
+  
+  .bubble { padding:13px 17px; border-radius:var(--radius-md); font-size:15px; line-height:1.65; white-space:pre-wrap; word-wrap:break-word; }
+  .msg.bot .bubble { background:var(--bg-cream); color:var(--text-dark); border:1px solid var(--border); border-top-left-radius:6px; }
+  .msg.user .bubble { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:white; border-top-right-radius:6px; }
+
+  .bubble-actions { display:flex; gap:8px; margin-top:8px; }
+  .bubble-action-btn { width:32px; height:32px; border-radius:50%; border:none; background:var(--bg-warm); color:var(--primary);
+    cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; transition:var(--transition); }
+  .bubble-action-btn:hover { background:var(--primary); color:white; transform:scale(1.1); }
+  .bubble-action-btn:disabled { opacity:0.35; cursor:default; pointer-events:none; }
+  /* Les actions (crayon, lecture audio...) sont sous la bulle, donc sur le
+     fond blanc de la carte de chat -- meme pour un message utilisateur.
+     On garde le meme style que pour le bot (fond chaud + icone primaire)
+     au lieu d'un blanc-sur-blanc invisible. */
+
+  /* ---------- MODIFICATION D'UN MESSAGE ---------- */
+  .edit-textarea { width:100%; min-width:240px; resize:vertical; border:none; outline:none; background:rgba(255,255,255,0.15);
+    color:inherit; font-family:'Nunito',sans-serif; font-size:15px; line-height:1.65; border-radius:10px; padding:8px 10px; }
+  .msg.bot .edit-textarea { background:white; border:1px solid var(--border); }
+
+  .sources { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .source-pill { font-size:11.5px; font-weight:700; color:var(--primary); background:rgba(15,102,87,0.08);
+    padding:5px 10px; border-radius:100px; display:flex; align-items:center; gap:5px; }
+
+  .typing { display:flex; gap:4px; padding:4px 2px; }
+  .typing span { width:7px; height:7px; border-radius:50%; background:var(--text-light); animation:bounce 1.2s infinite ease-in-out; }
+  .typing span:nth-child(2){animation-delay:0.15s;} .typing span:nth-child(3){animation-delay:0.3s;}
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0); opacity:0.5;} 30%{transform:translateY(-6px); opacity:1;} }
+
+  /* ---------- INPUT ---------- */
+  .input-bar { border-top:1px solid var(--border); padding:16px 20px; display:flex; gap:12px; align-items:flex-end; background:var(--bg-white); }
+  .input-group { flex:1; display:flex; flex-direction:column; }
+  .input-bar textarea { resize:none; border:2px solid var(--border); border-radius:var(--radius-sm); padding:12px 16px;
+    font-family:'Nunito',sans-serif; font-size:15px; max-height:120px; outline:none; transition:var(--transition); }
+  .input-bar textarea:focus { border-color:var(--primary); }
+  
+  .input-actions { display:flex; gap:8px; }
+  
+  .send-btn { width:46px; height:46px; border-radius:14px; border:none; background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:white; font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 14px rgba(15,102,87,0.35);
+    transition:var(--transition); }
+  .send-btn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(15,102,87,0.45); }
+  .send-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+  /* ---------- FOOTER ---------- */
+  .credits { text-align:center; padding:14px 24px 26px; font-size:12.5px; color:var(--text-light); font-weight:600; }
+  .credits strong { color:var(--text-medium); }
+
+  @media (max-width:640px){
+    .chat-wrap{ padding:12px; }
+    .msg{ max-width:92%; }
+    .brand-text .tagline{ display:none; }
+  }
+  /* ---------- MENU COMPTE (hamburger) ---------- */
+  .m3a-account-overlay {
+    position:fixed; inset:0; background:rgba(20,20,30,0.35); backdrop-filter:blur(2px);
+    display:flex; align-items:flex-start; justify-content:flex-end;
+    z-index:1000; opacity:0; transition: opacity 0.2s ease; padding: 78px 20px 0 0;
+  }
+  .m3a-account-overlay.m3a-visible { opacity:1; }
+  .m3a-account-panel {
+    background:var(--bg-white); border-radius:var(--radius-md); box-shadow:var(--shadow-lg);
+    width:min(320px, 92vw); padding:20px; transform:translateY(-8px); opacity:0;
+    transition: all 0.2s ease;
+  }
+  .m3a-account-overlay.m3a-visible .m3a-account-panel { transform:translateY(0); opacity:1; }
+  .m3a-account-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .m3a-account-avatar {
+    width:44px; height:44px; border-radius:50%; background:var(--bg-warm);
+    display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+  }
+  .m3a-account-name { font-weight:800; font-family:'Outfit',sans-serif; color:var(--text-dark); }
+  .m3a-account-sub { font-size:0.85em; color:var(--text-light); }
+  .m3a-account-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 0; border-top:1px solid var(--border); font-size:0.92em; color:var(--text-medium);
+  }
+  .m3a-account-row b { color:var(--text-dark); }
+  .m3a-account-note { font-size:0.8em; color:var(--text-light); margin:12px 0 16px; line-height:1.4; }
+  .m3a-account-btn {
+    width:100%; border:1.5px solid var(--border); border-radius:12px; padding:10px 14px;
+    font-weight:700; font-size:0.9em; cursor:pointer; background:transparent; color:var(--text-medium);
+    display:flex; align-items:center; gap:10px; margin-top:8px; transition:var(--transition);
+    font-family:'Nunito',sans-serif;
+  }
+  .m3a-account-btn--neutral:hover { border-color:var(--primary); color:var(--primary); }
+  .m3a-account-btn--danger { color:#C0392B; border-color:rgba(192,57,43,0.25); }
+  .m3a-account-btn--danger:hover { background:rgba(192,57,43,0.08); border-color:#C0392B; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon"><img src="/static/assets/mascot-mo3allimai.png" alt="Mo3allimAI" class="mascot-icon"></div>
+      <div class="brand-text">
+        <div class="name">Mo3allim<span>AI</span></div>
+        <div class="tagline">Assistant des cours d'arabe</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button id="accountMenuBtn" title="Mon compte" style="background:none; border:none; cursor:pointer; color:var(--text-light); font-size:15px; padding:6px;">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <button id="interestsBtn" title="Mes centres d'intérêt" style="background:none; border:none; cursor:pointer; color:var(--text-light); font-size:15px; padding:6px;">
+        <i class="fa-solid fa-sliders"></i>
+      </button>
+      <button id="newConvBtn" title="Nouvelle discussion" style="background:none; border:none; cursor:pointer; color:var(--text-light); font-size:15px; padding:6px;">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <div class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">Connexion...</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="chat-wrap">
+  <div class="chat-card">
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-owl"><img src="/static/assets/mascot-mo3allimai.png" alt="Mo3allimAI" class="mascot-icon"></div>
+        <h2 id="welcomeTitle">Marhaba ! 👋</h2>
+        <p id="welcomeText">Je suis l'assistant Mo3allimAI. Pose-moi une question sur les cours et supports d'arabe disponibles, je réponds en m'appuyant sur ces documents.</p>
+        <div class="chips">
+          <button class="chip" data-q="Peux-tu me résumer le guide pédagogique du CE1 ?">📘 Résume le guide CE1</button>
+          <button class="chip" data-q="Quelles activités proposer pour apprendre les lettres arabes ?">✍️ Activités lettres arabes</button>
+          <button class="chip" data-q="Que contient le livret d'accueil du CEA ?">📄 Livret d'accueil CEA</button>
+        </div>
+        <div id="m3aRecommend" style="margin-top:14px;"></div>
+        <div id="progressSummary" style="margin-top:14px; display:none; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--bg-warm); text-align:left;"></div>
+      </div>
+    </div>
+    <div class="input-bar">
+      <div class="input-group">
+        <textarea id="input" rows="1" placeholder="Écris ta question ici..."></textarea>
+      </div>
+      <div class="input-actions">
+        <button class="send-btn" id="sendBtn" title="Envoyer">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="credits">Projet réalisé par <strong>Kouma Lassana</strong>, <strong>Noura Latifi</strong> &amp; <strong>Laafar Othman</strong> — Mo3allimAI</div>
+</div>
+
+<!-- Hidden audio element for TTS playback -->
+<audio id="audioPlayer"></audio>
+
+<script src="/static/personalization.js"></script>
+<script>
+// Base de l'API : a adapter lors de l'integration finale dans la plateforme.
+const API_BASE = '';
+
+const messagesEl = document.getElementById('messages');
+const welcomeEl = document.getElementById('welcome');
+const inputEl = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+const statusDot = document.getElementById('statusDot');
+const statusText = document.getElementById('statusText');
+const audioPlayer = document.getElementById('audioPlayer');
+const newConvBtn = document.getElementById('newConvBtn');
+newConvBtn.addEventListener('click', startNewConversation);
+
+const interestsBtn = document.getElementById('interestsBtn');
+if (interestsBtn && window.Mo3allimPersonalization) {
+  interestsBtn.addEventListener('click', () => Mo3allimPersonalization.openSettings());
+}
+
+// --- Menu hamburger : profil du compte, langue, deconnexion, suppression ---
+const LANGUAGE_LABELS = { fr: 'Français', es: 'Español', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', en: 'English' };
+const PROFILE_LABELS = { teacher: 'Enseignant', learner: 'Apprenant' };
+const CIVILITY_LABELS = { M: 'Monsieur', Mme: 'Madame' };
+
+function closeAccountMenu() {
+  const overlay = document.querySelector('.m3a-account-overlay');
+  if (overlay) overlay.remove();
+}
+
+function openAccountMenu() {
+  if (!window.Mo3allimPersonalization) return;
+  closeAccountMenu();
+
+  const name = Mo3allimPersonalization.getUserName ? Mo3allimPersonalization.getUserName() : '';
+  const civility = Mo3allimPersonalization.getUserCivility ? Mo3allimPersonalization.getUserCivility() : 'M';
+  const profile = Mo3allimPersonalization.getProfile();
+  const language = Mo3allimPersonalization.getLanguage();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'm3a-account-overlay';
+  overlay.innerHTML = `
+    <div class="m3a-account-panel" role="dialog" aria-modal="true" aria-label="Mon compte">
+      <div class="m3a-account-header">
+        <div class="m3a-account-avatar">${profile === 'teacher' ? '👩‍🏫' : '🎓'}</div>
+        <div>
+          <div class="m3a-account-name">${civility === 'Mme' ? CIVILITY_LABELS.Mme : CIVILITY_LABELS.M}${name ? ' ' + name : ''}</div>
+          <div class="m3a-account-sub">${PROFILE_LABELS[profile] || 'Apprenant'}</div>
+        </div>
+      </div>
+      <div class="m3a-account-row"><span>Langue</span><b>${LANGUAGE_LABELS[language] || language}</b></div>
+      <div class="m3a-account-row"><span>Profil</span><b>${PROFILE_LABELS[profile] || 'Apprenant'}</b></div>
+      <div class="m3a-account-note">Le profil est définitif pour ce compte. Pour en changer, déconnecte-toi et crée un nouveau compte, ou supprime ce compte.</div>
+      <button class="m3a-account-btn m3a-account-btn--neutral" id="accountLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
+      <button class="m3a-account-btn m3a-account-btn--danger" id="accountDeleteBtn"><i class="fa-solid fa-trash"></i> Supprimer le compte</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => overlay.classList.add('m3a-visible'));
+
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeAccountMenu(); });
+
+  overlay.querySelector('#accountLogoutBtn').addEventListener('click', () => {
+    // La page du chatbot est chargee dans un iframe par l'application
+    // principale (React) : les comptes vivent dans le localStorage de
+    // CETTE application, sur un autre domaine. On ne peut donc pas les
+    // manipuler directement d'ici (origines differentes) -- on demande a
+    // la page parente de s'en charger via postMessage.
+    window.parent.postMessage({ type: 'mo3allimai:logout' }, '*');
+    closeAccountMenu();
+  });
+
+  overlay.querySelector('#accountDeleteBtn').addEventListener('click', () => {
+    if (!window.confirm('Supprimer définitivement ce compte ? Cette action est irréversible et te ramènera à l\'inscription.')) return;
+    window.parent.postMessage({ type: 'mo3allimai:delete_account' }, '*');
+    closeAccountMenu();
+  });
+}
+
+const accountMenuBtn = document.getElementById('accountMenuBtn');
+if (accountMenuBtn) {
+  accountMenuBtn.addEventListener('click', openAccountMenu);
+}
+// La lecture du profil transmis par le site (?profile=teacher|learner) et
+// le blocage si aucun profil n'a jamais ete choisi sont geres directement
+// par Mo3allimPersonalization.init() ci-dessous.
+
+if (window.Mo3allimPersonalization) {
+  Mo3allimPersonalization.init({
+    apiBase: API_BASE,
+    recommendContainer: '#m3aRecommend',
+  });
+  document.addEventListener('m3a:interests-saved', () => {
+    Mo3allimPersonalization.renderRecommendations(document.querySelector('#m3aRecommend'));
+  });
+  document.addEventListener('m3a:personalization-changed', () => {
+    Mo3allimPersonalization.renderRecommendations(document.querySelector('#m3aRecommend'));
+  });
+}
+
+// **HISTORIQUE COMPLET** : on stocke TOUS les messages (user ET assistant)
+let fullHistory = [];
+let isStreaming = false;
+
+// **PERSISTANCE DE LA CONVERSATION** : sessionStorage survit a un rechargement
+// de page (F5, navigation, iframe qui se recharge...) tant que l'onglet reste
+// ouvert. Sans ca, un simple refresh faisait perdre tout le fil de discussion
+// alors qu'on etait censes etre "dans la meme conversation".
+const HISTORY_STORAGE_KEY = 'mo3allimai_chat_history';
+
+// **RESET SI CHANGEMENT DE PROFIL** : si l'utilisateur revient sur le
+// chatbot avec un profil different de celui de la derniere conversation
+// (ex: il discutait en tant qu'apprenant, puis revient en tant
+// qu'enseignant), l'ancien historique n'a plus de sens ici : on l'efface.
+const ACTIVE_PROFILE_KEY = 'mo3allimai_active_chat_profile';
+if (window.Mo3allimPersonalization) {
+  const currentProfile = Mo3allimPersonalization.getProfile();
+  let lastProfile = null;
+  try { lastProfile = localStorage.getItem(ACTIVE_PROFILE_KEY); } catch (e) { /* ignore */ }
+  if (lastProfile && lastProfile !== currentProfile) {
+    try { sessionStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) { /* ignore */ }
+  }
+  try { localStorage.setItem(ACTIVE_PROFILE_KEY, currentProfile); } catch (e) { /* ignore */ }
+}
+
+function saveHistory() {
+  try {
+    sessionStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(fullHistory));
+  } catch (e) {
+    console.warn('Impossible de sauvegarder l\'historique :', e);
+  }
+}
+
+function restoreHistory() {
+  let saved;
+  try {
+    saved = sessionStorage.getItem(HISTORY_STORAGE_KEY);
+  } catch (e) {
+    return;
+  }
+  if (!saved) return;
+  try {
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed) || parsed.length === 0) return;
+    fullHistory = parsed;
+    parsed.forEach((m, idx) => {
+      const el = addMessage(m.role === 'user' ? 'user' : 'bot', m.content, idx);
+      if (m.role === 'assistant') {
+        const actionsEl = el.querySelector('[data-actions]');
+        actionsEl.innerHTML = ttsButtonsHTML();
+        wireTTSButtons(actionsEl, m.content);
+      }
+    });
+    updateProgressSummary();
+  } catch (e) {
+    console.warn('Historique sauvegardé illisible, on repart à zéro :', e);
+    try { sessionStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e2) {}
+  }
+}
+
+function startNewConversation() {
+  fullHistory = [];
+  try { sessionStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {}
+  messagesEl.querySelectorAll('.msg').forEach(m => m.remove());
+  welcomeEl.style.display = '';
+  updateProgressSummary();
+}
+
+function checkHealth() {
+  fetch(API_BASE + '/api/health').then(r => r.json()).then(d => {
+    if (d.ollama_reachable) {
+      statusDot.className = 'status-dot ok';
+      statusText.textContent = d.indexed_chunks + ' extraits indexés';
+    } else {
+      statusDot.className = 'status-dot err';
+      statusText.textContent = 'Ollama hors ligne';
+    }
+  }).catch(() => {
+    statusDot.className = 'status-dot err';
+    statusText.textContent = 'Serveur injoignable';
+  });
+}
+checkHealth();
+restoreHistory();
+
+function escapeHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function formatText(s) {
+  return escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\n/g, '<br>');
+}
+
+function addMessage(role, text, historyIndex) {
+  welcomeEl.style.display = 'none';
+  const msg = document.createElement('div');
+  msg.className = 'msg ' + role;
+  if (historyIndex !== undefined && historyIndex !== null) {
+    msg.dataset.historyIndex = historyIndex;
+  }
+  msg.innerHTML = `
+    <div class="msg-avatar">${role === 'user' ? '<i class="fa-solid fa-user"></i>' : '<img src="/static/assets/mascot-mo3allimai.png" alt="Mo3allimAI" class="mascot-icon">'}</div>
+    <div>
+      <div class="bubble">${formatText(text)}</div>
+      <div class="bubble-actions" data-actions></div>
+      <div class="sources" data-sources></div>
+    </div>`;
+  messagesEl.appendChild(msg);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+  // **MODIFIER UN MESSAGE** : uniquement sur les messages de l'utilisateur,
+  // et seulement si on connaît leur position dans l'historique (donc pas
+  // pour le message d'erreur de secours qui n'y est jamais ajouté).
+  if (role === 'user' && historyIndex !== undefined && historyIndex !== null) {
+    const actionsEl = msg.querySelector('[data-actions]');
+    actionsEl.innerHTML = `
+      <button class="bubble-action-btn edit-btn" title="Modifier ce message">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+    `;
+    actionsEl.querySelector('.edit-btn').addEventListener('click', () => startEditMessage(msg));
+  }
+  return msg;
+}
+
+function startEditMessage(msgEl) {
+  // On evite d'editer pendant qu'une reponse est en cours de generation :
+  // le renvoi tronquerait un historique qui n'a pas fini de se construire.
+  if (isStreaming) return;
+
+  const historyIndex = parseInt(msgEl.dataset.historyIndex, 10);
+  const entry = fullHistory[historyIndex];
+  const original = entry ? entry.content : msgEl.querySelector('.bubble').textContent;
+
+  const bubble = msgEl.querySelector('.bubble');
+  const actionsEl = msgEl.querySelector('[data-actions]');
+
+  bubble.innerHTML = '';
+  const textarea = document.createElement('textarea');
+  textarea.className = 'edit-textarea';
+  textarea.value = original;
+  textarea.rows = Math.min(8, Math.max(2, original.split('\n').length));
+  bubble.appendChild(textarea);
+
+  const showDefaultActions = () => {
+    actionsEl.innerHTML = `
+      <button class="bubble-action-btn edit-btn" title="Modifier ce message">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+    `;
+    actionsEl.querySelector('.edit-btn').addEventListener('click', () => startEditMessage(msgEl));
+  };
+
+  const cancelEdit = () => {
+    bubble.innerHTML = formatText(original);
+    showDefaultActions();
+  };
+
+  const confirmEdit = () => {
+    const newText = textarea.value.trim();
+    if (!newText) return;
+    submitEditedMessage(historyIndex, newText);
+  };
+
+  actionsEl.innerHTML = `
+    <button class="bubble-action-btn edit-save" title="Enregistrer et renvoyer">
+      <i class="fa-solid fa-check"></i>
+    </button>
+    <button class="bubble-action-btn edit-cancel" title="Annuler">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  `;
+  actionsEl.querySelector('.edit-save').addEventListener('click', confirmEdit);
+  actionsEl.querySelector('.edit-cancel').addEventListener('click', cancelEdit);
+
+  textarea.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      confirmEdit();
+    } else if (e.key === 'Escape') {
+      cancelEdit();
+    }
+  });
+
+  textarea.focus();
+  textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+}
+
+function submitEditedMessage(historyIndex, newText) {
+  if (isStreaming) return;
+
+  // On repart de ce message : tout ce qui suivait dans la conversation
+  // (l'ancienne reponse du bot, et d'eventuels echanges apres) n'est plus
+  // valide puisqu'on change la question qui les a declenches.
+  fullHistory = fullHistory.slice(0, historyIndex);
+  saveHistory();
+
+  Array.from(messagesEl.querySelectorAll('.msg')).forEach((el) => {
+    const idx = parseInt(el.dataset.historyIndex, 10);
+    if (!isNaN(idx) && idx >= historyIndex) el.remove();
+  });
+
+  updateProgressSummary();
+  sendMessageText(newText);
+}
+
+function addTyping() {
+  welcomeEl.style.display = 'none';
+  const msg = document.createElement('div');
+  msg.className = 'msg bot';
+  msg.id = 'typingMsg';
+  msg.innerHTML = `<div class="msg-avatar"><img src="/static/assets/mascot-mo3allimai.png" alt="Mo3allimAI" class="mascot-icon"></div><div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  messagesEl.appendChild(msg);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingMsg');
+  if (t) t.remove();
+}
+
+// --- Controle de lecture audio : 3 boutons independants (lire / pause / stop) ---
+// Chaque message a son propre "groupe" de 3 boutons. Un seul groupe est
+// actif a la fois (un seul son joue). Les boutons desactives (grises) sont
+// ceux qui n'ont pas d'action possible dans l'etat courant.
+let _activeTTSGroup = null;
+let _activeTTSState = 'stopped'; // 'stopped' | 'playing' | 'paused'
+
+function setGroupButtonsState(group, state) {
+  if (!group) return;
+  group.playBtn.disabled = state === 'playing';
+  group.pauseBtn.disabled = state !== 'playing';
+  group.stopBtn.disabled = state === 'stopped';
+}
+
+function resetAllTTSButtons() {
+  audioPlayer.pause();
+  audioPlayer.currentTime = 0;
+  if (_activeTTSGroup) setGroupButtonsState(_activeTTSGroup, 'stopped');
+  _activeTTSGroup = null;
+  _activeTTSState = 'stopped';
+}
+
+audioPlayer.addEventListener('ended', resetAllTTSButtons);
+
+function fetchAndPlayTTS(group) {
+  fetch(API_BASE + '/api/tts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text: group.text,
+      // On impose la langue choisie par l'utilisateur plutot que de
+      // laisser le serveur deviner caractere par caractere : sinon, un
+      // seul mot arabe dans la reponse (frequent, normal pour un cours
+      // d'arabe) faisait basculer TOUTE la phrase sur la voix arabe,
+      // d'ou l'accent mele au francais.
+      lang: window.Mo3allimPersonalization ? Mo3allimPersonalization.getLanguage() : 'fr',
+    })
+  })
+  .then(async (r) => {
+    if (!r.ok) {
+      // Avant : on essayait quand meme de lire la reponse d'erreur comme
+      // un audio, ce qui echouait sans aucun message (silence total).
+      // On recupere maintenant le detail renvoye par /api/tts pour
+      // comprendre pourquoi (ex: Piper/gTTS indisponibles).
+      let detail = `Erreur ${r.status}`;
+      try {
+        const errData = await r.json();
+        if (errData && errData.detail) detail = errData.detail;
+      } catch (e) { /* corps non-JSON, on garde le detail par defaut */ }
+      throw new Error(detail);
+    }
+    return r.blob();
+  })
+  .then(blob => {
+    const url = URL.createObjectURL(blob);
+    audioPlayer.src = url;
+    audioPlayer.play().catch(e => { console.warn('Audio play failed:', e); resetAllTTSButtons(); });
+  })
+  .catch(e => {
+    console.error('TTS error:', e);
+    resetAllTTSButtons();
+    alert("Impossible de lire la reponse a voix haute : " + e.message);
+  });
+}
+
+function ttsPlay(group) {
+  if (_activeTTSGroup === group && _activeTTSState === 'paused') {
+    // Reprise : l'audio deja charge est simplement relance, exactement ou
+    // il s'etait arrete, sans nouvel appel au serveur.
+    audioPlayer.play().catch(e => { console.warn('Audio resume failed:', e); resetAllTTSButtons(); });
+    _activeTTSState = 'playing';
+    setGroupButtonsState(group, 'playing');
+    return;
+  }
+  if (_activeTTSGroup === group && _activeTTSState === 'playing') return;
+  // Autre message (ou rien en cours) : on stoppe l'eventuel ancien groupe
+  // et on recupere l'audio pour celui-ci (texte different = nouvel appel).
+  if (_activeTTSGroup && _activeTTSGroup !== group) {
+    setGroupButtonsState(_activeTTSGroup, 'stopped');
+  }
+  _activeTTSGroup = group;
+  _activeTTSState = 'playing';
+  setGroupButtonsState(group, 'playing');
+  fetchAndPlayTTS(group);
+}
+
+function ttsPause(group) {
+  if (_activeTTSGroup !== group || _activeTTSState !== 'playing') return;
+  audioPlayer.pause();
+  _activeTTSState = 'paused';
+  setGroupButtonsState(group, 'paused');
+}
+
+function ttsStop(group) {
+  if (_activeTTSGroup !== group) return;
+  resetAllTTSButtons();
+}
+
+function ttsButtonsHTML() {
+  return `
+    <button class="bubble-action-btn tts-play-btn" title="Lire à haute voix"><i class="fa-solid fa-play"></i></button>
+    <button class="bubble-action-btn tts-pause-btn" title="Mettre en pause" disabled><i class="fa-solid fa-pause"></i></button>
+    <button class="bubble-action-btn tts-stop-btn" title="Arrêter" disabled><i class="fa-solid fa-stop"></i></button>
+  `;
+}
+
+function wireTTSButtons(actionsEl, text) {
+  const group = {
+    text,
+    playBtn: actionsEl.querySelector('.tts-play-btn'),
+    pauseBtn: actionsEl.querySelector('.tts-pause-btn'),
+    stopBtn: actionsEl.querySelector('.tts-stop-btn'),
+  };
+  group.playBtn.addEventListener('click', () => ttsPlay(group));
+  group.pauseBtn.addEventListener('click', () => ttsPause(group));
+  group.stopBtn.addEventListener('click', () => ttsStop(group));
+  return group;
+}
+
+// **SUIVI DE PROGRESSION** : petit resume (nombre de questions posees,
+// themes detectes par mots-cles simples) affiche dans la zone de bienvenue
+// et envoye au backend pour que le bot adapte ses suggestions d'exercice.
+function updateProgressSummary() {
+  const container = document.getElementById('progressSummary');
+  if (!container) return;
+
+  const messageCount = fullHistory.filter((m) => m.role === 'user').length;
+  const topics = Array.from(new Set(fullHistory.flatMap((m) => {
+    const text = String(m.content || '');
+    const matches = [];
+    if (/arabe|arab/i.test(text)) matches.push('Arabe');
+    if (/grammaire|conjug|verbe/i.test(text)) matches.push('Grammaire');
+    if (/vocabulaire|mot|lexique/i.test(text)) matches.push('Vocabulaire');
+    if (/prononciation|alphabet|lettre/i.test(text)) matches.push('Prononciation');
+    return matches;
+  })));
+
+  if (!messageCount && topics.length === 0) {
+    container.style.display = 'none';
+    container.innerHTML = '';
+    return;
+  }
+
+  const topicText = topics.length ? topics.slice(0, 3).join(' • ') : 'Aucun thème encore';
+  container.innerHTML = `
+    <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:6px;">📈 Progression</div>
+    <div style="font-size:14px; color:var(--text-dark);">Questions posées : <b>${messageCount}</b></div>
+    <div style="font-size:14px; color:var(--text-dark);">Thèmes suivis : <b>${topicText}</b></div>
+  `;
+  container.style.display = 'block';
+}
+
+function buildProgressSummary() {
+  return {
+    message_count: fullHistory.filter((m) => m.role === 'user').length,
+    topics_seen: Array.from(new Set(fullHistory.flatMap((m) => {
+      const text = String(m.content || '');
+      const matches = [];
+      if (/arabe|arab/i.test(text)) matches.push('arabe');
+      if (/grammaire|conjug|verbe/i.test(text)) matches.push('grammaire');
+      if (/vocabulaire|mot|lexique/i.test(text)) matches.push('vocabulaire');
+      if (/prononciation|alphabet|lettre/i.test(text)) matches.push('prononciation');
+      return matches;
+    }))),
+    last_focus: fullHistory.length ? 'conversation en cours' : 'début',
+  };
+}
+
+function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text || isStreaming) return;
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
+  sendMessageText(text);
+}
+
+// Coeur de l'envoi, reutilise a la fois par la barre de saisie normale et
+// par la modification d'un message existant (bouton crayon) : dans ce
+// second cas, le texte ne vient pas de inputEl.
+async function sendMessageText(text) {
+  if (!text || isStreaming) return;
+
+  // Ajouter le message utilisateur à l'interface et à l'historique
+  const userIndex = fullHistory.length;
+  addMessage('user', text, userIndex);
+  fullHistory.push({ role: 'user', content: text });
+  saveHistory();
+  updateProgressSummary();
+
+  isStreaming = true;
+  sendBtn.disabled = true;
+  addTyping();
+
+  let botMsgEl = null;
+  let fullText = '';
+  let sources = [];
+  const botIndex = fullHistory.length; // position que prendra la reponse de l'assistant
+
+  // **IMPORTANT** : envoyer l'historique COMPLET (on ne renvoie que
+  // {role, content} au backend)
+  const payload = {
+    message: text,
+    history: fullHistory.slice(0, -1).map(m => ({ role: m.role, content: m.content })),
+    // Les centres d'interet ne concernent que le profil apprenant : un
+    // enseignant n'en choisit jamais (section masquee dans la modale), mais
+    // une ancienne selection pourrait rester en local storage si l'appareil
+    // a deja servi pour un profil apprenant -- on l'ignore explicitement ici.
+    interests: (window.Mo3allimPersonalization && Mo3allimPersonalization.getProfile() !== 'teacher')
+      ? Mo3allimPersonalization.getInterests()
+      : [],
+    language: window.Mo3allimPersonalization ? Mo3allimPersonalization.getLanguage() : 'fr',
+    profile: window.Mo3allimPersonalization ? Mo3allimPersonalization.getProfile() : 'learner',
+    level: window.Mo3allimPersonalization ? Mo3allimPersonalization.getLevel() : 'intermediaire',
+    progress: buildProgressSummary(),
+  };
+
+  console.log('Payload envoyé:', payload);
+
+  try {
+    const resp = await fetch(API_BASE + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      const events = buffer.split('\n\n');
+      buffer = events.pop();
+
+      for (const evt of events) {
+        const lines = evt.split('\n');
+        let eventName = 'message';
+        let dataStr = '';
+        for (const line of lines) {
+          if (line.startsWith('event:')) eventName = line.slice(6).trim();
+          if (line.startsWith('data:')) dataStr = line.slice(5).trim();
+        }
+        if (!dataStr) continue;
+        const data = JSON.parse(dataStr);
+
+        if (eventName === 'sources') {
+          sources = data.sources || [];
+        } else if (eventName === 'token') {
+          if (!botMsgEl) {
+            removeTyping();
+            botMsgEl = addMessage('bot', '', botIndex);
+          }
+          fullText += data.text;
+          botMsgEl.querySelector('.bubble').innerHTML = formatText(fullText);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        } else if (eventName === 'error') {
+          removeTyping();
+          if (!botMsgEl) botMsgEl = addMessage('bot', '', botIndex);
+          botMsgEl.querySelector('.bubble').innerHTML = formatText('⚠️ Erreur : ' + data.message);
+        } else if (eventName === 'correction') {
+          // Verification a posteriori de la coherence de l'arabe (voir
+          // chat_server.py) : arrive apres coup, une fois la reponse
+          // principale deja affichee -- on l'ajoute comme un message
+          // separe, sans toucher au message principal ni a l'historique
+          // envoye au backend (elle n'est jamais ajoutee a fullHistory).
+          addMessage('bot', '🔎 ' + data.text);
+        }
+      }
+    }
+
+    if (botMsgEl) {
+      // Ajouter les boutons d'action
+      const actionsEl = botMsgEl.querySelector('[data-actions]');
+      actionsEl.innerHTML = ttsButtonsHTML();
+      wireTTSButtons(actionsEl, fullText);
+
+      // Ajouter les sources si présentes
+      if (sources.length) {
+        const srcEl = botMsgEl.querySelector('[data-sources]');
+        srcEl.innerHTML = sources.map(s =>
+          `<span class="source-pill"><i class="fa-solid fa-file-lines"></i> ${escapeHtml(s.source)} · p.${s.page}</span>`
+        ).join('');
+      }
+
+      // **Sauvegarder la réponse complète dans l'historique**
+      fullHistory.push({ role: 'assistant', content: fullText });
+      saveHistory();
+      console.log('Historique mis à jour:', fullHistory);
+    }
+
+  } catch (e) {
+    removeTyping();
+    addMessage('bot', "⚠️ Impossible de contacter le serveur. Vérifie qu'Ollama et le serveur chat_server.py sont bien lancés.", botIndex);
+    console.error('Error:', e);
+  } finally {
+    isStreaming = false;
+    sendBtn.disabled = false;
+  }
+}
+
+sendBtn.addEventListener('click', sendMessage);
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+});
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    inputEl.value = chip.dataset.q;
+    sendMessage();
+  });
+});
+</script>
+</body>
+</html>

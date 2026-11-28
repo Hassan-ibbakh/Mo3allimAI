@@ -1,0 +1,17 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Données locales
+chatbot/chroma_db/
+chatbot/cours/
+
+# Divers
+.env
+.DS_Store
