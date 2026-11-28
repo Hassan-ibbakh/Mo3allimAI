@@ -35,24 +35,19 @@ Il répond à partir de **vos propres cours** (PDF et DOCX) grâce à une recher
 
 ## Comment ça marche
 
-```
-Cours (PDF / DOCX)
-      │  ingest.py : extraction → découpage → embeddings (bge-m3)
-      ▼
-   ChromaDB (collection "cours_arabe")
-      ▲
-      │  recherche des passages proches de la question
-      │
-Question ──► Classificateur de périmètre ──► Prompt + extraits + personnalisation
-                    │ hors sujet                          │
-                    ▼                                     ▼
-            Message de refus                   qwen3:8b (Ollama, streaming)
-                                                          │
-                                          Filtres de nettoyage + vérification qualité
-                                                          │
-                                                          ▼
-                                               Réponse affichée (SSE)
-```
+![Pipeline de Mo3allimAI](docs/pipeline_mo3allimai.png)
+
+**Branche connaissances (en amont, une fois)**
+1. Les cours (PDF/DOCX) sont découpés en extraits (chunks).
+2. Chaque extrait est transformé en vecteur avec `bge-m3`.
+3. Les vecteurs sont stockés dans ChromaDB, la base de connaissances.
+
+**À chaque question**
+1. Un classificateur vérifie que la question concerne l'arabe ou le Maroc. Sinon, une réponse fixe « hors périmètre » est renvoyée.
+2. La question est transformée en vecteur avec `bge-m3`.
+3. Une recherche par similarité (cosinus) récupère les 2 extraits les plus proches dans ChromaDB.
+4. `qwen3:8b` génère la réponse à partir des extraits, du prompt système et du contexte personnalisé (langue, niveau, centres d'intérêt).
+5. Une vérification contrôle l'arabe, les accords en français et les traductions, puis la réponse est affichée.
 
 ---
 
@@ -87,8 +82,8 @@ ollama pull bge-m3
 ## Installation
 
 ```bash
-git clone https://github.com/<votre-compte>/mo3allimai-v2.git
-cd mo3allimai-v2
+git clone https://github.com/lassana-kouma/MoalimAI.git
+cd MoalimAI
 ```
 
 **Backend**
@@ -202,7 +197,8 @@ Le flux SSE renvoie des événements `token` (morceaux de texte), éventuellemen
 ## Structure du projet
 
 ```
-mo3allimai-v2/
+MoalimAI/
+├── docs/                    Schéma du pipeline
 ├── chatbot/                 Backend Python
 │   ├── chat_server.py       Serveur FastAPI, prompts, filtres, routes
 │   ├── ingest.py            Indexation des cours dans ChromaDB
