@@ -18,6 +18,7 @@ const partners = [
     name: 'Université Ibn Tofaïl',
     location: 'Kénitra, Maroc',
     logo: img('univ.jpeg'),
+    url: 'https://www.uit.ac.ma/',
     description: 'Partenaire académique du projet Mo3allimAI',
   },
 ]
@@ -87,7 +88,13 @@ function Team() {
 
           <div className="team__partners-list">
             {partners.map((partner) => (
-              <div key={partner.name} className="team__partner">
+              <a
+                key={partner.name}
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="team__partner"
+              >
                 <div className="team__partner-logo-wrap">
                   <img
                     src={partner.logo}
@@ -100,8 +107,9 @@ function Team() {
                   <strong>{partner.name}</strong>
                   <span>{partner.location}</span>
                   <small>{partner.description}</small>
+                  <em className="team__partner-visit">Visiter le site ↗</em>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>

@@ -114,14 +114,19 @@ return (
     Encadré par <strong>Nabil EL MOUTAWAKIL EL ALAMI</strong>
   </p>
 
-  <div className="footer__partner">
+  <a
+    href="https://www.uit.ac.ma/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="footer__partner"
+  >
     <img
       src={`${import.meta.env.BASE_URL}images/univ.jpeg`}
       alt="Logo Université Ibn Tofaïl"
       className="footer__partner-logo"
     />
     <span>En partenariat avec l'Université Ibn Tofaïl</span>
-  </div>
+  </a>
 </div>
       <div className="footer__bottom">
         <p className="footer__copyright">

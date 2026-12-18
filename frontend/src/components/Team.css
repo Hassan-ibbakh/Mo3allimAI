@@ -265,6 +265,18 @@
   color: var(--color-moroccan-blue);
 }
 
+.team__partner-visit {
+  margin-top: var(--spacing-sm);
+  font-style: normal;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.team__partner:hover .team__partner-visit {
+  color: var(--color-moroccan-blue);
+}
+
 .team__partner-info small {
   font-size: 0.875rem;
   color: var(--color-gray-500);

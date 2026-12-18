@@ -318,6 +318,12 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.875rem;
   color: var(--color-gray-300);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.footer__partner:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-secondary);
 }
 
 .footer__partner-logo {
