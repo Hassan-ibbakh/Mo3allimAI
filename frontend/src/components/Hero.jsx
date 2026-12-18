@@ -1,5 +1,5 @@
 import './Hero.css'
-import mascot from '../assets/mascots/mascot-mo3allimai.png'
+import mascot from '../assets/mascots/mascot-mo3allimai.webp'
 import { Link } from 'react-router-dom'
 
 function Hero() {
@@ -93,6 +93,19 @@ function Hero() {
             <span className="hero__morocco-flag">🇲🇦</span>
             <span>Pour les enfants marocains du monde entier</span>
           </div>
+
+          {/* PARTENAIRE */}
+          <a href="#equipe" className="hero__partner">
+            <img
+              src={`${import.meta.env.BASE_URL}images/univ.jpeg`}
+              alt="Logo Université Ibn Tofaïl"
+              className="hero__partner-logo"
+            />
+            <span>
+              <small>En partenariat avec</small>
+              <strong>Université Ibn Tofaïl</strong>
+            </span>
+          </a>
 
           {/* STATS */}
           <div className="hero__stats">

@@ -127,6 +127,32 @@ img {
   display: block;
 }
 
+/* La navbar est fixe : on décale l'arrivée des ancres pour que le titre
+   de la section ne passe pas sous la barre. */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Focus visible au clavier (accessibilité) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ============================================
    UTILITY CLASSES
    ============================================ */

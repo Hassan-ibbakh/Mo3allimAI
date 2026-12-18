@@ -3,6 +3,7 @@ import Hero from '../components/Hero'
 import Features from '../components/Features'
 import Parents from '../components/Parents'
 import Teachers from '../components/Teachers'
+import Team from '../components/Team'
 import Footer from '../components/Footer'
 
 function LandingPage() {
@@ -15,6 +16,7 @@ function LandingPage() {
         <Features />
         <Parents />
         <Teachers />
+        <Team />
       </main>
 
       <Footer />

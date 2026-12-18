@@ -86,6 +86,7 @@ return (
             <input
               type="email"
               placeholder="Votre adresse email"
+              aria-label="Votre adresse email"
               className="footer__newsletter-input"
             />
             <button
@@ -107,6 +108,19 @@ return (
     <span>LATIFI Noura</span>
     <span>LAAFAR Othman</span>
     <span>LASSANA Kouma</span>
+  </div>
+
+  <p className="footer__team-supervisor">
+    Encadré par <strong>Nabil EL MOUTAWAKIL EL ALAMI</strong>
+  </p>
+
+  <div className="footer__partner">
+    <img
+      src={`${import.meta.env.BASE_URL}images/univ.jpeg`}
+      alt="Logo Université Ibn Tofaïl"
+      className="footer__partner-logo"
+    />
+    <span>En partenariat avec l'Université Ibn Tofaïl</span>
   </div>
 </div>
       <div className="footer__bottom">

@@ -15,3 +15,5 @@ chatbot/cours/
 # Divers
 .env
 .DS_Store
+# Vercel
+.vercel

@@ -297,6 +297,38 @@
   font-weight: 500;
 }
 
+.footer__team-supervisor {
+  margin-top: var(--spacing-md);
+  font-size: 0.875rem;
+  color: var(--color-gray-400);
+}
+
+.footer__team-supervisor strong {
+  color: var(--color-secondary-light);
+}
+
+.footer__partner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding: 6px 18px 6px 6px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem;
+  color: var(--color-gray-300);
+}
+
+.footer__partner-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--color-white);
+  padding: 3px;
+}
+
 .footer__team-members span:not(:last-child)::after {
   content: '•';
   margin-left: var(--spacing-md);
