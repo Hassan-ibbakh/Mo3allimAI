@@ -13,12 +13,6 @@ const supervisor = {
   ],
 }
 
-const members = [
-  { name: 'LATIFI Noura', photo: img('noura.webp'), position: 'center 30%' },
-  { name: 'LAAFAR Othman', photo: img('othman.jpeg'), position: 'center 25%' },
-  { name: 'LASSANA Kouma', photo: img('kouma.jpeg'), position: 'center 40%' },
-]
-
 const partners = [
   {
     name: 'Université Ibn Tofaïl',
@@ -36,14 +30,14 @@ function Team() {
 
       <div className="container team__container">
         <div className="team__header">
-          <span className="team__label">Équipe & Partenaires</span>
+          <span className="team__label">Encadrement & Partenaires</span>
           <h2 className="team__title">
-            Les visages derrière{' '}
+            Ils accompagnent{' '}
             <span className="text-gradient">Mo3allimAI</span>
           </h2>
           <p className="team__description">
-            Un projet porté par une équipe passionnée, accompagné par son encadrant
-            et soutenu par l'Université Ibn Tofaïl.
+            Un projet encadré par des professionnels engagés et soutenu
+            par l'Université Ibn Tofaïl.
           </p>
         </div>
 
@@ -82,24 +76,6 @@ function Team() {
             </ul>
           </div>
         </article>
-
-        {/* Membres */}
-        <div className="team__members">
-          {members.map((member) => (
-            <article key={member.name} className="team__member">
-              <div className="team__member-photo-wrap">
-                <img
-                  src={member.photo}
-                  alt={`Photo de ${member.name}`}
-                  className="team__member-photo"
-                  style={{ objectPosition: member.position }}
-                  loading="lazy"
-                />
-              </div>
-              <h4 className="team__member-name">{member.name}</h4>
-            </article>
-          ))}
-        </div>
 
         {/* Partenaires */}
         <div className="team__partners">

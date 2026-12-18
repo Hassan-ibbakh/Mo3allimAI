@@ -27,7 +27,7 @@ function Navbar() {
     { label: 'Fonctionnalités', id: 'features' },
     { label: 'Parents', id: 'parents' },
     { label: 'Enseignants', id: 'teachers' },
-    { label: 'Équipe', id: 'equipe' },
+    { label: 'Partenaires', id: 'equipe' },
   ]
 
   return (
