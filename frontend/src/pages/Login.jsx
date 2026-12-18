@@ -35,7 +35,7 @@ function Login() {
           </span>
         </div>
 
-        <h1>Bienvenue sur Mo3allimAI 👋</h1>
+        <h1>Bienvenue sur Mo3allimAI</h1>
 
         <p className="login-subtitle">
           Connectez-vous pour continuer votre apprentissage de l'arabe.

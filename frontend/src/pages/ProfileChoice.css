@@ -85,8 +85,21 @@
 }
 
 .profile-icon {
-  font-size: 4rem;
-  margin-bottom: 1rem;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
+}
+
+.profile-card--teacher .profile-icon {
+  background: var(--color-secondary-pale);
+  color: var(--color-secondary-dark);
 }
 
 .profile-card h2 {

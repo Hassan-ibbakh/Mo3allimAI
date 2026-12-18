@@ -1,4 +1,5 @@
 import './Teachers.css'
+import Icon from './Icon'
 
 function Teachers() {
   return (
@@ -10,7 +11,7 @@ function Teachers() {
         <div className="teachers__visual">
           <div className="teachers__card">
             <div className="teachers__card-header">
-              <span className="teachers__card-icon">👨‍🏫</span>
+              <span className="teachers__card-icon"><Icon name="presentation" /></span>
               <div>
                 <div className="teachers__card-title">Espace Enseignant</div>
                 <div className="teachers__card-subtitle">Gérez vos classes</div>
@@ -46,19 +47,19 @@ function Teachers() {
 
             <div className="teachers__tools">
               <div className="teachers__tool">
-                <span>📊</span>
+                <Icon name="chart" />
                 <span>Statistiques</span>
               </div>
               <div className="teachers__tool">
-                <span>📝</span>
+                <Icon name="file" />
                 <span>Exercices</span>
               </div>
               <div className="teachers__tool">
-                <span>📅</span>
+                <Icon name="calendar" />
                 <span>Planning</span>
               </div>
               <div className="teachers__tool">
-                <span>💬</span>
+                <Icon name="message" />
                 <span>Messages</span>
               </div>
             </div>

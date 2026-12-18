@@ -1,38 +1,39 @@
 import './Features.css'
+import Icon from './Icon'
 
 const features = [
   {
-    icon: '🤖',
+    icon: 'bot',
     title: 'Chatbot Mo3allimAI',
     description: 'Un assistant IA interactif qui répond à vos questions, explique la langue arabe et vous accompagne dans votre apprentissage de manière personnalisée.',
     gradient: 'green'
   },
   {
-    icon: '📚',
+    icon: 'book',
     title: 'Leçons par Thème',
     description: 'Des modules thématiques immersifs autour de la culture marocaine : football, gastronomie, traditions, patrimoine et événements sportifs.',
     gradient: 'gold'
   },
   {
-    icon: '🎯',
+    icon: 'target',
     title: 'Apprentissage Personnalisé',
     description: 'Des parcours adaptés à votre âge, votre niveau et vos centres d\'intérêt. Chaque leçon est conçue sur mesure pour maximiser votre progression.',
     gradient: 'red'
   },
   {
-    icon: '🗣️',
+    icon: 'mic',
     title: 'Pratique Orale Interactive',
     description: 'Exercez votre prononciation avec des dialogues immersifs, des conversations simulées et des retours instantanés sur votre expression orale.',
     gradient: 'green'
   },
   {
-    icon: '🏆',
+    icon: 'trophy',
     title: 'Événements Sportifs',
     description: 'Apprenez l\'arabe en direct pendant la CAN 2025 et la Coupe du Monde 2030. Des contenus actualisés en temps réel pour une immersion totale.',
     gradient: 'gold'
   },
   {
-    icon: '🎨',
+    icon: 'palette',
     title: 'Culture Marocaine',
     description: 'Découvrez les villes hôtes, la gastronomie, les traditions et l\'histoire du Maroc tout en maîtrisant la langue arabe et le darija.',
     gradient: 'red'
@@ -66,7 +67,7 @@ function Features() {
               style={{ animationDelay: `${index * 0.08}s` }}
             >
               <div className="features__card-glow"></div>
-              <div className="features__card-icon">{feature.icon}</div>
+              <div className="features__card-icon"><Icon name={feature.icon} /></div>
               <h3 className="features__card-title">{feature.title}</h3>
               <p className="features__card-description">{feature.description}</p>
               <div className={`features__card-accent features__card-accent--${feature.gradient}`}></div>

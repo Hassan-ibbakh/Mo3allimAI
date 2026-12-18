@@ -1,6 +1,7 @@
 import './Hero.css'
 import mascot from '../assets/mascots/mascot-mo3allimai.webp'
 import { Link } from 'react-router-dom'
+import Icon, { MoroccoFlag } from './Icon'
 
 function Hero() {
   return (
@@ -17,7 +18,7 @@ function Hero() {
 
           <div className="hero__badge">
             <span className="hero__badge-dot"></span>
-            ✨ Propulsé par l'Intelligence Artificielle
+            Propulsé par l'Intelligence Artificielle
           </div>
 
           <h1 className="hero__title">
@@ -38,7 +39,7 @@ function Hero() {
   to="/register"
   className="hero__btn hero__btn--primary"
 >
-  🚀 Essayer gratuitement
+  Essayer gratuitement
   <span className="hero__btn-icon">→</span>
 </Link>
 
@@ -50,7 +51,7 @@ function Hero() {
     })
   }}
 >
-  👀 Voir les fonctionnalités
+  Voir les fonctionnalités
   <span className="hero__btn-icon">→</span>
 </button>
           </div>
@@ -59,7 +60,7 @@ function Hero() {
     to="/chatbot"
     className="hero__btn hero__btn--secondary"
   >
-    💬 Discuter avec Mo3allimAI
+    Discuter avec Mo3allimAI
     <span className="hero__btn-icon">→</span>
   </Link>
 </div>
@@ -90,7 +91,7 @@ function Hero() {
 
           {/* MOROCCAN MESSAGE */}
           <div className="hero__morocco">
-            <span className="hero__morocco-flag">🇲🇦</span>
+            <MoroccoFlag className="hero__morocco-flag" />
             <span>Pour les enfants marocains du monde entier</span>
           </div>
 
@@ -152,7 +153,7 @@ function Hero() {
 
           {/* FLOATING CARDS */}
           <div className="hero__floating-card hero__floating-card--1">
-            <span className="hero__floating-icon">🔥</span>
+            <span className="hero__floating-icon hero__floating-icon--red"><Icon name="flame" /></span>
             <div>
               <strong>Série de 12 jours !</strong>
               <small>Continue comme ça</small>
@@ -160,7 +161,7 @@ function Hero() {
           </div>
 
           <div className="hero__floating-card hero__floating-card--2">
-            <span className="hero__floating-icon">🧠</span>
+            <span className="hero__floating-icon"><Icon name="sparkles" /></span>
             <div>
               <strong>IA adaptative</strong>
               <small>Leçon sur mesure</small>
@@ -168,7 +169,7 @@ function Hero() {
           </div>
 
           <div className="hero__floating-card hero__floating-card--3">
-            <span className="hero__floating-icon">🏆</span>
+            <span className="hero__floating-icon hero__floating-icon--gold"><Icon name="trophy" /></span>
             <div>
               <strong>Niveau B1 atteint</strong>
               <small>Félicitations !</small>

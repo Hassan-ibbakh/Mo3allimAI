@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getAccount, isSessionActive, logoutAccount, deleteAccount } from '../utils/account'
 import './ChatbotPage.css'
+import Icon from '../components/Icon'
 
 function buildChatbotUrl(profile, name, civility) {
   const params = new URLSearchParams()
@@ -49,7 +50,7 @@ function ChatbotPage({ profile }) {
     return (
       <div className="chatbot-gate">
         <div className="chatbot-gate-card">
-          <div className="chatbot-gate-icon">🔒</div>
+          <div className="chatbot-gate-icon"><Icon name="lock" /></div>
           <h1>Inscription requise</h1>
           <p>
             Pour discuter avec Mo3allimAI, inscris-toi d'abord (ou connecte-toi
@@ -74,7 +75,7 @@ function ChatbotPage({ profile }) {
     return (
       <div className="chatbot-gate">
         <div className="chatbot-gate-card">
-          <div className="chatbot-gate-icon">👋</div>
+          <div className="chatbot-gate-icon"><Icon name="userCheck" /></div>
           <h1>Content de te revoir, {account.name || 'toi'} !</h1>
           <p>
             {effectiveProfile === 'teacher'

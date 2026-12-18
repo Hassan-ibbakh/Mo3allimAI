@@ -18,8 +18,16 @@
 }
 
 .chatbot-gate-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border-radius: 50%;
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
 }
 
 .chatbot-gate-card h1 {

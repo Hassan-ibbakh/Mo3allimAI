@@ -154,10 +154,27 @@
 
 /* Card content */
 .features__card-icon {
-  font-size: 2.75rem;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: var(--spacing-lg);
-  display: inline-block;
+  font-size: 1.6rem;
+  border-radius: 16px;
+  background: var(--color-primary-lighter);
+  color: var(--color-primary);
   transition: transform var(--transition-bounce);
+}
+
+.features__card--gold .features__card-icon {
+  background: var(--color-secondary-pale);
+  color: var(--color-secondary-dark);
+}
+
+.features__card--red .features__card-icon {
+  background: var(--color-accent-pale);
+  color: var(--color-accent);
 }
 
 .features__card:hover .features__card-icon {

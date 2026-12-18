@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getAccount, isSessionActive, setAccountProfile } from '../utils/account'
 import './ProfileChoice.css'
+import Icon from '../components/Icon'
 
 function ProfileChoice() {
   const navigate = useNavigate()
@@ -52,7 +53,7 @@ function ProfileChoice() {
             className="profile-card"
             onClick={() => choose('learner', '/student')}
           >
-            <div className="profile-icon">👨‍🎓</div>
+            <div className="profile-icon"><Icon name="graduation" /></div>
 
             <h2>Apprenant</h2>
 
@@ -71,7 +72,7 @@ function ProfileChoice() {
             className="profile-card profile-card--teacher"
             onClick={() => choose('teacher', '/teacher')}
           >
-            <div className="profile-icon">👨‍🏫</div>
+            <div className="profile-icon"><Icon name="presentation" /></div>
 
             <h2>Enseignant</h2>
 

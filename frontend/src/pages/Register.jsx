@@ -33,7 +33,7 @@ function Register() {
           </span>
         </div>
 
-        <h1>Créer votre compte 🎓</h1>
+        <h1>Créer votre compte</h1>
 
         <p className="register-subtitle">
           Rejoignez Mo3allimAI et commencez votre apprentissage.

@@ -201,7 +201,8 @@
 }
 
 .parents__card-avatar {
-  font-size: 2.5rem;
+  font-size: 1.6rem;
+  color: var(--color-secondary-dark);
   width: 56px;
   height: 56px;
   display: flex;

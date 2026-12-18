@@ -1,4 +1,5 @@
 import './Team.css'
+import Icon from './Icon'
 
 // Les images sont dans public/images : on passe par BASE_URL car l'app est servie sous /app/
 const img = (name) => `${import.meta.env.BASE_URL}images/${name}`
@@ -55,7 +56,7 @@ function Team() {
           </div>
 
           <div className="team__supervisor-content">
-            <span className="team__supervisor-role">🎓 {supervisor.role}</span>
+            <span className="team__supervisor-role"><Icon name="graduation" /> {supervisor.role}</span>
             <h3 className="team__supervisor-name">{supervisor.name}</h3>
             <ul className="team__supervisor-titles">
               {supervisor.titles.map(({ title, org, url }) => (

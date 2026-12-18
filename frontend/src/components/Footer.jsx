@@ -1,4 +1,5 @@
 import './Footer.css'
+import Icon from './Icon'
 
 function Footer() {
   const currentYear = new Date().getFullYear()
@@ -152,7 +153,7 @@ return (
         </ul>
 
         <div className="footer__language">
-          <span>🌐</span>
+          <Icon name="globe" />
           <span>Français</span>
         </div>
       </div>

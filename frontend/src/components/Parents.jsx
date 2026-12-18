@@ -1,4 +1,5 @@
 import './Parents.css'
+import Icon from './Icon'
 
 function Parents() {
   return (
@@ -74,7 +75,7 @@ function Parents() {
         <div className="parents__visual">
           <div className="parents__card">
             <div className="parents__card-header">
-              <div className="parents__card-avatar">👨‍👩‍👧</div>
+              <div className="parents__card-avatar"><Icon name="users" /></div>
               <div>
                 <div className="parents__card-name">Tableau de bord parent</div>
                 <div className="parents__card-subtitle">Progression de Youssef</div>
@@ -132,15 +133,15 @@ function Parents() {
 
             <div className="parents__badge-row">
               <div className="parents__badge">
-                <span>🏆</span>
+                <Icon name="trophy" />
                 <span>Champion</span>
               </div>
               <div className="parents__badge">
-                <span>🔥</span>
+                <Icon name="flame" />
                 <span>Série 7j</span>
               </div>
               <div className="parents__badge">
-                <span>⭐</span>
+                <Icon name="star" />
                 <span>50 leçons</span>
               </div>
             </div>
