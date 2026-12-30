@@ -22,6 +22,38 @@ function buildChatbotUrl(profile, name, civility) {
   return `${CHATBOT_URL}/${query ? `?${query}` : ''}`
 }
 
+// Vérifie que le serveur du chatbot répond avant de l'afficher : sinon le
+// visiteur tomberait sur la page d'erreur de ngrok (en anglais) quand le
+// tunnel ou le serveur est éteint.
+const HEALTH_TIMEOUT_MS = 10000
+
+function useChatbotStatus(enabled, attempt) {
+  const [result, setResult] = useState({ attempt: -1, status: 'checking' })
+
+  useEffect(() => {
+    if (!enabled) return undefined
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), HEALTH_TIMEOUT_MS)
+    fetch(`${CHATBOT_URL}/api/health`, {
+      signal: controller.signal,
+      // Evite la page d'avertissement que ngrok gratuit sert aux navigateurs
+      headers: { 'ngrok-skip-browser-warning': 'true' },
+    })
+      .then((r) => setResult({ attempt, status: r.ok ? 'ok' : 'down' }))
+      // Serveur éteint, tunnel ngrok hors ligne ou délai dépassé. Le résultat
+      // d'une tentative remplacée est ignoré (comparaison sur `attempt`).
+      .catch(() => setResult({ attempt, status: 'down' }))
+      .finally(() => clearTimeout(timer))
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [enabled, attempt])
+
+  // Tant que la vérification de la tentative en cours n'a pas répondu
+  return result.attempt === attempt ? result.status : 'checking'
+}
+
 function ChatbotPage({ profile }) {
   const navigate = useNavigate()
   const account = getAccount()
@@ -32,6 +64,8 @@ function ChatbotPage({ profile }) {
   const [confirmed, setConfirmed] = useState(Boolean(profile))
 
   const effectiveProfile = profile || account?.profile
+  const [attempt, setAttempt] = useState(0)
+  const chatbotStatus = useChatbotStatus(Boolean(account && sessionActive && confirmed), attempt)
 
   // Le chatbot (charge en iframe, sur un autre domaine) ne peut pas lire le
   // localStorage de cette application React (origines differentes) : le
@@ -96,6 +130,31 @@ function ChatbotPage({ profile }) {
           >
             Ce n'est pas moi, me déconnecter
           </button>
+        </div>
+      </AuthLayout>
+    )
+  }
+
+  if (chatbotStatus === 'checking') {
+    return (
+      <div className="chatbot-loading" role="status">
+        <span className="chatbot-loading__spinner" aria-hidden="true" />
+        Connexion à l'assistant…
+      </div>
+    )
+  }
+
+  if (chatbotStatus === 'down') {
+    return (
+      <AuthLayout
+        title="L'assistant est momentanément indisponible"
+        subtitle="Le serveur de Mo3allimAI ne répond pas pour le moment. Réessayez dans quelques instants : votre compte et vos préférences sont conservés."
+      >
+        <div className="auth-actions">
+          <button type="button" className="auth-submit" onClick={() => setAttempt((n) => n + 1)}>
+            Réessayer
+          </button>
+          <Link to="/" className="auth-secondary">Retour à l'accueil</Link>
         </div>
       </AuthLayout>
     )
