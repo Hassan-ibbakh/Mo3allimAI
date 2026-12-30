@@ -4,7 +4,6 @@ Serveur du chatbot pedagogique Mo3allimAI.
 """
 import json
 import re
-import time
 from pathlib import Path
 from typing import Optional
 
@@ -198,6 +197,9 @@ MAX_MESSAGE_CHARS = 4000
 MAX_HISTORY_MESSAGES = 40
 MAX_HISTORY_MESSAGE_CHARS = 8000
 MAX_TTS_CHARS = 8000
+MAX_PROGRESS_TOPICS = 10
+MAX_PROGRESS_TOPIC_CHARS = 40
+MAX_PROGRESS_FOCUS_CHARS = 80
 _ALLOWED_HISTORY_ROLES = {"user", "assistant"}
 
 
@@ -233,6 +235,33 @@ class ChatRequest(BaseModel):
             if role in _ALLOWED_HISTORY_ROLES and isinstance(content, str):
                 clean.append({"role": role, "content": content[:MAX_HISTORY_MESSAGE_CHARS]})
         return clean
+
+
+    @field_validator("progress", mode="before")
+    @classmethod
+    def _sanitize_progress(cls, value):
+        """Ne garde que les champs attendus, bornes en taille.
+
+        La progression vient du navigateur et finit dans le prompt : sans ce
+        filtre, un client pourrait y glisser un texte demesure ou des
+        consignes pour le modele (comme pour l'historique ci-dessus).
+        """
+        if not isinstance(value, dict):
+            return None
+        count = value.get("message_count")
+        if isinstance(count, bool) or not isinstance(count, int):
+            count = 0
+        topics = value.get("topics_seen")
+        if not isinstance(topics, list):
+            topics = []
+        topics = [t.strip()[:MAX_PROGRESS_TOPIC_CHARS] for t in topics if isinstance(t, str) and t.strip()]
+        focus = value.get("last_focus")
+        focus = focus.strip()[:MAX_PROGRESS_FOCUS_CHARS] if isinstance(focus, str) else None
+        return {
+            "message_count": max(0, min(count, 100000)),
+            "topics_seen": topics[:MAX_PROGRESS_TOPICS],
+            "last_focus": focus or None,
+        }
 
 
 class TTSRequest(BaseModel):
@@ -704,14 +733,14 @@ def normalize_interests(raw_interests: Optional[str]) -> list[str]:
     ChatRequest, qui est deja une liste JSON native."""
     if not raw_interests:
         return []
-    ids = [p.strip() for p in raw_interests.split(",") if p.strip()]
+    # Seuls les identifiants connus sont gardes : un identifiant inconnu (ex:
+    # centre d'interet renomme, reste dans le navigateur) faisait planter la
+    # route avec une KeyError.
     unique_ids = []
-    for topic_id in ids:
+    for topic_id in raw_interests.split(","):
         normalized = topic_id.strip().lower()
         if normalized in INTERESTS_BY_ID and normalized not in unique_ids:
             unique_ids.append(normalized)
-        elif topic_id not in unique_ids:
-            unique_ids.append(topic_id)
     return unique_ids
 
 
@@ -722,16 +751,42 @@ def summarize_history_for_reco(history: Optional[str]) -> str:
     return text[-700:] if len(text) > 700 else text
 
 
+# Raisons affichees sous une recommandation, a la forme polie dans chaque
+# langue : (avec centres d'interet, sans, (apprenant, enseignant), niveaux).
+_REASONS = {
+    "en": ("Matches your interests ({role}, {lvl}).",
+           "Recommended for your profile ({role}) and level ({lvl}).",
+           ("learner", "teacher"),
+           {"debutant": "beginner", "intermediaire": "intermediate", "avance": "advanced"}),
+    "es": ("Relacionado con sus intereses ({role}, nivel {lvl}).",
+           "Recomendado para su perfil ({role}) y su nivel ({lvl}).",
+           ("aprendiz", "docente"),
+           {"debutant": "principiante", "intermediaire": "intermedio", "avance": "avanzado"}),
+    "it": ("In linea con i suoi interessi ({role}, livello {lvl}).",
+           "Consigliato per il suo profilo ({role}) e il suo livello ({lvl}).",
+           ("studente", "insegnante"),
+           {"debutant": "principiante", "intermediaire": "intermedio", "avance": "avanzato"}),
+    "de": ("Passend zu Ihren Interessen ({role}, Niveau {lvl}).",
+           "Empfohlen für Ihr Profil ({role}) und Ihr Niveau ({lvl}).",
+           ("Lernender", "Lehrkraft"),
+           {"debutant": "Anfänger", "intermediaire": "Mittelstufe", "avance": "Fortgeschritten"}),
+    "nl": ("Past bij uw interesses ({role}, niveau {lvl}).",
+           "Aanbevolen voor uw profiel ({role}) en uw niveau ({lvl}).",
+           ("leerling", "docent"),
+           {"debutant": "beginner", "intermediaire": "gemiddeld", "avance": "gevorderd"}),
+}
+
+
 def localized_reason(language: str, profile: str, level: str, topic_count: int) -> str:
     if language == "ar":
         base = "اقتراح مناسب لاختياراتك"
         role = "للمعلم" if profile == "teacher" else "للمتعلم"
         lvl = {"debutant": "مبتدئ", "intermediaire": "متوسط", "avance": "متقدم"}[level]
         return f"{base} ({role} - {lvl})"
-    if language == "en":
-        role = "teacher" if profile == "teacher" else "learner"
-        lvl = {"debutant": "beginner", "intermediaire": "intermediate", "avance": "advanced"}[level]
-        return f"Matches your interests ({role}, {lvl})"
+    if language in _REASONS:
+        with_topics, without_topics, roles, levels = _REASONS[language]
+        template = with_topics if topic_count > 0 else without_topics
+        return template.format(role=roles[profile == "teacher"], lvl=levels[level])
     role = "enseignant" if profile == "teacher" else "apprenant"
     lvl = {"debutant": "débutant", "intermediaire": "intermédiaire", "avance": "avancé"}[level]
     if topic_count > 0:

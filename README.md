@@ -234,8 +234,7 @@ Mo3allimAI/
 │   ├── ollama_utils.py      Appels à l'API Ollama (chat, embeddings)
 │   ├── tts_utils.py         Synthèse vocale (Piper, gTTS)
 │   ├── interests_config.py  Centres d'intérêt et mots-clés
-│   ├── personalization.js   Personnalisation côté navigateur
-│   ├── static/              Chatbot autonome (page servie sur « / »)
+│   ├── static/              Chatbot autonome (page servie sur « / ») et personnalisation
 │   ├── landingpage/         Page de présentation statique
 │   └── requirements.txt
 └── frontend/                Application React (Vite)

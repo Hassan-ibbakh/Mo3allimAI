@@ -105,13 +105,11 @@ function Hero() {
               </p>
               <div className="hero__chat-msg hero__chat-msg--bot">
                 <p>
-                  On dit <span className="hero__chat-ar" lang="ar" dir="rtl">شُكْرًا</span>{' '}
-                  (<em>choukran</em>).
+                  On dit <span className="hero__chat-ar" lang="ar" dir="rtl">شُكْرًا</span> = merci.
                 </p>
                 <p>
-                  Pour répondre « de rien » :{' '}
-                  <span className="hero__chat-ar" lang="ar" dir="rtl">عَفْوًا</span>{' '}
-                  (<em>3afwan</em>).
+                  Et pour répondre :{' '}
+                  <span className="hero__chat-ar" lang="ar" dir="rtl">عَفْوًا</span> = de rien.
                 </p>
                 <span className="hero__chat-listen" aria-hidden="true">
                   <Icon name="volume" /> Écouter

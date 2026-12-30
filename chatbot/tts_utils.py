@@ -1,11 +1,9 @@
-import os
 import re
 import shutil
 import subprocess
 import tempfile
 import time
 import wave
-import base64
 from io import BytesIO
 
 try:

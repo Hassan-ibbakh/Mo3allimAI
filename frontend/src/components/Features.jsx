@@ -11,7 +11,7 @@ const features = [
   {
     icon: 'book',
     title: 'Leçons par thème',
-    description: 'Des modules thématiques immersifs autour de la culture marocaine : football, gastronomie, traditions, patrimoine et événements sportifs.',
+    description: "Demandez du vocabulaire, des explications ou des exercices autour d'un thème : sport, cuisine, voyage, famille, traditions.",
     gradient: 'gold'
   },
   {
@@ -35,7 +35,7 @@ const features = [
   {
     icon: 'palette',
     title: 'Culture marocaine',
-    description: 'Découvrez les villes hôtes, la gastronomie, les traditions et l\'histoire du Maroc tout en maîtrisant la langue arabe et le darija.',
+    description: "Découvrez l'histoire, les traditions, la gastronomie et la vie quotidienne au Maroc, en arabe et traduit dans votre langue.",
     gradient: 'red'
   }
 ]
