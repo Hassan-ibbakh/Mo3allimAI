@@ -257,6 +257,6 @@ Mo3allimAI/
 
 ## Équipe
 
-- **Conception et développement** : LATIFI Noura, LAAFAR Othman, LASSANA Kouma
+- **Conception et développement** : LATIFI Noura, LAAFAR Othman, LASSANA Kouma, IBBAKH Hassan
 - **Encadrement** : Nabil EL MOUTAWAKIL EL ALAMI — CEO de [M2N Link Solutions](https://m2nlinksolutions.com), président de l'[AMIIA](https://www.amiia.ma/)
 - **Partenaire académique** : [Université Ibn Tofaïl](https://www.uit.ac.ma/), Kénitra

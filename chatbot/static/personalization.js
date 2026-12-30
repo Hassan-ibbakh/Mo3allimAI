@@ -51,18 +51,18 @@
   const CIVILITY_STORAGE_KEY = "mo3allimai_user_civility";
 
   const LANGUAGE_OPTIONS = [
-    { code: "fr", label: "Français", flag: "🇫🇷" },
-    { code: "es", label: "Español", flag: "🇪🇸" },
-    { code: "it", label: "Italiano", flag: "🇮🇹" },
-    { code: "de", label: "Deutsch", flag: "🇩🇪" },
-    { code: "nl", label: "Nederlands", flag: "🇳🇱" },
-    { code: "en", label: "English", flag: "🇬🇧" },
+    { code: "fr", label: "Français", flag: "FR" },
+    { code: "es", label: "Español", flag: "ES" },
+    { code: "it", label: "Italiano", flag: "IT" },
+    { code: "de", label: "Deutsch", flag: "DE" },
+    { code: "nl", label: "Nederlands", flag: "NL" },
+    { code: "en", label: "English", flag: "EN" },
   ];
 
   const LEVEL_OPTIONS = [
-    { code: "debutant", icon: "🌱" },
-    { code: "intermediaire", icon: "🚀" },
-    { code: "avance", icon: "🏆" },
+    { code: "debutant", rank: 1 },
+    { code: "intermediaire", rank: 2 },
+    { code: "avance", rank: 3 },
   ];
 
   const LEVEL_LABELS = {
@@ -116,9 +116,9 @@
       sendTitle: "Envoyer",
       profiles: {
         teacher: {
-          welcomeTitle: "Bienvenue, enseignant 👩‍🏫",
+          welcomeTitle: "Bienvenue, enseignant",
           welcomeText: "Prépare tes cours, trouve des idées d'activités et fais découvrir l'arabe à tes élèves avec un accompagnement plus structuré.",
-          chips: ["📘 Prépare un cours", "✍️ Propose une activité", "📄 Consulte un support"],
+          chips: ["Prépare un cours", "Propose une activité", "Consulte un support"],
           chipQuestions: [
             "Peux-tu m'aider à préparer un cours d'arabe pour mes élèves ?",
             "Propose-moi une activité simple pour apprendre les lettres arabes.",
@@ -126,9 +126,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "Bonjour, apprenant 👋",
+          welcomeTitle: "Bonjour, apprenant",
           welcomeText: "Je t'aide à apprendre l'arabe pas à pas avec des explications simples, des exemples pratiques et des activités adaptées à ton niveau.",
-          chips: ["📘 Révise une leçon", "✍️ Fais un exercice", "📄 Comprends un support"],
+          chips: ["Révise une leçon", "Fais un exercice", "Comprends un support"],
           chipQuestions: [
             "Peux-tu m'expliquer cette leçon d'arabe simplement ?",
             "Fais-moi un exercice pour pratiquer l'arabe.",
@@ -143,9 +143,9 @@
       sendTitle: "Enviar",
       profiles: {
         teacher: {
-          welcomeTitle: "Bienvenido, docente 👩‍🏫",
+          welcomeTitle: "Bienvenido, docente",
           welcomeText: "Prepara tus clases, encuentra ideas de actividades y acompaña a tus alumnos con un enfoque más estructurado.",
-          chips: ["📘 Prepara una clase", "✍️ Propón una actividad", "📄 Revisa un material"],
+          chips: ["Prepara una clase", "Propón una actividad", "Revisa un material"],
           chipQuestions: [
             "¿Puedes ayudarme a preparar una clase de árabe para mis alumnos?",
             "Propón una actividad sencilla para aprender las letras árabes.",
@@ -153,9 +153,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "Hola, aprendiz 👋",
+          welcomeTitle: "Hola, aprendiz",
           welcomeText: "Te ayudo a aprender árabe paso a paso con explicaciones sencillas, ejemplos prácticos y actividades adaptadas a tu nivel.",
-          chips: ["📘 Repasa una lección", "✍️ Haz un ejercicio", "📄 Entiende un material"],
+          chips: ["Repasa una lección", "Haz un ejercicio", "Entiende un material"],
           chipQuestions: [
             "¿Puedes explicarme esta lección de árabe de forma sencilla?",
             "Hazme un ejercicio para practicar árabe.",
@@ -170,9 +170,9 @@
       sendTitle: "Invia",
       profiles: {
         teacher: {
-          welcomeTitle: "Benvenuto, insegnante 👩‍🏫",
+          welcomeTitle: "Benvenuto, insegnante",
           welcomeText: "Prepara le tue lezioni, trova idee per attività e accompagna gli studenti con un approccio più strutturato.",
-          chips: ["📘 Prepara una lezione", "✍️ Proponi un'attività", "📄 Consulta un supporto"],
+          chips: ["Prepara una lezione", "Proponi un'attività", "Consulta un supporto"],
           chipQuestions: [
             "Puoi aiutarmi a preparare una lezione di arabo per i miei studenti?",
             "Proponi un'attività semplice per imparare le lettere arabe.",
@@ -180,9 +180,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "Ciao, studente 👋",
+          welcomeTitle: "Ciao, studente",
           welcomeText: "Ti aiuto a imparare l'arabo passo dopo passo con spiegazioni semplici, esempi pratici e attività adatte al tuo livello.",
-          chips: ["📘 Ripassa una lezione", "✍️ Fai un esercizio", "📄 Comprendi un supporto"],
+          chips: ["Ripassa una lezione", "Fai un esercizio", "Comprendi un supporto"],
           chipQuestions: [
             "Puoi spiegarmi questa lezione di arabo in modo semplice?",
             "Fammi un esercizio per praticare l'arabo.",
@@ -197,9 +197,9 @@
       sendTitle: "Senden",
       profiles: {
         teacher: {
-          welcomeTitle: "Willkommen, Lehrkraft 👩‍🏫",
+          welcomeTitle: "Willkommen, Lehrkraft",
           welcomeText: "Bereite deine Unterrichtsstunden vor, finde Ideen für Aktivitäten und begleite deine Schüler mit einem strukturierten Ansatz.",
-          chips: ["📘 Bereite eine Stunde vor", "✍️ Schlage eine Aktivität vor", "📄 Prüfe ein Material"],
+          chips: ["Bereite eine Stunde vor", "Schlage eine Aktivität vor", "Prüfe ein Material"],
           chipQuestions: [
             "Kannst du mir helfen, eine Arabischstunde für meine Schüler vorzubereiten?",
             "Schlage eine einfache Aktivität vor, um die arabischen Buchstaben zu lernen.",
@@ -207,9 +207,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "Hallo, Lernender 👋",
+          welcomeTitle: "Hallo, Lernender",
           welcomeText: "Ich helfe dir, Arabisch Schritt für Schritt zu lernen mit einfachen Erklärungen, praktischen Beispielen und passenden Übungen.",
-          chips: ["📘 Wiederhole eine Lektion", "✍️ Mache eine Übung", "📄 Verstehe ein Material"],
+          chips: ["Wiederhole eine Lektion", "Mache eine Übung", "Verstehe ein Material"],
           chipQuestions: [
             "Kannst du mir diese Arabischlektion einfach erklären?",
             "Mach mir eine Übung zum Üben von Arabisch.",
@@ -224,9 +224,9 @@
       sendTitle: "Verzenden",
       profiles: {
         teacher: {
-          welcomeTitle: "Welkom, docent 👩‍🏫",
+          welcomeTitle: "Welkom, docent",
           welcomeText: "Bereid je lessen voor, vind ideeën voor activiteiten en begeleid je leerlingen met een meer gestructureerde aanpak.",
-          chips: ["📘 Bereid een les voor", "✍️ Stel een activiteit voor", "📄 Bekijk een document"],
+          chips: ["Bereid een les voor", "Stel een activiteit voor", "Bekijk een document"],
           chipQuestions: [
             "Kun je me helpen een Arabische les voor mijn leerlingen voor te bereiden?",
             "Stel een eenvoudige activiteit voor om Arabische letters te leren.",
@@ -234,9 +234,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "Hallo, leerling 👋",
+          welcomeTitle: "Hallo, leerling",
           welcomeText: "Ik help je Arabisch stap voor stap te leren met eenvoudige uitleg, praktische voorbeelden en oefeningen passend bij jouw niveau.",
-          chips: ["📘 Herhaal een les", "✍️ Maak een oefening", "📄 Begrijp een document"],
+          chips: ["Herhaal een les", "Maak een oefening", "Begrijp een document"],
           chipQuestions: [
             "Kun je deze Arabische les eenvoudig uitleggen?",
             "Maak een oefening om Arabisch te oefenen.",
@@ -251,9 +251,9 @@
       sendTitle: "Send",
       profiles: {
         teacher: {
-          welcomeTitle: "Welcome, teacher 👩‍🏫",
+          welcomeTitle: "Welcome, teacher",
           welcomeText: "Prepare your lessons, find activity ideas and support your students with a more structured approach.",
-          chips: ["📘 Prepare a lesson", "✍️ Suggest an activity", "📄 Review a resource"],
+          chips: ["Prepare a lesson", "Suggest an activity", "Review a resource"],
           chipQuestions: [
             "Can you help me prepare an Arabic lesson for my students?",
             "Suggest a simple activity to learn Arabic letters.",
@@ -261,9 +261,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "Hello, learner 👋",
+          welcomeTitle: "Hello, learner",
           welcomeText: "I help you learn Arabic step by step with simple explanations, practical examples and activities suited to your level.",
-          chips: ["📘 Review a lesson", "✍️ Do an exercise", "📄 Understand a resource"],
+          chips: ["Review a lesson", "Do an exercise", "Understand a resource"],
           chipQuestions: [
             "Can you explain this Arabic lesson in a simple way?",
             "Give me an exercise to practice Arabic.",
@@ -278,9 +278,9 @@
       sendTitle: "إرسال",
       profiles: {
         teacher: {
-          welcomeTitle: "أهلاً بك، معلم 👩‍🏫",
+          welcomeTitle: "أهلاً بك، معلم",
           welcomeText: "جهّز دروسك، وابحث عن أفكار الأنشطة، وادعم طلابك بمنهجية أكثر تنظيمًا.",
-          chips: ["📘 جهّز درسًا", "✍️ اقترح نشاطًا", "📄 راجع مصدرًا"],
+          chips: ["جهّز درسًا", "اقترح نشاطًا", "راجع مصدرًا"],
           chipQuestions: [
             "هل تستطيع مساعدتي في إعداد درس عربي لطلابي؟",
             "اقترح نشاطًا بسيطًا لتعلم الحروف العربية.",
@@ -288,9 +288,9 @@
           ],
         },
         learner: {
-          welcomeTitle: "أهلاً بك، متعلم 👋",
+          welcomeTitle: "أهلاً بك، متعلم",
           welcomeText: "سأساعدك على تعلم العربية خطوة بخطوة مع شروحات بسيطة وأمثلة عملية وأنشطة مناسبة لمستواك.",
-          chips: ["📘 راجع درسًا", "✍️ حل تمرينًا", "📄 افهم مصدرًا"],
+          chips: ["راجع درسًا", "حل تمرينًا", "افهم مصدرًا"],
           chipQuestions: [
             "هل يمكنك شرح هذا الدرس العربي بطريقة بسيطة؟",
             "اعطني تمرينًا لممارسة العربية.",
@@ -461,11 +461,11 @@
     const greetingWord = GREETING_WORDS[lang] || GREETING_WORDS.fr;
     if (normalizedProfile === "teacher") {
       const title = TEACHER_TITLE[lang] || TEACHER_TITLE.fr;
-      return `${greetingWord} ${title} ${name} 👩‍🏫`;
+      return `${greetingWord} ${title} ${name}`;
     }
     const civilityLabels = CIVILITY_LABELS[lang] || CIVILITY_LABELS.fr;
     const civilityLabel = civilityLabels[getUserCivility()];
-    return `${greetingWord} ${civilityLabel} ${name} 👋`;
+    return `${greetingWord} ${civilityLabel} ${name}`;
   }
 
   function applyProfileToPage(profile) {
@@ -518,7 +518,7 @@
       btn.type = "button";
       btn.className = "m3a-lang-btn" + (option.code === current ? " active" : "");
       btn.dataset.lang = option.code;
-      btn.innerHTML = `<span>${option.flag}</span><span>${option.label}</span>`;
+      btn.innerHTML = `<span class="m3a-code">${option.flag}</span><span>${option.label}</span>`;
       btn.addEventListener("click", () => {
         applyLanguageToPage(option.code);
         container.querySelectorAll(".m3a-lang-btn").forEach((el) => {
@@ -537,14 +537,14 @@
     const current = getProfile();
     const labels = PROFILE_LABELS[getLanguage()] || PROFILE_LABELS.fr;
     [
-      { code: "teacher", label: labels.teacher, icon: "👩‍🏫" },
-      { code: "learner", label: labels.learner, icon: "🎓" },
+      { code: "teacher", label: labels.teacher, icon: "fa-chalkboard-user" },
+      { code: "learner", label: labels.learner, icon: "fa-graduation-cap" },
     ].forEach((option) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "m3a-profile-btn" + (option.code === current ? " active" : "");
       btn.dataset.profile = option.code;
-      btn.innerHTML = `<span>${option.icon}</span><span>${option.label}</span>`;
+      btn.innerHTML = `<i class="fa-solid ${option.icon}"></i><span>${option.label}</span>`;
       btn.addEventListener("click", () => {
         applyProfileToPage(option.code);
         container.querySelectorAll(".m3a-profile-btn").forEach((el) => {
@@ -567,7 +567,7 @@
       btn.type = "button";
       btn.className = "m3a-profile-btn" + (option.code === current ? " active" : "");
       btn.dataset.level = option.code;
-      btn.innerHTML = `<span>${option.icon}</span><span>${labels[option.code]}</span>`;
+      btn.innerHTML = `${levelDots(option.rank)}<span>${labels[option.code]}</span>`;
       btn.addEventListener("click", () => {
         applyLevelToPage(option.code);
         container.querySelectorAll(".m3a-profile-btn").forEach((el) => {
@@ -581,6 +581,13 @@
 
   // ---------- Modale d'accueil (langue + profil + niveau + centres d'interet) ----------
 
+  // Petit indicateur de niveau (1 à 3 barres) à la place d'un emoji
+  function levelDots(rank) {
+    let html = '<span class="m3a-level-bars" aria-hidden="true">';
+    for (let i = 1; i <= 3; i++) html += `<i class="${i <= rank ? "on" : ""}"></i>`;
+    return html + "</span>";
+  }
+
   function injectStyles() {
     if (document.getElementById("mo3allim-personalization-styles")) return;
     const style = document.createElement("style");
@@ -588,7 +595,7 @@
     style.textContent = `
       .m3a-overlay {
         position: fixed; inset: 0; z-index: 9999;
-        background: rgba(26, 26, 46, 0.55);
+        background: rgba(17, 24, 39, 0.45);
         backdrop-filter: blur(6px);
         display: flex; align-items: center; justify-content: center;
         padding: 20px;
@@ -596,95 +603,108 @@
       }
       .m3a-overlay.m3a-visible { opacity: 1; }
       .m3a-modal {
+        position: relative;
         background: var(--bg-white, #fff);
-        border-radius: var(--radius-lg, 20px);
-        box-shadow: var(--shadow-lg, 0 16px 48px rgba(0,0,0,0.2));
-        max-width: 460px; width: 100%;
+        border: 1px solid var(--border, #e5e7eb);
+        border-radius: 22px;
+        box-shadow: var(--shadow-lg, 0 24px 48px -16px rgba(17,24,39,0.25));
+        max-width: 480px; width: 100%;
         max-height: 88vh; overflow-y: auto;
-        padding: 28px 26px 24px;
-        font-family: 'Nunito', inherit;
-        color: var(--text-dark, #1A1A2E);
-        transform: scale(0.95) translateY(8px);
+        padding: 30px 28px 24px;
+        font-family: var(--font, 'Inter', sans-serif);
+        color: var(--text-dark, #111827);
+        transform: scale(0.96) translateY(8px);
         transition: transform 0.2s ease;
       }
-      .m3a-overlay.m3a-visible .m3a-modal { transform: scale(1) translateY(0); }
-      .m3a-modal-icon { font-size: 30px; margin-bottom: 6px; }
-      .m3a-modal-icon--mascot { display: flex; }
-      .m3a-mascot-icon-img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
+      .m3a-modal::before {
+        content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 3px; border-radius: 0 0 3px 3px;
+        background: linear-gradient(90deg, var(--primary, #1a5f4a), var(--gold, #c9a227), var(--accent, #c41e3a));
+      }
+      .m3a-overlay.m3a-visible .m3a-modal { transform: none; }
+      .m3a-modal-icon {
+        width: 52px; height: 52px; margin-bottom: 14px; border-radius: 16px;
+        display: flex; align-items: center; justify-content: center; font-size: 20px;
+        background: var(--primary-lighter, #e8f5f0); color: var(--primary, #1a5f4a);
+      }
+      .m3a-modal-icon--mascot { padding: 3px; border-radius: 50%; background: linear-gradient(135deg, var(--primary, #1a5f4a), var(--gold, #c9a227)); }
+      .m3a-mascot-icon-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; border: 3px solid #fff; }
       .m3a-modal h3 {
-        font-family: 'Outfit', inherit; font-weight: 800;
-        margin: 0 0 4px; font-size: 1.25em;
-        color: var(--text-dark, #1A1A2E);
+        font-weight: 800; letter-spacing: -0.01em;
+        margin: 0 0 6px; font-size: 1.3em;
+        color: var(--text-dark, #111827);
       }
       .m3a-modal p.m3a-sub {
-        margin: 0 0 16px; opacity: 0.75; font-size: 0.92em; line-height: 1.4;
+        margin: 0 0 20px; color: var(--text-medium, #4b5563); font-size: 0.93em; line-height: 1.55;
       }
       .m3a-section-label {
-        font-size: 0.78em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
-        opacity: 0.55; margin: 14px 0 8px;
+        font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-light, #6b7280); margin: 18px 0 10px;
       }
-      .m3a-section-label:first-of-type { margin-top: 0; }
+      .m3a-sub + .m3a-section-label { margin-top: 0; }
       .m3a-lang-grid, .m3a-profile-grid, .m3a-level-grid, .m3a-chip-grid {
         display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px;
       }
-      .m3a-chip-grid { margin-bottom: 18px; }
-      .m3a-lang-btn, .m3a-profile-btn {
-        border: 1.5px solid var(--border, rgba(0,0,0,0.12));
-        border-radius: 999px;
-        padding: 7px 13px;
-        cursor: pointer;
-        background: transparent;
-        font-size: 0.86em;
-        font-weight: 700;
-        display: flex; align-items: center; gap: 6px;
-        transition: all 0.15s ease;
-        color: var(--text-medium, #4A4A68);
-      }
-      .m3a-lang-btn:hover, .m3a-profile-btn:hover { border-color: var(--primary, #0F6657); color: var(--primary, #0F6657); }
-      .m3a-lang-btn.active, .m3a-profile-btn.active {
-        background: linear-gradient(135deg, var(--primary, #0F6657), var(--primary-light, #14A089));
-        color: white;
-        border-color: transparent;
-      }
-      .m3a-chip {
-        border: 1.5px solid var(--border, rgba(0,0,0,0.12));
+      .m3a-chip-grid { margin-bottom: 22px; }
+      .m3a-lang-btn, .m3a-profile-btn, .m3a-chip {
+        border: 1px solid var(--border, #e5e7eb);
         border-radius: 999px;
         padding: 8px 14px;
         cursor: pointer;
-        background: transparent;
-        font-size: 0.9em;
+        background: var(--bg-white, #fff);
+        font-family: inherit;
+        font-size: 0.87em;
         font-weight: 600;
+        display: flex; align-items: center; gap: 8px;
         transition: all 0.15s ease;
+        color: var(--text-medium, #4b5563);
         user-select: none;
-        color: var(--text-medium, #4A4A68);
       }
-      .m3a-chip:hover { border-color: var(--primary, #0F6657); color: var(--primary, #0F6657); }
-      .m3a-chip.m3a-selected {
-        background: linear-gradient(135deg, var(--primary, #0F6657), var(--primary-light, #14A089));
-        color: white;
-        border-color: transparent;
+      .m3a-lang-btn:hover, .m3a-profile-btn:hover, .m3a-chip:hover {
+        border-color: var(--primary-light, #2d8b6f); color: var(--primary, #1a5f4a); background: var(--primary-lighter, #e8f5f0);
       }
+      .m3a-lang-btn.active, .m3a-profile-btn.active, .m3a-chip.m3a-selected {
+        background: var(--primary, #1a5f4a);
+        border-color: var(--primary, #1a5f4a);
+        color: #fff;
+      }
+      .m3a-code {
+        font-size: 0.78em; font-weight: 700; letter-spacing: 0.04em;
+        padding: 2px 6px; border-radius: 6px;
+        background: var(--primary-lighter, #e8f5f0); color: var(--primary, #1a5f4a);
+      }
+      .m3a-lang-btn.active .m3a-code { background: rgba(255,255,255,0.2); color: #fff; }
+      .m3a-level-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+      .m3a-level-bars i { width: 3px; border-radius: 2px; background: currentColor; opacity: 0.25; }
+      .m3a-level-bars i:nth-child(1) { height: 5px; }
+      .m3a-level-bars i:nth-child(2) { height: 8px; }
+      .m3a-level-bars i:nth-child(3) { height: 12px; }
+      .m3a-level-bars i.on { opacity: 1; }
       .m3a-modal-actions { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
       .m3a-modal button.m3a-save {
         border: none;
-        border-radius: 100px;
-        padding: 11px 22px;
-        background: linear-gradient(135deg, var(--primary, #0F6657), var(--primary-light, #14A089));
-        color: white;
+        border-radius: 12px;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, var(--primary, #1a5f4a), var(--primary-light, #2d8b6f));
+        color: #fff;
         cursor: pointer;
+        font-family: inherit;
         font-size: 0.95em;
         font-weight: 700;
-        transition: opacity 0.15s ease;
+        box-shadow: 0 8px 18px -8px rgba(26, 95, 74, 0.6);
+        transition: opacity 0.15s ease, transform 0.15s ease;
       }
-      .m3a-modal button.m3a-save:disabled { opacity: 0.45; cursor: default; }
+      .m3a-modal button.m3a-save:hover { transform: translateY(-1px); }
+      .m3a-modal button.m3a-save:disabled { opacity: 0.45; cursor: default; transform: none; box-shadow: none; }
+      .m3a-modal button.m3a-save--full { width: 100%; }
       .m3a-skip {
-        background: none; border: none; opacity: 0.65; cursor: pointer;
-        font-size: 0.88em; text-decoration: underline; color: var(--text-medium, #4A4A68);
+        background: none; border: none; cursor: pointer; font-family: inherit;
+        font-size: 0.88em; font-weight: 600; color: var(--text-light, #6b7280);
       }
+      .m3a-skip:hover { color: var(--primary, #1a5f4a); text-decoration: underline; }
       .m3a-recommend-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
       .m3a-recommend-title { font-size: 0.85em; font-weight: 700; opacity: 0.7; margin-bottom: 2px; }
       .m3a-recommend-item {
-        border: 1px solid var(--border, rgba(0,0,0,0.1));
+        border: 1px solid var(--border, #e5e7eb);
         border-radius: 10px;
         padding: 8px 12px;
         font-size: 0.88em;
@@ -694,7 +714,7 @@
       .m3a-recommend-item .m3a-recommend-topics { opacity: 0.65; }
       .m3a-recommend-item .m3a-recommend-reason { opacity: 0.55; font-size: 0.92em; font-style: italic; }
       @media (max-width: 480px) {
-        .m3a-modal { padding: 22px 18px 18px; }
+        .m3a-modal { padding: 26px 18px 18px; }
       }
     `;
     document.head.appendChild(style);
@@ -742,8 +762,8 @@
     overlay.className = "m3a-overlay";
     overlay.innerHTML = `
       <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Personnalisation de l'apprentissage">
-        <div class="m3a-modal-icon m3a-modal-icon--mascot"><img src="/static/assets/mascot-mo3allimai.png" alt="Mo3allimAI" class="m3a-mascot-icon-img"></div>
-        <h3>Personnalise ton apprentissage 🎯</h3>
+        <div class="m3a-modal-icon m3a-modal-icon--mascot"><img src="/static/assets/mascot-mo3allimai.webp" alt="" class="m3a-mascot-icon-img"></div>
+        <h3>Personnalise ton apprentissage</h3>
         <p class="m3a-sub">${subtitle}</p>
 
         <div class="m3a-section-label">Langue</div>
@@ -772,7 +792,7 @@
     const langGrid = overlay.querySelector('[data-role="lang"]');
     renderPickerButtons(
       langGrid, LANGUAGE_OPTIONS, getLanguage(),
-      (o) => `<span>${o.flag}</span><span>${o.label}</span>`,
+      (o) => `<span class="m3a-code">${o.flag}</span><span>${o.label}</span>`,
       "lang",
       (code) => applyLanguageToPage(code)
     );
@@ -793,7 +813,7 @@
     const levelLabels = LEVEL_LABELS[getLanguage()] || LEVEL_LABELS.fr;
     renderPickerButtons(
       levelGrid, LEVEL_OPTIONS, getLevel(),
-      (o) => `<span>${o.icon}</span><span>${levelLabels[o.code]}</span>`,
+      (o) => `${levelDots(o.rank)}<span>${levelLabels[o.code]}</span>`,
       "level",
       (code) => applyLevelToPage(code)
     );
@@ -805,7 +825,7 @@
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "m3a-chip" + (selected.has(t.id) ? " m3a-selected" : "");
-      chip.textContent = `${t.emoji} ${t.label}`;
+      chip.textContent = t.label;
       chip.dataset.id = t.id;
       chip.addEventListener("click", () => {
         chip.classList.toggle("m3a-selected");
@@ -874,7 +894,7 @@
     overlay.className = "m3a-overlay m3a-visible";
     overlay.innerHTML = `
       <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Inscription requise">
-        <div class="m3a-modal-icon">🔒</div>
+        <div class="m3a-modal-icon"><i class="fa-solid fa-lock"></i></div>
         <h3>Inscription requise</h3>
         <p class="m3a-sub">Pour discuter avec Mo3allimAI, inscris-toi d'abord et choisis ton profil (apprenant ou enseignant) depuis le site.</p>
       </div>
@@ -930,11 +950,11 @@
     overlay.className = "m3a-overlay";
     overlay.innerHTML = `
       <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Préférences enregistrées">
-        <div class="m3a-modal-icon">✨</div>
+        <div class="m3a-modal-icon"><i class="fa-solid fa-check"></i></div>
         <h3>Parfait !</h3>
-        <p class="m3a-sub">Tes préférences sont enregistrées. Mo3allimAI adaptera désormais ses réponses et ses exemples pour rendre l'apprentissage encore plus ludique et personnalisé. Bonne chance ! 🦉</p>
+        <p class="m3a-sub">Tes préférences sont enregistrées. Mo3allimAI adaptera désormais ses réponses et ses exemples pour rendre l'apprentissage encore plus ludique et personnalisé. Bonne chance !</p>
         <div class="m3a-modal-actions">
-          <button class="m3a-save" style="width: 100%;">Commencer</button>
+          <button class="m3a-save m3a-save--full">Commencer</button>
         </div>
       </div>
     `;
@@ -970,5 +990,7 @@
     setLevel,
     applyLevelToPage,
     initLevelSelector,
+    getUserName,
+    getUserCivility,
   };
 })(window);

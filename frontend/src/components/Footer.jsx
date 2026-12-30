@@ -21,7 +21,7 @@ const partnerLinks = [
   { label: 'AMIIA', href: 'https://www.amiia.ma/' },
 ]
 
-const team = ['LATIFI Noura', 'LAAFAR Othman', 'LASSANA Kouma']
+const team = ['LATIFI Noura', 'LAAFAR Othman', 'LASSANA Kouma', 'IBBAKH Hassan']
 
 function Footer() {
   const currentYear = new Date().getFullYear()
