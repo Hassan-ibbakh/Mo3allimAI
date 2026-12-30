@@ -235,7 +235,6 @@ Mo3allimAI/
 │   ├── tts_utils.py         Synthèse vocale (Piper, gTTS)
 │   ├── interests_config.py  Centres d'intérêt et mots-clés
 │   ├── static/              Chatbot autonome (page servie sur « / ») et personnalisation
-│   ├── landingpage/         Page de présentation statique
 │   └── requirements.txt
 └── frontend/                Application React (Vite)
     ├── src/pages/           Accueil, connexion, inscription, profil, chatbot, 404
