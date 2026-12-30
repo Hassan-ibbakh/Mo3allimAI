@@ -80,17 +80,17 @@
     es: { teacher: "Docente", learner: "Aprendiz", title: "Perfil" },
     it: { teacher: "Insegnante", learner: "Studente", title: "Profilo" },
     de: { teacher: "Lehrkraft", learner: "Lernender", title: "Profil" },
-    nl: { teacher: "Docent", learner: "Lerenden", title: "Profiel" },
+    nl: { teacher: "Docent", learner: "Leerling", title: "Profiel" },
     en: { teacher: "Teacher", learner: "Learner", title: "Profile" },
     ar: { teacher: "معلّم", learner: "متعلّم", title: "الملف الشخصي" },
   };
 
   const RECOMMEND_TITLES = {
     fr: "Recommandé pour vous :",
-    es: "Recomendado para ti:",
-    it: "Consigliato per te:",
-    de: "Für dich empfohlen:",
-    nl: "Aanbevolen voor jou:",
+    es: "Recomendado para usted:",
+    it: "Consigliato per Lei:",
+    de: "Für Sie empfohlen:",
+    nl: "Aanbevolen voor u:",
     en: "Recommended for you:",
     ar: "مقترح لك:",
   };
@@ -98,7 +98,7 @@
   // Utilises pour construire l'accueil personnalise "Bonjour Monsieur/
   // Madame [Nom]" (apprenant) ou "Bonjour Professeur [Nom]" (enseignant)
   // quand le nom est transmis par le site (voir readNameFromUrl).
-  const GREETING_WORDS = { fr: "Bonjour", es: "Hola", it: "Ciao", de: "Hallo", nl: "Hallo", en: "Hello" };
+  const GREETING_WORDS = { fr: "Bonjour", es: "Hola", it: "Salve", de: "Guten Tag", nl: "Goedendag", en: "Hello" };
   const CIVILITY_LABELS = {
     fr: { M: "Monsieur", Mme: "Madame" },
     es: { M: "Señor", Mme: "Señora" },
@@ -139,108 +139,108 @@
     },
     es: {
       brandTagline: "Asistente de clases de árabe",
-      placeholder: "Escribe tu pregunta aquí...",
+      placeholder: "Escriba su pregunta aquí...",
       sendTitle: "Enviar",
       profiles: {
         teacher: {
           welcomeTitle: "Bienvenido, docente",
-          welcomeText: "Prepara tus clases, encuentra ideas de actividades y acompaña a tus alumnos con un enfoque más estructurado.",
-          chips: ["Prepara una clase", "Propón una actividad", "Revisa un material"],
+          welcomeText: "Prepare sus clases, encuentre ideas de actividades y acompañe a sus alumnos con un enfoque más estructurado.",
+          chips: ["Preparar una clase", "Proponer una actividad", "Revisar un material"],
           chipQuestions: [
-            "¿Puedes ayudarme a preparar una clase de árabe para mis alumnos?",
-            "Propón una actividad sencilla para aprender las letras árabes.",
+            "¿Puede ayudarme a preparar una clase de árabe para mis alumnos?",
+            "Propóngame una actividad sencilla para aprender las letras árabes.",
             "¿Qué material pedagógico podría usar hoy?",
           ],
         },
         learner: {
-          welcomeTitle: "Hola, aprendiz",
-          welcomeText: "Te ayudo a aprender árabe paso a paso con explicaciones sencillas, ejemplos prácticos y actividades adaptadas a tu nivel.",
-          chips: ["Repasa una lección", "Haz un ejercicio", "Entiende un material"],
+          welcomeTitle: "Bienvenido, aprendiz",
+          welcomeText: "Le ayudo a aprender árabe paso a paso con explicaciones sencillas, ejemplos prácticos y actividades adaptadas a su nivel.",
+          chips: ["Repasar una lección", "Hacer un ejercicio", "Entender un material"],
           chipQuestions: [
-            "¿Puedes explicarme esta lección de árabe de forma sencilla?",
-            "Hazme un ejercicio para practicar árabe.",
-            "Ayúdame a entender este material de clase.",
+            "¿Puede explicarme esta lección de árabe de forma sencilla?",
+            "Propóngame un ejercicio para practicar árabe.",
+            "Ayúdeme a entender este material de clase.",
           ],
         },
       },
     },
     it: {
       brandTagline: "Assistente per le lezioni di arabo",
-      placeholder: "Scrivi la tua domanda qui...",
+      placeholder: "Scriva la sua domanda qui...",
       sendTitle: "Invia",
       profiles: {
         teacher: {
           welcomeTitle: "Benvenuto, insegnante",
-          welcomeText: "Prepara le tue lezioni, trova idee per attività e accompagna gli studenti con un approccio più strutturato.",
-          chips: ["Prepara una lezione", "Proponi un'attività", "Consulta un supporto"],
+          welcomeText: "Prepari le sue lezioni, trovi idee per le attività e accompagni i suoi studenti con un approccio più strutturato.",
+          chips: ["Preparare una lezione", "Proporre un'attività", "Consultare un supporto"],
           chipQuestions: [
-            "Puoi aiutarmi a preparare una lezione di arabo per i miei studenti?",
-            "Proponi un'attività semplice per imparare le lettere arabe.",
+            "Può aiutarmi a preparare una lezione di arabo per i miei studenti?",
+            "Mi proponga un'attività semplice per imparare le lettere arabe.",
             "Quale supporto pedagogico potrei usare oggi?",
           ],
         },
         learner: {
-          welcomeTitle: "Ciao, studente",
-          welcomeText: "Ti aiuto a imparare l'arabo passo dopo passo con spiegazioni semplici, esempi pratici e attività adatte al tuo livello.",
-          chips: ["Ripassa una lezione", "Fai un esercizio", "Comprendi un supporto"],
+          welcomeTitle: "Benvenuto, studente",
+          welcomeText: "La aiuto a imparare l'arabo passo dopo passo con spiegazioni semplici, esempi pratici e attività adatte al suo livello.",
+          chips: ["Ripassare una lezione", "Fare un esercizio", "Capire un supporto"],
           chipQuestions: [
-            "Puoi spiegarmi questa lezione di arabo in modo semplice?",
-            "Fammi un esercizio per praticare l'arabo.",
-            "Aiutami a capire questo supporto di lezione.",
+            "Può spiegarmi questa lezione di arabo in modo semplice?",
+            "Mi proponga un esercizio per praticare l'arabo.",
+            "Mi aiuti a capire questo supporto di lezione.",
           ],
         },
       },
     },
     de: {
       brandTagline: "Assistent für Arabischkurse",
-      placeholder: "Schreibe deine Frage hier...",
+      placeholder: "Schreiben Sie Ihre Frage hier...",
       sendTitle: "Senden",
       profiles: {
         teacher: {
           welcomeTitle: "Willkommen, Lehrkraft",
-          welcomeText: "Bereite deine Unterrichtsstunden vor, finde Ideen für Aktivitäten und begleite deine Schüler mit einem strukturierten Ansatz.",
-          chips: ["Bereite eine Stunde vor", "Schlage eine Aktivität vor", "Prüfe ein Material"],
+          welcomeText: "Bereiten Sie Ihre Unterrichtsstunden vor, finden Sie Ideen für Aktivitäten und begleiten Sie Ihre Schüler mit einem strukturierten Ansatz.",
+          chips: ["Stunde vorbereiten", "Aktivität vorschlagen", "Material prüfen"],
           chipQuestions: [
-            "Kannst du mir helfen, eine Arabischstunde für meine Schüler vorzubereiten?",
-            "Schlage eine einfache Aktivität vor, um die arabischen Buchstaben zu lernen.",
+            "Können Sie mir helfen, eine Arabischstunde für meine Schüler vorzubereiten?",
+            "Schlagen Sie eine einfache Aktivität vor, um die arabischen Buchstaben zu lernen.",
             "Welches pädagogische Material könnte ich heute nutzen?",
           ],
         },
         learner: {
-          welcomeTitle: "Hallo, Lernender",
-          welcomeText: "Ich helfe dir, Arabisch Schritt für Schritt zu lernen mit einfachen Erklärungen, praktischen Beispielen und passenden Übungen.",
-          chips: ["Wiederhole eine Lektion", "Mache eine Übung", "Verstehe ein Material"],
+          welcomeTitle: "Willkommen, Lernender",
+          welcomeText: "Ich helfe Ihnen, Schritt für Schritt Arabisch zu lernen, mit einfachen Erklärungen, praktischen Beispielen und passenden Übungen.",
+          chips: ["Lektion wiederholen", "Übung machen", "Material verstehen"],
           chipQuestions: [
-            "Kannst du mir diese Arabischlektion einfach erklären?",
-            "Mach mir eine Übung zum Üben von Arabisch.",
-            "Hilf mir, dieses Unterrichtsmaterial zu verstehen.",
+            "Können Sie mir diese Arabischlektion einfach erklären?",
+            "Geben Sie mir bitte eine Übung, um Arabisch zu üben.",
+            "Helfen Sie mir, dieses Unterrichtsmaterial zu verstehen.",
           ],
         },
       },
     },
     nl: {
       brandTagline: "Assistent voor Arabische lessen",
-      placeholder: "Typ je vraag hier...",
+      placeholder: "Typ uw vraag hier...",
       sendTitle: "Verzenden",
       profiles: {
         teacher: {
           welcomeTitle: "Welkom, docent",
-          welcomeText: "Bereid je lessen voor, vind ideeën voor activiteiten en begeleid je leerlingen met een meer gestructureerde aanpak.",
-          chips: ["Bereid een les voor", "Stel een activiteit voor", "Bekijk een document"],
+          welcomeText: "Bereid uw lessen voor, vind ideeën voor activiteiten en begeleid uw leerlingen met een meer gestructureerde aanpak.",
+          chips: ["Een les voorbereiden", "Een activiteit voorstellen", "Een document bekijken"],
           chipQuestions: [
-            "Kun je me helpen een Arabische les voor mijn leerlingen voor te bereiden?",
-            "Stel een eenvoudige activiteit voor om Arabische letters te leren.",
+            "Kunt u mij helpen een Arabische les voor mijn leerlingen voor te bereiden?",
+            "Kunt u een eenvoudige activiteit voorstellen om Arabische letters te leren?",
             "Welk pedagogisch materiaal zou ik vandaag kunnen gebruiken?",
           ],
         },
         learner: {
-          welcomeTitle: "Hallo, leerling",
-          welcomeText: "Ik help je Arabisch stap voor stap te leren met eenvoudige uitleg, praktische voorbeelden en oefeningen passend bij jouw niveau.",
-          chips: ["Herhaal een les", "Maak een oefening", "Begrijp een document"],
+          welcomeTitle: "Welkom, leerling",
+          welcomeText: "Ik help u stap voor stap Arabisch te leren, met eenvoudige uitleg, praktische voorbeelden en oefeningen die passen bij uw niveau.",
+          chips: ["Een les herhalen", "Een oefening maken", "Een document begrijpen"],
           chipQuestions: [
-            "Kun je deze Arabische les eenvoudig uitleggen?",
-            "Maak een oefening om Arabisch te oefenen.",
-            "Help me dit lesmateriaal te begrijpen.",
+            "Kunt u deze Arabische les eenvoudig uitleggen?",
+            "Kunt u mij een oefening geven om Arabisch te oefenen?",
+            "Kunt u mij helpen dit lesmateriaal te begrijpen?",
           ],
         },
       },
@@ -485,7 +485,7 @@
         // section "Niveau" dans la modale pour le profil enseignant).
         welcomeText.textContent = normalizedProfile === "teacher"
           ? profileContent.welcomeText
-          : `${profileContent.welcomeText} ${levelLabels.title} : ${levelLabels[currentLevel]}.`;
+          : `${profileContent.welcomeText} ${levelLabels.title}${getLanguage() === "fr" ? " :" : ":"} ${levelLabels[currentLevel]}.`;
       }
 
       const chips = Array.from(document.querySelectorAll(".chip"));
