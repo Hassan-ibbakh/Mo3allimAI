@@ -4,13 +4,21 @@ import { getAccount, isSessionActive, logoutAccount, deleteAccount } from '../ut
 import './ChatbotPage.css'
 import Icon from '../components/Icon'
 
+// Adresse du serveur du chatbot (FastAPI). Configurable au build via
+// VITE_CHATBOT_URL (voir .env.example) pour ne pas dépendre d'une URL ngrok
+// codée en dur.
+const CHATBOT_URL = (
+  import.meta.env.VITE_CHATBOT_URL || 'https://tattoo-trekker-unworldly.ngrok-free.dev'
+).replace(/\/+$/, '')
+const CHATBOT_ORIGIN = new URL(CHATBOT_URL).origin
+
 function buildChatbotUrl(profile, name, civility) {
   const params = new URLSearchParams()
   if (profile) params.set('profile', profile)
   if (name) params.set('name', name)
   if (civility) params.set('civility', civility)
   const query = params.toString()
-  return `https://tattoo-trekker-unworldly.ngrok-free.dev${query ? `?${query}` : ''}`
+  return `${CHATBOT_URL}/${query ? `?${query}` : ''}`
 }
 
 function ChatbotPage({ profile }) {
@@ -30,6 +38,10 @@ function ChatbotPage({ profile }) {
   // de gerer la deconnexion / suppression de compte a sa place.
   useEffect(() => {
     function handleMessage(event) {
+      // On n'accepte que les messages venant du chatbot lui-même : sans ce
+      // contrôle, n'importe quelle autre fenêtre pourrait déclencher une
+      // déconnexion ou la suppression du compte.
+      if (event.origin !== CHATBOT_ORIGIN) return
       if (!event.data || typeof event.data !== 'object') return
       if (event.data.type === 'mo3allimai:logout') {
         logoutAccount()
@@ -53,8 +65,8 @@ function ChatbotPage({ profile }) {
           <div className="chatbot-gate-icon"><Icon name="lock" /></div>
           <h1>Inscription requise</h1>
           <p>
-            Pour discuter avec Mo3allimAI, inscris-toi d'abord (ou connecte-toi
-            si tu as déjà un compte sur cet appareil).
+            Pour discuter avec Mo3allimAI, inscrivez-vous d'abord (ou connectez-vous
+            si vous avez déjà un compte sur cet appareil).
           </p>
           <div className="chatbot-gate-actions">
             <Link to="/register" className="chatbot-gate-btn chatbot-gate-btn--primary">
@@ -76,7 +88,7 @@ function ChatbotPage({ profile }) {
       <div className="chatbot-gate">
         <div className="chatbot-gate-card">
           <div className="chatbot-gate-icon"><Icon name="userCheck" /></div>
-          <h1>Content de te revoir, {account.name || 'toi'} !</h1>
+          <h1>Bon retour, {account.name || 'parmi nous'} !</h1>
           <p>
             {effectiveProfile === 'teacher'
               ? 'Continuer en tant qu\'enseignant ?'
@@ -94,7 +106,6 @@ function ChatbotPage({ profile }) {
           <button
             type="button"
             className="chatbot-gate-link"
-            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
             onClick={() => { logoutAccount(); navigate('/login') }}
           >
             Ce n'est pas moi / se déconnecter
@@ -107,7 +118,8 @@ function ChatbotPage({ profile }) {
   return (
     <iframe
       src={buildChatbotUrl(effectiveProfile, account.name, account.civility)}
-      title="Mo3allimAI Chatbot"
+      title="Mo3allimAI — assistant de conversation"
+      allow="autoplay; clipboard-write"
       style={{
         width: "100%",
         height: "100vh",

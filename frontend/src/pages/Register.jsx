@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { saveAccount, startSession } from '../utils/account'
+import { saveAccount, startSession, MIN_PASSWORD_LENGTH } from '../utils/account'
 import './Register.css'
 
 function Register() {
@@ -10,10 +10,18 @@ function Register() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    const account = saveAccount({ name: name.trim(), email: email.trim(), password, civility })
+    setError('')
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères.`)
+      return
+    }
+    setSubmitting(true)
+    const account = await saveAccount({ name: name.trim(), email: email.trim(), password, civility })
+    setSubmitting(false)
     if (!account) {
       setError("Un compte existe déjà sur cet appareil, avec un profil définitif. Supprimez-le depuis le chatbot (menu du compte) pour pouvoir en créer un nouveau avec un autre profil.")
       return
@@ -45,6 +53,7 @@ function Register() {
             Nom complet
             <input
               type="text"
+              autoComplete="name"
               placeholder="Votre nom"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -64,6 +73,7 @@ function Register() {
             Adresse email
             <input
               type="email"
+              autoComplete="email"
               placeholder="votre@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -75,17 +85,19 @@ function Register() {
             Mot de passe
             <input
               type="password"
-              placeholder="Votre mot de passe"
+              autoComplete="new-password"
+              placeholder={`Au moins ${MIN_PASSWORD_LENGTH} caractères`}
+              minLength={MIN_PASSWORD_LENGTH}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
           </label>
 
-          {error && <p className="register-error">{error}</p>}
+          {error && <p className="register-error" role="alert">{error}</p>}
 
-          <button type="submit" className="register-submit">
-            Créer mon compte
+          <button type="submit" className="register-submit" disabled={submitting}>
+            {submitting ? 'Création…' : 'Créer mon compte'}
           </button>
 
         </form>

@@ -15,11 +15,10 @@ function Parents() {
             <span className="text-gradient">passion de l'arabe</span>
           </h2>
           <p className="parents__description">
-            Mo3allimAI transforme l'apprentissage de l'arabe en une aventure passionnante 
-            pour vos enfants. Grâce à l'intelligence artificielle et à des thèmes captivants 
-            comme le sport, la cuisine, la culture marocaine, la musique,etc..., vos enfants apprennent naturellement 
-            tout en s'amusant.
-            Avec Mo3allimAI, vous pouvez notamment :
+            Mo3allimAI transforme l'apprentissage de l'arabe en une aventure passionnante
+            pour vos enfants. Grâce à l'intelligence artificielle et à des thèmes captivants
+            (sport, cuisine, musique, culture marocaine…), ils apprennent naturellement,
+            tout en s'amusant. Avec Mo3allimAI, vous bénéficiez notamment de :
           </p>
           
           <ul className="parents__list">
@@ -30,7 +29,7 @@ function Parents() {
                 </svg>
               </span>
               <div>
-                <strong>Suivi de progression en temps réel</strong>
+                <strong>Suivi de la progression</strong>
                 <span>Visualisez les progrès de votre enfant avec des tableaux de bord détaillés</span>
               </div>
             </li>
@@ -41,7 +40,7 @@ function Parents() {
                 </svg>
               </span>
               <div>
-                <strong>Création de contenus adaptés à chaque âge</strong>
+                <strong>Contenus adaptés à chaque âge</strong>
                 <span>Des contenus pédagogiques adaptés au niveau et à l’âge de chaque apprenant.</span>
               </div>
             </li>

@@ -73,10 +73,10 @@ function Teachers() {
             <span className="text-gradient">enseigner l'arabe</span>
           </h2>
           <p className="teachers__description">
-            Mo3allimAI accompagne les enseignants avec des ressources pédagogiques riches, 
-            des outils de suivi de classe et des contenus thématiques actualisés. 
-            Préparez vos élèves à la CAN 2025 et à la Coupe du Monde 2030 avec des leçons 
-            captivantes et pertinentes.
+            Mo3allimAI accompagne les enseignants avec des ressources pédagogiques riches,
+            des outils de suivi de classe et des contenus thématiques actualisés.
+            Préparez vos élèves à la Coupe du Monde 2030 avec des leçons captivantes
+            et ancrées dans l'actualité.
           </p>
 
           <ul className="teachers__list">
@@ -109,8 +109,8 @@ function Teachers() {
                 </svg>
               </span>
               <div>
-                <strong>Contenus actualisés en temps réel</strong>
-                <span>Modules sur la CAN 2025 et la Coupe du Monde 2030 avec données actualisées</span>
+                <strong>Contenus thématiques actualisés</strong>
+                <span>Des modules autour du football, de la Coupe du Monde 2030 et des villes hôtes marocaines</span>
               </div>
             </li>
             <li className="teachers__item">

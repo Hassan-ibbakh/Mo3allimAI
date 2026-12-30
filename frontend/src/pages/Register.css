@@ -144,3 +144,8 @@
 .register-submit:hover {
   background: var(--color-primary-dark);
 }
+.register-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}

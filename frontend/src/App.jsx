@@ -5,6 +5,7 @@ import ChatbotPage from './pages/ChatbotPage'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import ProfileChoice from './pages/ProfileChoice'
+import NotFound from './pages/NotFound'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element={<ProfileChoice />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

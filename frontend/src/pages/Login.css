@@ -126,3 +126,8 @@
   font-weight: 600;
   margin-top: -0.5rem;
 }
+.login-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}

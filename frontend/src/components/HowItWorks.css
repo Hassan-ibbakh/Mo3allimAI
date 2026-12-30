@@ -1,0 +1,153 @@
+/* ============================================
+   COMMENT ÇA MARCHE
+   ============================================ */
+
+.how {
+  position: relative;
+  background: var(--color-white);
+}
+
+.how__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--spacing-3xl);
+}
+
+.how__label {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-lighter);
+  border: 2px solid var(--color-primary-soft);
+  border-radius: var(--radius-full);
+}
+
+.how__title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-gray-900);
+}
+
+.how__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+  counter-reset: none;
+}
+
+.how__step {
+  position: relative;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-2xl);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.how__step:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary-soft);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Flèche de liaison entre les étapes (grand écran) */
+.how__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(var(--spacing-xl) / -2 - 6px);
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid var(--color-secondary);
+  border-right: 2px solid var(--color-secondary);
+  transform: translateY(-50%) rotate(45deg);
+  z-index: 1;
+}
+
+.how__step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+}
+
+.how__step-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 16px;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  box-shadow: 0 8px 18px rgba(26, 95, 74, 0.25);
+}
+
+.how__step-number {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-sand);
+}
+
+.how__step-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: var(--spacing-sm);
+}
+
+.how__step-text {
+  font-size: 0.975rem;
+  line-height: 1.65;
+  color: var(--color-gray-600);
+}
+
+.how__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-3xl);
+}
+
+.how__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-weight: 700;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 22px rgba(26, 95, 74, 0.25);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.how__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(26, 95, 74, 0.35);
+}
+
+@media (max-width: 900px) {
+  .how__title {
+    font-size: 2.1rem;
+  }
+
+  .how__steps {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .how__step:not(:last-child)::after {
+    top: auto;
+    bottom: calc(var(--spacing-xl) / -2 - 6px);
+    right: 50%;
+    transform: translateX(50%) rotate(135deg);
+  }
+}

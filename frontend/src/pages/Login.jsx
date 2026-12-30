@@ -8,10 +8,14 @@ function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    const account = verifyLogin(email.trim(), password)
+    setError('')
+    setSubmitting(true)
+    const account = await verifyLogin(email, password)
+    setSubmitting(false)
     if (!account) {
       setError("Email ou mot de passe incorrect, ou aucun compte trouvé sur cet appareil.")
       return
@@ -46,6 +50,7 @@ function Login() {
             Adresse email
             <input
               type="email"
+              autoComplete="email"
               placeholder="votre@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -57,6 +62,7 @@ function Login() {
             Mot de passe
             <input
               type="password"
+              autoComplete="current-password"
               placeholder="Votre mot de passe"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -64,10 +70,10 @@ function Login() {
             />
           </label>
 
-          {error && <p className="login-error">{error}</p>}
+          {error && <p className="login-error" role="alert">{error}</p>}
 
-          <button type="submit">
-            Se connecter
+          <button type="submit" disabled={submitting}>
+            {submitting ? 'Connexion…' : 'Se connecter'}
           </button>
         </form>
 

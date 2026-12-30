@@ -4,37 +4,37 @@ import Icon from './Icon'
 const features = [
   {
     icon: 'bot',
-    title: 'Chatbot Mo3allimAI',
-    description: 'Un assistant IA interactif qui répond à vos questions, explique la langue arabe et vous accompagne dans votre apprentissage de manière personnalisée.',
+    title: 'Assistant IA Mo3allimAI',
+    description: "Un assistant qui s'appuie sur de vrais supports de cours pour répondre à vos questions, expliquer la langue arabe et signaler les erreurs.",
     gradient: 'green'
   },
   {
     icon: 'book',
-    title: 'Leçons par Thème',
+    title: 'Leçons par thème',
     description: 'Des modules thématiques immersifs autour de la culture marocaine : football, gastronomie, traditions, patrimoine et événements sportifs.',
     gradient: 'gold'
   },
   {
     icon: 'target',
-    title: 'Apprentissage Personnalisé',
-    description: 'Des parcours adaptés à votre âge, votre niveau et vos centres d\'intérêt. Chaque leçon est conçue sur mesure pour maximiser votre progression.',
+    title: 'Apprentissage personnalisé',
+    description: "Des réponses adaptées à votre profil (apprenant ou enseignant), à votre niveau et à vos centres d'intérêt, dans la langue de votre choix.",
     gradient: 'red'
   },
   {
     icon: 'mic',
-    title: 'Pratique Orale Interactive',
-    description: 'Exercez votre prononciation avec des dialogues immersifs, des conversations simulées et des retours instantanés sur votre expression orale.',
+    title: 'Écoute & prononciation',
+    description: "Chaque réponse peut être lue à voix haute, en arabe comme en français, pour travailler la prononciation et la compréhension orale.",
     gradient: 'green'
   },
   {
     icon: 'trophy',
-    title: 'Événements Sportifs',
-    description: 'Apprenez l\'arabe en direct pendant la CAN 2025 et la Coupe du Monde 2030. Des contenus actualisés en temps réel pour une immersion totale.',
+    title: 'Football & Coupe du Monde 2030',
+    description: "Du vocabulaire, des dialogues et des activités autour du football et des villes hôtes, pour apprendre l'arabe avec une passion partagée.",
     gradient: 'gold'
   },
   {
     icon: 'palette',
-    title: 'Culture Marocaine',
+    title: 'Culture marocaine',
     description: 'Découvrez les villes hôtes, la gastronomie, les traditions et l\'histoire du Maroc tout en maîtrisant la langue arabe et le darija.',
     gradient: 'red'
   }

@@ -3,6 +3,8 @@
 Assistant pédagogique pour apprendre l'**arabe** et découvrir la **culture marocaine**.
 Il répond à partir de **vos propres cours** (PDF et DOCX) grâce à une recherche documentaire (RAG), et s'appuie sur un modèle de langage qui tourne **en local** avec Ollama.
 
+**Site en ligne : [mo3allimai.vercel.app](https://mo3allimai.vercel.app)** · Projet réalisé en partenariat avec l'[Université Ibn Tofaïl](https://www.uit.ac.ma/).
+
 ---
 
 ## Sommaire
@@ -13,10 +15,12 @@ Il répond à partir de **vos propres cours** (PDF et DOCX) grâce à une recher
 - [Prérequis](#prérequis)
 - [Installation](#installation)
 - [Lancement](#lancement)
+- [Déploiement du site](#déploiement-du-site)
 - [Configuration](#configuration)
 - [API](#api)
 - [Structure du projet](#structure-du-projet)
 - [Limites connues](#limites-connues)
+- [Équipe](#équipe)
 
 ---
 
@@ -82,8 +86,8 @@ ollama pull bge-m3
 ## Installation
 
 ```bash
-git clone https://github.com/lassana-kouma/MoalimAI.git
-cd MoalimAI
+git clone https://github.com/Hassan-ibbakh/Mo3allimAI.git
+cd Mo3allimAI
 ```
 
 **Backend**
@@ -147,6 +151,20 @@ npm run dev
 
 ---
 
+## Déploiement du site
+
+Le frontend est déployé sur **Vercel** : [mo3allimai.vercel.app](https://mo3allimai.vercel.app).
+
+- La configuration est dans `frontend/vercel.json` : le build est placé sous `/app` (comme sur le serveur FastAPI), la racine `/` redirige vers `/app/`, et toutes les routes React renvoient vers `index.html`.
+- Le chatbot (FastAPI + Ollama) tourne sur une machine locale exposée par un tunnel (ngrok). Son adresse est lue au build dans la variable `VITE_CHATBOT_URL` (voir `frontend/.env.example`). Sur Vercel : *Settings → Environment Variables*.
+
+```bash
+cd frontend
+vercel deploy --prod
+```
+
+---
+
 ## Configuration
 
 Les modèles et l'adresse d'Ollama se règlent par variables d'environnement :
@@ -156,6 +174,12 @@ Les modèles et l'adresse d'Ollama se règlent par variables d'environnement :
 | `OLLAMA_HOST` | `http://localhost:11434` | Adresse du serveur Ollama |
 | `CHAT_MODEL` | `qwen3:8b` | Modèle de conversation |
 | `EMBED_MODEL` | `bge-m3:latest` | Modèle d'embeddings |
+
+Côté frontend :
+
+| Variable | Rôle |
+|---|---|
+| `VITE_CHATBOT_URL` | Adresse publique du serveur du chatbot, chargée dans la page `/chatbot` |
 
 Exemple :
 
@@ -192,12 +216,14 @@ Exemple de requête pour `/api/chat` :
 
 Le flux SSE renvoie des événements `token` (morceaux de texte), éventuellement `correction` (note de vérification), `error`, puis `done`.
 
+Limites appliquées par le serveur (exposé publiquement via le tunnel) : message de 4 000 caractères au plus, historique limité aux 40 derniers messages `user`/`assistant` (les autres rôles sont ignorés), texte de synthèse vocale de 8 000 caractères au plus. Une requête trop longue reçoit une erreur `422`.
+
 ---
 
 ## Structure du projet
 
 ```
-MoalimAI/
+Mo3allimAI/
 ├── docs/                    Schéma du pipeline
 ├── chatbot/                 Backend Python
 │   ├── chat_server.py       Serveur FastAPI, prompts, filtres, routes
@@ -210,9 +236,11 @@ MoalimAI/
 │   ├── landingpage/         Page de présentation statique
 │   └── requirements.txt
 └── frontend/                Application React (Vite)
-    ├── src/pages/           Accueil, connexion, inscription, profil, chatbot
-    ├── src/components/      Composants de la page d'accueil
-    └── public/              Images et icônes
+    ├── src/pages/           Accueil, connexion, inscription, profil, chatbot, 404
+    ├── src/components/      Sections de la page d'accueil, icônes (Icon.jsx)
+    ├── src/utils/account.js Compte local (mot de passe haché)
+    ├── public/              Images, favicon, image d'aperçu (og-image.jpg)
+    └── vercel.json          Configuration du déploiement Vercel
 ```
 
 ---
@@ -222,3 +250,13 @@ MoalimAI/
 - La qualité de l'arabe généré dépend du modèle local utilisé. Les erreurs de langue viennent des capacités du modèle, pas du code : les filtres et la vérification a posteriori en réduisent l'impact sans l'éliminer.
 - Les réponses sont plus pertinentes quand les cours indexés sont des fichiers texte propres (les scans sont ignorés).
 - Le repli gTTS nécessite une connexion Internet.
+- Les comptes sont gérés uniquement dans le navigateur (`localStorage`) : un compte par appareil, sans synchronisation. Le mot de passe y est stocké sous forme de hachage SHA-256 salé, jamais en clair, mais il ne s'agit pas d'une authentification serveur.
+- Le chatbot n'est joignable que lorsque le serveur local et le tunnel ngrok sont lancés.
+
+---
+
+## Équipe
+
+- **Conception et développement** : LATIFI Noura, LAAFAR Othman, LASSANA Kouma
+- **Encadrement** : Nabil EL MOUTAWAKIL EL ALAMI — CEO de [M2N Link Solutions](https://m2nlinksolutions.com), président de l'[AMIIA](https://www.amiia.ma/)
+- **Partenaire académique** : [Université Ibn Tofaïl](https://www.uit.ac.ma/), Kénitra

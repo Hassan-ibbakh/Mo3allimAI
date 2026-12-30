@@ -1,16 +1,41 @@
-# React + Vite
+# Mo3allimAI — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application React (Vite) de Mo3allimAI : page d'accueil, inscription, connexion, choix du profil et page du chatbot.
 
-Currently, two official plugins are available:
+En ligne : [mo3allimai.vercel.app](https://mo3allimai.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commandes
 
-## React Compiler
+```bash
+npm install        # dépendances
+npm run dev        # serveur de développement : http://localhost:5173/app/
+npm run lint       # ESLint
+npm run build      # build de production dans dist/
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+L'application est servie sous `/app/` (`base` dans `vite.config.js`), aussi bien par le serveur FastAPI du dossier `chatbot/` que sur Vercel.
 
-## Expanding the ESLint configuration
+## Configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Copiez `.env.example` en `.env.local` et renseignez :
+
+| Variable | Rôle |
+|---|---|
+| `VITE_CHATBOT_URL` | Adresse publique du serveur du chatbot (tunnel ngrok, serveur…) |
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `src/pages/` | Pages routées : accueil, inscription, connexion, profil, chatbot, 404 |
+| `src/components/` | Sections de la page d'accueil, `Icon.jsx` (icônes SVG) |
+| `src/utils/account.js` | Compte local stocké dans le navigateur (mot de passe haché) |
+| `public/` | Favicon, images, image d'aperçu pour les réseaux sociaux |
+
+## Déploiement
+
+`vercel.json` construit l'application dans `dist/app`, redirige `/` vers `/app/` et renvoie toutes les routes React vers `index.html`.
+
+```bash
+vercel deploy --prod
+```
