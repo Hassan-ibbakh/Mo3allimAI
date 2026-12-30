@@ -483,6 +483,7 @@ if (window.Mo3allimPersonalization) {
   });
   document.addEventListener('m3a:personalization-changed', () => {
     Mo3allimPersonalization.renderRecommendations(document.querySelector('#m3aRecommend'));
+    updateProgressSummary();
   });
 }
 
@@ -849,24 +850,43 @@ function wireTTSButtons(actionsEl, text) {
 // **SUIVI DE PROGRESSION** : petit resume (nombre de questions posees,
 // themes detectes par mots-cles simples) affiche dans la zone d'accueil
 // et envoye au backend pour que le bot adapte ses suggestions d'exercice.
-function detectTopics(lowercaseLabels) {
+// Identifiants internes (envoyes tels quels au serveur) ; l'affichage passe
+// par PROGRESS_LABELS ci-dessous, dans la langue choisie.
+function detectTopics() {
   return Array.from(new Set(fullHistory.flatMap((m) => {
     const text = String(m.content || '');
     const matches = [];
-    if (/arabe|arab/i.test(text)) matches.push(lowercaseLabels ? 'arabe' : 'Arabe');
-    if (/grammaire|conjug|verbe/i.test(text)) matches.push(lowercaseLabels ? 'grammaire' : 'Grammaire');
-    if (/vocabulaire|mot|lexique/i.test(text)) matches.push(lowercaseLabels ? 'vocabulaire' : 'Vocabulaire');
-    if (/prononciation|alphabet|lettre/i.test(text)) matches.push(lowercaseLabels ? 'prononciation' : 'Prononciation');
+    if (/arabe|arab/i.test(text)) matches.push('arabe');
+    if (/grammaire|conjug|verbe/i.test(text)) matches.push('grammaire');
+    if (/vocabulaire|mot|lexique/i.test(text)) matches.push('vocabulaire');
+    if (/prononciation|alphabet|lettre/i.test(text)) matches.push('prononciation');
     return matches;
   })));
 }
+
+const PROGRESS_LABELS = {
+  fr: { title: 'Progression', questions: 'Questions posées', topics: 'Thèmes suivis', none: 'Aucun thème encore', colon: ' :',
+        names: { arabe: 'Arabe', grammaire: 'Grammaire', vocabulaire: 'Vocabulaire', prononciation: 'Prononciation' } },
+  en: { title: 'Progress', questions: 'Questions asked', topics: 'Topics covered', none: 'No topics yet', colon: ':',
+        names: { arabe: 'Arabic', grammaire: 'Grammar', vocabulaire: 'Vocabulary', prononciation: 'Pronunciation' } },
+  es: { title: 'Progreso', questions: 'Preguntas realizadas', topics: 'Temas tratados', none: 'Ningún tema todavía', colon: ':',
+        names: { arabe: 'Árabe', grammaire: 'Gramática', vocabulaire: 'Vocabulario', prononciation: 'Pronunciación' } },
+  it: { title: 'Progressi', questions: 'Domande poste', topics: 'Argomenti trattati', none: 'Nessun argomento per ora', colon: ':',
+        names: { arabe: 'Arabo', grammaire: 'Grammatica', vocabulaire: 'Vocabolario', prononciation: 'Pronuncia' } },
+  de: { title: 'Fortschritt', questions: 'Gestellte Fragen', topics: 'Behandelte Themen', none: 'Noch keine Themen', colon: ':',
+        names: { arabe: 'Arabisch', grammaire: 'Grammatik', vocabulaire: 'Wortschatz', prononciation: 'Aussprache' } },
+  nl: { title: 'Voortgang', questions: 'Gestelde vragen', topics: 'Behandelde onderwerpen', none: 'Nog geen onderwerpen', colon: ':',
+        names: { arabe: 'Arabisch', grammaire: 'Grammatica', vocabulaire: 'Woordenschat', prononciation: 'Uitspraak' } },
+};
 
 function updateProgressSummary() {
   const container = document.getElementById('progressSummary');
   if (!container) return;
 
   const messageCount = fullHistory.filter((m) => m.role === 'user').length;
-  const topics = detectTopics(false);
+  const topics = detectTopics();
+  const lang = window.Mo3allimPersonalization ? Mo3allimPersonalization.getLanguage() : 'fr';
+  const L = PROGRESS_LABELS[lang] || PROGRESS_LABELS.fr;
 
   if (!messageCount && topics.length === 0) {
     container.style.display = 'none';
@@ -874,11 +894,11 @@ function updateProgressSummary() {
     return;
   }
 
-  const topicText = topics.length ? topics.slice(0, 3).join(' · ') : 'Aucun thème encore';
+  const topicText = topics.length ? topics.slice(0, 3).map((t) => L.names[t] || t).join(' · ') : L.none;
   container.innerHTML = `
-    <div class="progress-title"><i class="fa-solid fa-chart-line"></i> Progression</div>
-    <div class="progress-row">Questions posées : <b>${messageCount}</b></div>
-    <div class="progress-row">Thèmes suivis : <b>${topicText}</b></div>
+    <div class="progress-title"><i class="fa-solid fa-chart-line"></i> ${L.title}</div>
+    <div class="progress-row">${L.questions}${L.colon} <b>${messageCount}</b></div>
+    <div class="progress-row">${L.topics}${L.colon} <b>${topicText}</b></div>
   `;
   container.style.display = 'block';
 }
@@ -886,7 +906,7 @@ function updateProgressSummary() {
 function buildProgressSummary() {
   return {
     message_count: fullHistory.filter((m) => m.role === 'user').length,
-    topics_seen: detectTopics(true),
+    topics_seen: detectTopics(),
     last_focus: fullHistory.length ? 'conversation en cours' : 'début',
   };
 }
