@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 from ollama_utils import embed_text, chat_stream, chat_once, check_ollama, EMBED_MODEL, CHAT_MODEL
 from interests_config import INTERESTS, INTERESTS_BY_ID, detect_topics
@@ -192,10 +192,19 @@ def get_collection():
     return _collection
 
 
+# Limites de taille des requetes : le serveur est expose publiquement (tunnel
+# ngrok), on borne donc ce qu'un client peut envoyer au LLM.
+MAX_MESSAGE_CHARS = 4000
+MAX_HISTORY_MESSAGES = 40
+MAX_HISTORY_MESSAGE_CHARS = 8000
+MAX_TTS_CHARS = 8000
+_ALLOWED_HISTORY_ROLES = {"user", "assistant"}
+
+
 class ChatRequest(BaseModel):
-    message: str
+    message: str = Field(max_length=MAX_MESSAGE_CHARS)
     history: list[dict] = []
-    interests: list[str] = []
+    interests: list[str] = Field(default_factory=list, max_length=50)
     # Nouveaux champs de personnalisation (tous optionnels, retro-compatibles
     # avec un appel qui ne les fournit pas) : langue preferee, profil
     # (enseignant/apprenant), niveau, et un resume de progression cote client.
@@ -204,9 +213,30 @@ class ChatRequest(BaseModel):
     level: Optional[str] = None
     progress: Optional[dict] = None
 
+    @field_validator("history", mode="before")
+    @classmethod
+    def _sanitize_history(cls, value):
+        """Ne garde que des messages {role: user|assistant, content: str}.
+
+        L'historique vient du navigateur : sans ce filtre, un client pourrait
+        y glisser des messages "system" (et donc reecrire les consignes du
+        modele) ou envoyer un historique demesure.
+        """
+        if not isinstance(value, list):
+            return []
+        clean = []
+        for item in value[-MAX_HISTORY_MESSAGES:]:
+            if not isinstance(item, dict):
+                continue
+            role = item.get("role")
+            content = item.get("content")
+            if role in _ALLOWED_HISTORY_ROLES and isinstance(content, str):
+                clean.append({"role": role, "content": content[:MAX_HISTORY_MESSAGE_CHARS]})
+        return clean
+
 
 class TTSRequest(BaseModel):
-    text: str
+    text: str = Field(max_length=MAX_TTS_CHARS)
     lang: Optional[str] = None
 
 
@@ -630,6 +660,7 @@ app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), na
 # servi normalement sur "/". Si "npm run build" n'a pas encore ete lance,
 # ce bloc est simplement ignore (pas de crash au demarrage).
 FRONTEND_DIST = Path(__file__).parent.parent / "frontend" / "dist"
+FRONTEND_DIST_RESOLVED = FRONTEND_DIST.resolve()
 
 if FRONTEND_DIST.is_dir():
     app.mount(
@@ -641,10 +672,14 @@ if FRONTEND_DIST.is_dir():
     @app.get("/app", include_in_schema=False)
     @app.get("/app/{full_path:path}", include_in_schema=False)
     def serve_frontend(full_path: str = ""):
-        # Fichier statique public (favicon.svg, icons.svg...) -> servi tel quel.
-        candidate = FRONTEND_DIST / full_path
-        if full_path and candidate.is_file():
-            return FileResponse(candidate)
+        # Fichier statique public (favicon.svg, images...) -> servi tel quel.
+        # On resout le chemin et on verifie qu'il reste DANS le dossier dist :
+        # sans ce controle, une URL du type /app/..%2F..%2Fchatbot/... pourrait
+        # lire n'importe quel fichier de la machine (path traversal).
+        if full_path:
+            candidate = (FRONTEND_DIST / full_path).resolve()
+            if candidate.is_relative_to(FRONTEND_DIST_RESOLVED) and candidate.is_file():
+                return FileResponse(candidate)
         # Sinon (route cote client React Router : /app/login, /app/chatbot...)
         # -> on renvoie index.html, React Router prend le relais dans le navigateur.
         return FileResponse(FRONTEND_DIST / "index.html")
@@ -945,5 +980,6 @@ def tts(req: TTSRequest):
     except tts_utils.TTSError as e:
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        print(f"  [TTS ERROR] {e}")
+        raise HTTPException(status_code=500, detail="Erreur interne lors de la synthese vocale.")
     return Response(content=audio, media_type="audio/wav")
