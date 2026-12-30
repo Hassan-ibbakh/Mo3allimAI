@@ -3,7 +3,7 @@ import Icon from './Icon'
 
 function Teachers() {
   return (
-    <section id="teachers" className="teachers section-padding zellige-pattern-diamond">
+    <section id="teachers" className="teachers section-padding">
       <div className="teachers__shape teachers__shape--1"></div>
       <div className="teachers__shape teachers__shape--2"></div>
       
@@ -67,7 +67,7 @@ function Teachers() {
         </div>
 
         <div className="teachers__content">
-          <span className="teachers__label">Pour les enseignants</span>
+          <span className="eyebrow">Pour les enseignants</span>
           <h2 className="teachers__title">
             Des outils puissants pour{' '}
             <span className="text-gradient">enseigner l'arabe</span>
@@ -82,9 +82,7 @@ function Teachers() {
           <ul className="teachers__list">
             <li className="teachers__item">
               <span className="teachers__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Tableau de bord de classe</strong>
@@ -93,9 +91,7 @@ function Teachers() {
             </li>
             <li className="teachers__item">
               <span className="teachers__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Ressources pédagogiques prêtes à l'emploi</strong>
@@ -104,9 +100,7 @@ function Teachers() {
             </li>
             <li className="teachers__item">
               <span className="teachers__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Contenus thématiques actualisés</strong>
@@ -115,9 +109,7 @@ function Teachers() {
             </li>
             <li className="teachers__item">
               <span className="teachers__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Personnalisation par niveau</strong>

@@ -9,7 +9,7 @@ function Parents() {
       
       <div className="container parents__container">
         <div className="parents__content">
-          <span className="parents__label">Pour les parents</span>
+          <span className="eyebrow">Pour les parents</span>
           <h2 className="parents__title">
             Donnez à vos enfants la{' '}
             <span className="text-gradient">passion de l'arabe</span>
@@ -24,9 +24,7 @@ function Parents() {
           <ul className="parents__list">
             <li className="parents__item">
               <span className="parents__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Suivi de la progression</strong>
@@ -35,9 +33,7 @@ function Parents() {
             </li>
             <li className="parents__item">
               <span className="parents__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Contenus adaptés à chaque âge</strong>
@@ -46,9 +42,7 @@ function Parents() {
             </li>
             <li className="parents__item">
               <span className="parents__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Immersion culturelle authentique</strong>
@@ -57,9 +51,7 @@ function Parents() {
             </li>
             <li className="parents__item">
               <span className="parents__item-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+                <Icon name="check" strokeWidth={3} />
               </span>
               <div>
                 <strong>Pratique sécurisée avec l'IA</strong>

@@ -46,7 +46,7 @@ function Features() {
       
       <div className="container features__container">
         <div className="features__header">
-          <span className="features__label">Fonctionnalités</span>
+          <span className="eyebrow">Fonctionnalités</span>
           <h2 className="features__title">
             Tout ce dont vous avez besoin pour{' '}
             <span className="text-gradient">maîtriser l'arabe</span>

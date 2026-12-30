@@ -90,29 +90,35 @@ function Hero() {
             />
           </div>
 
-          <div className="hero__floating-card hero__floating-card--1" aria-hidden="true">
-            <span className="hero__floating-icon hero__floating-icon--red"><Icon name="flame" /></span>
-            <div>
-              <strong>Série de 12 jours</strong>
-              <small>Continuez comme ça</small>
+          {/* Aperçu d'un vrai échange avec l'assistant */}
+          <figure className="hero__chat" aria-label="Exemple d'échange avec l'assistant Mo3allimAI">
+            <figcaption className="hero__chat-head">
+              <img src={mascot} alt="" className="hero__chat-avatar" width="40" height="40" />
+              <span>
+                <strong>Mo3allimAI</strong>
+                <small><span className="hero__chat-dot" aria-hidden="true" />Assistant d'arabe</small>
+              </span>
+            </figcaption>
+            <div className="hero__chat-body">
+              <p className="hero__chat-msg hero__chat-msg--user">
+                Comment dit-on « merci » en arabe ?
+              </p>
+              <div className="hero__chat-msg hero__chat-msg--bot">
+                <p>
+                  On dit <span className="hero__chat-ar" lang="ar" dir="rtl">شُكْرًا</span>{' '}
+                  (<em>choukran</em>).
+                </p>
+                <p>
+                  Pour répondre « de rien » :{' '}
+                  <span className="hero__chat-ar" lang="ar" dir="rtl">عَفْوًا</span>{' '}
+                  (<em>3afwan</em>).
+                </p>
+                <span className="hero__chat-listen" aria-hidden="true">
+                  <Icon name="volume" /> Écouter
+                </span>
+              </div>
             </div>
-          </div>
-
-          <div className="hero__floating-card hero__floating-card--2" aria-hidden="true">
-            <span className="hero__floating-icon"><Icon name="sparkles" /></span>
-            <div>
-              <strong>IA adaptative</strong>
-              <small>Leçon sur mesure</small>
-            </div>
-          </div>
-
-          <div className="hero__floating-card hero__floating-card--3" aria-hidden="true">
-            <span className="hero__floating-icon hero__floating-icon--gold"><Icon name="trophy" /></span>
-            <div>
-              <strong>Niveau intermédiaire</strong>
-              <small>Objectif atteint</small>
-            </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>

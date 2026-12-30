@@ -32,7 +32,7 @@ function Team() {
 
       <div className="container team__container">
         <div className="team__header">
-          <span className="team__label">Encadrement & Partenaires</span>
+          <span className="eyebrow">Encadrement & Partenaires</span>
           <h2 className="team__title">
             Ils accompagnent{' '}
             <span className="text-gradient">Mo3allimAI</span>

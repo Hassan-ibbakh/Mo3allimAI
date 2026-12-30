@@ -25,7 +25,7 @@ function HowItWorks() {
     <section id="comment-ca-marche" className="how section-padding">
       <div className="container">
         <div className="how__header">
-          <span className="how__label">Comment ça marche</span>
+          <span className="eyebrow">Comment ça marche</span>
           <h2 className="how__title">
             Trois étapes pour <span className="text-gradient">commencer</span>
           </h2>
