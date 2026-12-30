@@ -174,6 +174,9 @@ Les modèles et l'adresse d'Ollama se règlent par variables d'environnement :
 | `OLLAMA_HOST` | `http://localhost:11434` | Adresse du serveur Ollama |
 | `CHAT_MODEL` | `qwen3:8b` | Modèle de conversation |
 | `EMBED_MODEL` | `bge-m3:latest` | Modèle d'embeddings |
+| `CHAT_THINK` | *(non défini)* | `false` coupe la « réflexion » cachée de qwen3 : réponses bien plus rapides sur un PC sans carte graphique |
+
+Sur un petit PC (8 Go de mémoire, sans carte graphique), utilisez un modèle léger et coupez la réflexion, par exemple `CHAT_MODEL=qwen3:1.7b CHAT_THINK=false`. La qualité des réponses en arabe est alors nettement moins bonne qu'avec `qwen3:8b`.
 
 Côté frontend :
 

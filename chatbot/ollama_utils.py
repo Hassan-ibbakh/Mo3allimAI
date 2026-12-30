@@ -10,6 +10,11 @@ import requests
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "bge-m3:latest")
 CHAT_MODEL = os.environ.get("CHAT_MODEL", "qwen3:8b")
+# Mode "reflexion" des modeles qui le proposent (qwen3...). Non defini : on
+# laisse le comportement par defaut d'Ollama. "false" coupe la reflexion
+# cachee : reponses bien plus rapides sur une petite machine sans GPU.
+_THINK_ENV = os.environ.get("CHAT_THINK", "").strip().lower()
+CHAT_THINK = {"true": True, "1": True, "false": False, "0": False}.get(_THINK_ENV)
 
 _SESSION = requests.Session()
 
@@ -68,6 +73,8 @@ def chat_stream(messages, model: str = None, options: dict = None):
         "messages": messages,
         "stream": True,
     }
+    if CHAT_THINK is not None:
+        payload["think"] = CHAT_THINK
     if options:
         payload["options"] = options
 
@@ -95,6 +102,8 @@ def chat_once(messages, model: str = None, options: dict = None) -> str:
     """
     model = model or CHAT_MODEL
     payload = {"model": model, "messages": messages, "stream": False}
+    if CHAT_THINK is not None:
+        payload["think"] = CHAT_THINK
     if options:
         payload["options"] = options
 
