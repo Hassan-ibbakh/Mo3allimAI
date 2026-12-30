@@ -1,124 +1,115 @@
 import './Teachers.css'
 import Icon from './Icon'
 
+const STEPS = [
+  { time: '5 min', title: 'Découvrir', text: 'Observer la forme des trois lettres et compter leurs points.' },
+  { time: '5 min', title: 'Écrire', text: 'Tracer chaque lettre seule, puis attachée à une autre.' },
+  { time: '5 min', title: 'S’exercer', text: 'Lire et recopier trois mots qui commencent par ces lettres.' },
+]
+
+const WORDS = [
+  { ar: 'بَاب', fr: 'porte' },
+  { ar: 'تُفَّاح', fr: 'pommes' },
+  { ar: 'ثَعْلَب', fr: 'renard' },
+]
+
+const BENEFITS = [
+  {
+    title: 'Des activités de classe structurées',
+    text: 'Objectif, déroulé et exercice, avec des variantes selon l’âge et le rythme de vos élèves.',
+  },
+  {
+    title: 'Des exercices écrits en arabe',
+    text: 'Vocabulaire, grammaire, phrases à compléter : chaque mot est en écriture arabe, avec sa traduction.',
+  },
+  {
+    title: 'Appuyé sur vos supports de cours',
+    text: 'Les réponses s’appuient en priorité sur les guides et livrets pédagogiques chargés dans la plateforme.',
+  },
+  {
+    title: 'Trois niveaux de difficulté',
+    text: 'Débutant, intermédiaire ou avancé, pour différencier selon vos groupes.',
+  },
+]
+
 function Teachers() {
   return (
     <section id="teachers" className="teachers section-padding">
-      <div className="teachers__shape teachers__shape--1"></div>
-      <div className="teachers__shape teachers__shape--2"></div>
-      
       <div className="container teachers__container">
         <div className="teachers__visual">
-          <div className="teachers__card">
+          <figure className="teachers__card" aria-label="Exemple d'activité préparée par l'assistant">
             <div className="teachers__card-header">
               <span className="teachers__card-icon"><Icon name="presentation" /></span>
               <div>
-                <div className="teachers__card-title">Espace Enseignant</div>
-                <div className="teachers__card-subtitle">Gérez vos classes</div>
+                <div className="teachers__card-title">Activité de classe</div>
+                <div className="teachers__card-subtitle">Préparée par l'assistant, mode enseignant</div>
               </div>
+              <span className="teachers__card-tag">Exemple</span>
             </div>
 
-            <div className="teachers__class-list">
-              <div className="teachers__class-item teachers__class-item--active">
-                <div className="teachers__class-color" style={{ background: '#1a5f4a' }}></div>
-                <div className="teachers__class-info">
-                  <span className="teachers__class-name">Classe 6ème A</span>
-                  <span className="teachers__class-count">28 élèves</span>
-                </div>
-                <span className="teachers__class-progress">85%</span>
-              </div>
-              <div className="teachers__class-item">
-                <div className="teachers__class-color" style={{ background: '#c9a227' }}></div>
-                <div className="teachers__class-info">
-                  <span className="teachers__class-name">Classe 5ème B</span>
-                  <span className="teachers__class-count">24 élèves</span>
-                </div>
-                <span className="teachers__class-progress">72%</span>
-              </div>
-              <div className="teachers__class-item">
-                <div className="teachers__class-color" style={{ background: '#c41e3a' }}></div>
-                <div className="teachers__class-info">
-                  <span className="teachers__class-name">Classe 4ème C</span>
-                  <span className="teachers__class-count">30 élèves</span>
-                </div>
-                <span className="teachers__class-progress">68%</span>
-              </div>
+            <div className="teachers__request">
+              <Icon name="message" />
+              <p>
+                « Une activité de 15 minutes sur les lettres{' '}
+                <bdi lang="ar">ب</bdi>, <bdi lang="ar">ت</bdi> et <bdi lang="ar">ث</bdi>{' '}
+                pour des débutants. »
+              </p>
             </div>
 
-            <div className="teachers__tools">
-              <div className="teachers__tool">
-                <Icon name="chart" />
-                <span>Statistiques</span>
-              </div>
-              <div className="teachers__tool">
-                <Icon name="file" />
-                <span>Exercices</span>
-              </div>
-              <div className="teachers__tool">
-                <Icon name="calendar" />
-                <span>Planning</span>
-              </div>
-              <div className="teachers__tool">
-                <Icon name="message" />
-                <span>Messages</span>
-              </div>
+            <ol className="teachers__steps">
+              {STEPS.map((s) => (
+                <li key={s.title} className="teachers__step">
+                  <span className="teachers__step-time">{s.time}</span>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <span>{s.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="teachers__words">
+              {WORDS.map((w) => (
+                <div key={w.fr} className="teachers__word">
+                  <span className="teachers__word-ar" lang="ar" dir="rtl">{w.ar}</span>
+                  <span className="teachers__word-fr">{w.fr}</span>
+                </div>
+              ))}
             </div>
-          </div>
+
+            <div className="teachers__meta">
+              <span>Écrit</span>
+              <span>Niveau débutant</span>
+              <span><Icon name="volume" /> Lecture audio</span>
+            </div>
+          </figure>
         </div>
 
         <div className="teachers__content">
           <span className="eyebrow">Pour les enseignants</span>
           <h2 className="teachers__title">
-            Des outils puissants pour{' '}
-            <span className="text-gradient">enseigner l'arabe</span>
+            Un assistant pour{' '}
+            <span className="text-gradient">préparer vos cours d'arabe</span>
           </h2>
           <p className="teachers__description">
-            Mo3allimAI accompagne les enseignants avec des ressources pédagogiques riches,
-            des outils de suivi de classe et des contenus thématiques actualisés.
-            Préparez vos élèves à la Coupe du Monde 2030 avec des leçons captivantes
-            et ancrées dans l'actualité.
+            Décrivez ce dont vous avez besoin : Mo3allimAI propose des activités de classe,
+            des exercices écrits et des explications prêtes à présenter, toujours en écriture
+            arabe avec leur traduction.
           </p>
 
           <ul className="teachers__list">
-            <li className="teachers__item">
-              <span className="teachers__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Tableau de bord de classe</strong>
-                <span>Suivez la progression de chaque élève et identifiez les points à renforcer</span>
-              </div>
-            </li>
-            <li className="teachers__item">
-              <span className="teachers__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Ressources pédagogiques prêtes à l'emploi</strong>
-                <span>Des leçons structurées, des exercices et des évaluations sur les événements sportifs</span>
-              </div>
-            </li>
-            <li className="teachers__item">
-              <span className="teachers__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Contenus thématiques actualisés</strong>
-                <span>Des modules autour du football, de la Coupe du Monde 2030 et des villes hôtes marocaines</span>
-              </div>
-            </li>
-            <li className="teachers__item">
-              <span className="teachers__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Personnalisation par niveau</strong>
-                <span>Adaptez les contenus du primaire au lycée selon les besoins de vos classes</span>
-              </div>
-            </li>
+            {BENEFITS.map((b) => (
+              <li className="teachers__item" key={b.title}>
+                <span className="teachers__item-icon">
+                  <Icon name="check" strokeWidth={3} />
+                </span>
+                <div>
+                  <strong>{b.title}</strong>
+                  <span>{b.text}</span>
+                </div>
+              </li>
+            ))}
           </ul>
-
-          
         </div>
       </div>
     </section>

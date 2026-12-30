@@ -1,12 +1,37 @@
 import './Parents.css'
 import Icon from './Icon'
 
+const LANGS = ['FR', 'EN', 'ES', 'IT', 'DE', 'NL']
+const LEVELS = ['Débutant', 'Intermédiaire', 'Avancé']
+const TOPICS = [
+  { label: 'Sport', active: true },
+  { label: 'Cuisine', active: true },
+  { label: 'Famille & Vie quotidienne' },
+  { label: 'Voyage & Tourisme' },
+]
+
+const BENEFITS = [
+  {
+    title: 'Des explications dans votre langue',
+    text: 'Français, anglais, espagnol, italien, allemand ou néerlandais : vous suivez ce que votre enfant apprend.',
+  },
+  {
+    title: 'Adapté à son niveau',
+    text: 'Débutant, intermédiaire ou avancé : la difficulté et la longueur des réponses s’ajustent.',
+  },
+  {
+    title: 'L’arabe écrit, traduit et lu à voix haute',
+    text: 'Chaque mot arabe est accompagné de sa traduction, et chaque réponse peut être écoutée.',
+  },
+  {
+    title: 'Un cadre centré sur l’apprentissage',
+    text: 'L’assistant ne traite que l’arabe et la culture marocaine, et décline poliment les autres sujets.',
+  },
+]
+
 function Parents() {
   return (
     <section id="parents" className="parents section-padding">
-      <div className="parents__shape parents__shape--1"></div>
-      <div className="parents__shape parents__shape--2"></div>
-      
       <div className="container parents__container">
         <div className="parents__content">
           <span className="eyebrow">Pour les parents</span>
@@ -15,128 +40,83 @@ function Parents() {
             <span className="text-gradient">passion de l'arabe</span>
           </h2>
           <p className="parents__description">
-            Mo3allimAI transforme l'apprentissage de l'arabe en une aventure passionnante
-            pour vos enfants. Grâce à l'intelligence artificielle et à des thèmes captivants
-            (sport, cuisine, musique, culture marocaine…), ils apprennent naturellement,
-            tout en s'amusant. Avec Mo3allimAI, vous bénéficiez notamment de :
+            Mo3allimAI rend l'apprentissage de l'arabe plus vivant. L'assistant explique
+            dans votre langue, s'adapte au niveau de votre enfant et puise ses exemples
+            dans les thèmes qu'il aime : sport, cuisine, voyage, vie quotidienne ou
+            culture marocaine.
           </p>
-          
-          <ul className="parents__list">
-            <li className="parents__item">
-              <span className="parents__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Suivi de la progression</strong>
-                <span>Visualisez les progrès de votre enfant avec des tableaux de bord détaillés</span>
-              </div>
-            </li>
-            <li className="parents__item">
-              <span className="parents__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Contenus adaptés à chaque âge</strong>
-                <span>Des contenus pédagogiques adaptés au niveau et à l’âge de chaque apprenant.</span>
-              </div>
-            </li>
-            <li className="parents__item">
-              <span className="parents__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Immersion culturelle authentique</strong>
-                <span>Découverte du Maroc, de sa culture, de ses traditions et de sa richesse linguistique</span>
-              </div>
-            </li>
-            <li className="parents__item">
-              <span className="parents__item-icon">
-                <Icon name="check" strokeWidth={3} />
-              </span>
-              <div>
-                <strong>Pratique sécurisée avec l'IA</strong>
-                <span>Un environnement d'apprentissage sûr et encadré pour vos enfants</span>
-              </div>
-            </li>
-          </ul>
 
-    
+          <ul className="parents__list">
+            {BENEFITS.map((b) => (
+              <li className="parents__item" key={b.title}>
+                <span className="parents__item-icon">
+                  <Icon name="check" strokeWidth={3} />
+                </span>
+                <div>
+                  <strong>{b.title}</strong>
+                  <span>{b.text}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="parents__visual">
-          <div className="parents__card">
+          <figure className="parents__card" aria-label="Exemple de profil d'apprentissage">
             <div className="parents__card-header">
-              <div className="parents__card-avatar"><Icon name="users" /></div>
+              <div className="parents__card-avatar"><Icon name="target" /></div>
               <div>
-                <div className="parents__card-name">Tableau de bord parent</div>
-                <div className="parents__card-subtitle">Progression de Youssef</div>
+                <div className="parents__card-name">Profil d'apprentissage</div>
+                <div className="parents__card-subtitle">Réglé en une minute, modifiable à tout moment</div>
               </div>
+              <span className="parents__card-tag">Exemple</span>
             </div>
-            
-            <div className="parents__stats">
-              <div className="parents__stat">
-                <div className="parents__stat-circle">
-                  <svg viewBox="0 0 36 36">
-                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e5e7eb" strokeWidth="3" />
-                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="url(#gradientGreen)" strokeWidth="3" strokeDasharray="75, 100" />
-                    <defs>
-                      <linearGradient id="gradientGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#1a5f4a" />
-                        <stop offset="100%" stopColor="#2d8b6f" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <span>75%</span>
-                </div>
-                <span className="parents__stat-label">Niveau atteint</span>
-              </div>
-              
-              <div className="parents__progress-list">
-                <div className="parents__progress-item">
-                  <div className="parents__progress-header">
-                    <span>Vocabulaire</span>
-                    <span>320 mots</span>
-                  </div>
-                  <div className="parents__progress-bar">
-                    <div className="parents__progress-fill" style={{ width: '80%' }}></div>
-                  </div>
-                </div>
-                <div className="parents__progress-item">
-                  <div className="parents__progress-header">
-                    <span>Grammaire</span>
-                    <span>24 leçons</span>
-                  </div>
-                  <div className="parents__progress-bar">
-                    <div className="parents__progress-fill" style={{ width: '65%' }}></div>
-                  </div>
-                </div>
-                <div className="parents__progress-item">
-                  <div className="parents__progress-header">
-                    <span>Expression orale</span>
-                    <span>18 dialogues</span>
-                  </div>
-                  <div className="parents__progress-bar">
-                    <div className="parents__progress-fill" style={{ width: '70%' }}></div>
-                  </div>
-                </div>
+
+            <div className="parents__pref">
+              <span className="parents__pref-label">Langue des explications</span>
+              <div className="parents__langs">
+                {LANGS.map((c, i) => (
+                  <span key={c} className={`parents__lang${i === 0 ? ' is-active' : ''}`}>{c}</span>
+                ))}
               </div>
             </div>
 
-            <div className="parents__badge-row">
-              <div className="parents__badge">
-                <Icon name="trophy" />
-                <span>Champion</span>
-              </div>
-              <div className="parents__badge">
-                <Icon name="flame" />
-                <span>Série 7j</span>
-              </div>
-              <div className="parents__badge">
-                <Icon name="star" />
-                <span>50 leçons</span>
+            <div className="parents__pref">
+              <span className="parents__pref-label">Niveau</span>
+              <div className="parents__levels">
+                {LEVELS.map((l, i) => (
+                  <span key={l} className={`parents__level${i === 0 ? ' is-active' : ''}`}>
+                    <span className="parents__level-dots" aria-hidden="true">
+                      {[0, 1, 2].map((d) => <span key={d} className={d <= i ? 'on' : ''} />)}
+                    </span>
+                    {l}
+                  </span>
+                ))}
               </div>
             </div>
-          </div>
+
+            <div className="parents__pref">
+              <span className="parents__pref-label">Centres d'intérêt</span>
+              <div className="parents__topics">
+                {TOPICS.map((t) => (
+                  <span key={t.label} className={`parents__topic${t.active ? ' is-active' : ''}`}>
+                    {t.active && <Icon name="check" strokeWidth={3} />}
+                    {t.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <figcaption className="parents__example">
+              <span className="parents__example-label">
+                <Icon name="sparkles" /> Vocabulaire adapté au thème Sport
+              </span>
+              <div className="parents__words">
+                <p><span className="parents__ar" lang="ar" dir="rtl">كُرَةُ القَدَمِ</span> = le football</p>
+                <p><span className="parents__ar" lang="ar" dir="rtl">مَلْعَب</span> = le stade</p>
+              </div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
