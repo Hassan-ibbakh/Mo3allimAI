@@ -42,9 +42,7 @@ const features = [
 
 function Features() {
   return (
-    <section id="features" className="features section-padding zellige-pattern">
-      <div className="features__decor features__decor--1"></div>
-      <div className="features__decor features__decor--2"></div>
+    <section id="features" className="features section-padding">
       
       <div className="container features__container">
         <div className="features__header">
@@ -66,11 +64,9 @@ function Features() {
               className={`features__card features__card--${feature.gradient}`}
               style={{ animationDelay: `${index * 0.08}s` }}
             >
-              <div className="features__card-glow"></div>
               <div className="features__card-icon"><Icon name={feature.icon} /></div>
               <h3 className="features__card-title">{feature.title}</h3>
               <p className="features__card-description">{feature.description}</p>
-              <div className={`features__card-accent features__card-accent--${feature.gradient}`}></div>
             </div>
           ))}
         </div>

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { verifyLogin, startSession } from '../utils/account'
-import './Login.css'
+import AuthLayout, { AuthField, PasswordField } from '../components/AuthLayout'
+import Icon from '../components/Icon'
 
 function Login() {
   const navigate = useNavigate()
@@ -29,67 +30,41 @@ function Login() {
   }
 
   return (
-    <div className="login-page">
-      <div className="login-card">
+    <AuthLayout
+      title="Bon retour parmi nous"
+      subtitle="Connectez-vous pour reprendre votre apprentissage de l'arabe."
+      footer={<>Pas encore de compte ? <Link to="/register">Créer un compte</Link></>}
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <AuthField label="Adresse email" icon="mail">
+          <input
+            type="email"
+            autoComplete="email"
+            placeholder="vous@exemple.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={error ? 'true' : undefined}
+            required
+          />
+        </AuthField>
 
-        <div className="login-logo">
-          <span className="login-logo-icon">م</span>
-          <span>
-            Mo3allim<span className="login-logo-ai">AI</span>
-          </span>
-        </div>
+        <PasswordField
+          label="Mot de passe"
+          autoComplete="current-password"
+          placeholder="Votre mot de passe"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          aria-invalid={error ? 'true' : undefined}
+          required
+        />
 
-        <h1>Bienvenue sur Mo3allimAI</h1>
+        {error && <p className="auth-error" role="alert">{error}</p>}
 
-        <p className="login-subtitle">
-          Connectez-vous pour continuer votre apprentissage de l'arabe.
-        </p>
-
-        <form className="login-form" onSubmit={handleSubmit}>
-          <label>
-            Adresse email
-            <input
-              type="email"
-              autoComplete="email"
-              placeholder="votre@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </label>
-
-          <label>
-            Mot de passe
-            <input
-              type="password"
-              autoComplete="current-password"
-              placeholder="Votre mot de passe"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </label>
-
-          {error && <p className="login-error" role="alert">{error}</p>}
-
-          <button type="submit" disabled={submitting}>
-            {submitting ? 'Connexion…' : 'Se connecter'}
-          </button>
-        </form>
-
-        <p className="login-register">
-          Vous n'avez pas encore de compte ?{' '}
-          <Link to="/register">
-            Créer un compte
-          </Link>
-        </p>
-
-        <Link to="/" className="login-back">
-          ← Retour à l'accueil
-        </Link>
-
-      </div>
-    </div>
+        <button type="submit" className="auth-submit" disabled={submitting}>
+          {submitting ? 'Connexion…' : <>Se connecter <Icon name="arrowRight" /></>}
+        </button>
+      </form>
+    </AuthLayout>
   )
 }
 

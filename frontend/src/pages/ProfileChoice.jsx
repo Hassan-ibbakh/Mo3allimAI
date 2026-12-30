@@ -1,11 +1,30 @@
 import { useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { getAccount, isSessionActive, setAccountProfile } from '../utils/account'
-import './ProfileChoice.css'
+import AuthLayout from '../components/AuthLayout'
 import Icon from '../components/Icon'
+
+const choices = [
+  {
+    profile: 'learner',
+    path: '/student',
+    icon: 'graduation',
+    title: 'Apprenant',
+    text: "Apprendre l'arabe à votre rythme, avec des explications et des exercices adaptés.",
+  },
+  {
+    profile: 'teacher',
+    path: '/teacher',
+    icon: 'presentation',
+    title: 'Enseignant',
+    text: 'Préparer vos cours et trouver des activités et des supports pour vos élèves.',
+    variant: 'gold',
+  },
+]
 
 function ProfileChoice() {
   const navigate = useNavigate()
+  const account = getAccount()
 
   // Le profil est definitif une fois choisi pour un compte. Si on arrive
   // ici (ex: bouton "precedent" du navigateur) alors qu'un profil est deja
@@ -16,11 +35,11 @@ function ProfileChoice() {
   // compte ou sans session active (ex: apres une deconnexion), on renvoie
   // vers la connexion plutot que d'afficher un choix de profil dans le vide.
   useEffect(() => {
-    const account = getAccount()
-    if (!account || !isSessionActive()) {
+    const current = getAccount()
+    if (!current || !isSessionActive()) {
       navigate('/login', { replace: true })
-    } else if (account.profile) {
-      navigate(account.profile === 'teacher' ? '/teacher' : '/student', { replace: true })
+    } else if (current.profile) {
+      navigate(current.profile === 'teacher' ? '/teacher' : '/student', { replace: true })
     }
   }, [navigate])
 
@@ -29,71 +48,36 @@ function ProfileChoice() {
     navigate(path, { replace: true })
   }
 
+  const firstName = account?.name ? account.name.split(' ')[0] : ''
+
   return (
-    <div className="profile-page">
-      <div className="profile-container">
-
-        <div className="profile-logo">
-          <span className="profile-logo-icon">م</span>
-          <span>
-            Mo3allim<span>AI</span>
-          </span>
-        </div>
-
-        <h1>Comment souhaitez-vous utiliser Mo3allimAI ?</h1>
-
-        <p className="profile-subtitle">
-          Choisissez votre profil pour accéder à une expérience adaptée à vos besoins.
-        </p>
-
-        <div className="profile-cards">
-
+    <AuthLayout
+      title={firstName ? `Bienvenue, ${firstName}` : 'Bienvenue'}
+      subtitle="Comment souhaitez-vous utiliser Mo3allimAI ? L'assistant adaptera ses réponses à votre profil."
+    >
+      <div className="auth-choices">
+        {choices.map((c) => (
           <button
+            key={c.profile}
             type="button"
-            className="profile-card"
-            onClick={() => choose('learner', '/student')}
+            className={`auth-choice${c.variant ? ` auth-choice--${c.variant}` : ''}`}
+            onClick={() => choose(c.profile, c.path)}
           >
-            <div className="profile-icon"><Icon name="graduation" /></div>
-
-            <h2>Apprenant</h2>
-
-            <p>
-              Apprenez l'arabe à votre rythme avec des leçons personnalisées,
-              des exercices et votre assistant IA.
-            </p>
-
-            <span className="profile-action">
-              Continuer comme apprenant →
+            <span className="auth-choice__icon"><Icon name={c.icon} /></span>
+            <span>
+              <span className="auth-choice__title">{c.title}</span>
+              <span className="auth-choice__text">{c.text}</span>
             </span>
+            <span className="auth-choice__arrow"><Icon name="arrowRight" /></span>
           </button>
-
-          <button
-            type="button"
-            className="profile-card profile-card--teacher"
-            onClick={() => choose('teacher', '/teacher')}
-          >
-            <div className="profile-icon"><Icon name="presentation" /></div>
-
-            <h2>Enseignant</h2>
-
-            <p>
-              Gérez vos classes, suivez la progression de vos élèves et
-              utilisez des ressources pédagogiques adaptées.
-            </p>
-
-            <span className="profile-action">
-              Continuer comme enseignant →
-            </span>
-          </button>
-
-        </div>
-
-        <Link to="/" className="profile-back">
-          ← Retour à l'accueil
-        </Link>
-
+        ))}
       </div>
-    </div>
+
+      <p className="auth-note">
+        <Icon name="lock" />
+        Ce choix est définitif pour ce compte : il garde vos préférences et votre historique cohérents.
+      </p>
+    </AuthLayout>
   )
 }
 

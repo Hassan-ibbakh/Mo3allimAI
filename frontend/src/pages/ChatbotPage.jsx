@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getAccount, isSessionActive, logoutAccount, deleteAccount } from '../utils/account'
 import './ChatbotPage.css'
 import Icon from '../components/Icon'
+import AuthLayout from '../components/AuthLayout'
 
 // Adresse du serveur du chatbot (FastAPI). Configurable au build via
 // VITE_CHATBOT_URL (voir .env.example) pour ne pas dépendre d'une URL ngrok
@@ -60,24 +61,17 @@ function ChatbotPage({ profile }) {
   // pas eu (re)connexion.
   if (!account || !sessionActive) {
     return (
-      <div className="chatbot-gate">
-        <div className="chatbot-gate-card">
-          <div className="chatbot-gate-icon"><Icon name="lock" /></div>
-          <h1>Inscription requise</h1>
-          <p>
-            Pour discuter avec Mo3allimAI, inscrivez-vous d'abord (ou connectez-vous
-            si vous avez déjà un compte sur cet appareil).
-          </p>
-          <div className="chatbot-gate-actions">
-            <Link to="/register" className="chatbot-gate-btn chatbot-gate-btn--primary">
-              S'inscrire
-            </Link>
-            <Link to="/login" className="chatbot-gate-btn chatbot-gate-btn--secondary">
-              Se connecter
-            </Link>
-          </div>
+      <AuthLayout
+        title="Un compte est nécessaire"
+        subtitle="Pour discuter avec Mo3allimAI, créez un compte gratuit ou connectez-vous si vous en avez déjà un sur cet appareil."
+      >
+        <div className="auth-actions">
+          <Link to="/register" className="auth-submit">
+            Créer un compte <Icon name="arrowRight" />
+          </Link>
+          <Link to="/login" className="auth-secondary">Se connecter</Link>
         </div>
-      </div>
+      </AuthLayout>
     )
   }
 
@@ -85,33 +79,25 @@ function ChatbotPage({ profile }) {
   // /chatbot) : on demande de confirmer avant de continuer.
   if (!confirmed) {
     return (
-      <div className="chatbot-gate">
-        <div className="chatbot-gate-card">
-          <div className="chatbot-gate-icon"><Icon name="userCheck" /></div>
-          <h1>Bon retour, {account.name || 'parmi nous'} !</h1>
-          <p>
-            {effectiveProfile === 'teacher'
-              ? 'Continuer en tant qu\'enseignant ?'
-              : 'Continuer en tant qu\'apprenant ?'}
-          </p>
-          <div className="chatbot-gate-actions">
-            <button
-              type="button"
-              className="chatbot-gate-btn chatbot-gate-btn--primary"
-              onClick={() => setConfirmed(true)}
-            >
-              Continuer en tant que {account.name || 'moi'}
-            </button>
-          </div>
+      <AuthLayout
+        title={`Bon retour, ${account.name || 'parmi nous'}`}
+        subtitle={effectiveProfile === 'teacher'
+          ? 'Reprendre la conversation avec votre profil enseignant ?'
+          : 'Reprendre la conversation avec votre profil apprenant ?'}
+      >
+        <div className="auth-actions">
+          <button type="button" className="auth-submit" onClick={() => setConfirmed(true)}>
+            Continuer <Icon name="arrowRight" />
+          </button>
           <button
             type="button"
-            className="chatbot-gate-link"
+            className="auth-secondary"
             onClick={() => { logoutAccount(); navigate('/login') }}
           >
-            Ce n'est pas moi / se déconnecter
+            Ce n'est pas moi, me déconnecter
           </button>
         </div>
-      </div>
+      </AuthLayout>
     )
   }
 
@@ -120,11 +106,7 @@ function ChatbotPage({ profile }) {
       src={buildChatbotUrl(effectiveProfile, account.name, account.civility)}
       title="Mo3allimAI — assistant de conversation"
       allow="autoplay; clipboard-write"
-      style={{
-        width: "100%",
-        height: "100vh",
-        border: "none",
-      }}
+      className="chatbot-frame"
     />
   )
 }

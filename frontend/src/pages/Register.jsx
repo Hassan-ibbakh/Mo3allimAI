@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { saveAccount, startSession, MIN_PASSWORD_LENGTH } from '../utils/account'
-import './Register.css'
+import AuthLayout, { AuthField, PasswordField } from '../components/AuthLayout'
+import Icon from '../components/Icon'
 
 function Register() {
   const navigate = useNavigate()
@@ -12,10 +13,12 @@ function Register() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
+  const passwordOk = password.length >= MIN_PASSWORD_LENGTH
+
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
-    if (password.length < MIN_PASSWORD_LENGTH) {
+    if (!passwordOk) {
       setError(`Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères.`)
       return
     }
@@ -31,90 +34,79 @@ function Register() {
   }
 
   return (
-    <div className="register-page">
-      <div className="register-card">
-
-        <div className="register-logo">
-          <span className="register-logo-icon">م</span>
-          <span>
-            Mo3allim<span className="register-logo-ai">AI</span>
-          </span>
+    <AuthLayout
+      title="Créer votre compte"
+      subtitle="Gratuit, en moins d'une minute. Vous choisirez ensuite votre profil."
+      footer={<>Déjà inscrit ? <Link to="/login">Se connecter</Link></>}
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <div className="auth-field">
+          <span className="auth-field__label" id="civility-label">Civilité</span>
+          <div className="auth-segmented" role="radiogroup" aria-labelledby="civility-label">
+            {[['M', 'Monsieur'], ['Mme', 'Madame']].map(([value, label]) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="civility"
+                  value={value}
+                  checked={civility === value}
+                  onChange={() => setCivility(value)}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
         </div>
 
-        <h1>Créer votre compte</h1>
+        <AuthField label="Nom complet" icon="user">
+          <input
+            type="text"
+            autoComplete="name"
+            placeholder="Prénom et nom"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </AuthField>
 
-        <p className="register-subtitle">
-          Rejoignez Mo3allimAI et commencez votre apprentissage.
-        </p>
+        <AuthField label="Adresse email" icon="mail">
+          <input
+            type="email"
+            autoComplete="email"
+            placeholder="vous@exemple.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </AuthField>
 
-        <form className="register-form" onSubmit={handleSubmit}>
+        <PasswordField
+          label="Mot de passe"
+          autoComplete="new-password"
+          placeholder={`Au moins ${MIN_PASSWORD_LENGTH} caractères`}
+          minLength={MIN_PASSWORD_LENGTH}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          aria-describedby="password-hint"
+          required
+          hint={
+            <span
+              id="password-hint"
+              className={`auth-field__hint${passwordOk ? ' auth-field__hint--ok' : ''}`}
+            >
+              {passwordOk && <Icon name="check" />}
+              {MIN_PASSWORD_LENGTH} caractères minimum
+            </span>
+          }
+        />
 
-          <label>
-            Nom complet
-            <input
-              type="text"
-              autoComplete="name"
-              placeholder="Votre nom"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-          </label>
+        {error && <p className="auth-error" role="alert">{error}</p>}
 
-          <label>
-            Civilité
-            <select value={civility} onChange={(e) => setCivility(e.target.value)}>
-              <option value="M">Monsieur</option>
-              <option value="Mme">Madame</option>
-            </select>
-          </label>
-
-          <label>
-            Adresse email
-            <input
-              type="email"
-              autoComplete="email"
-              placeholder="votre@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </label>
-
-          <label>
-            Mot de passe
-            <input
-              type="password"
-              autoComplete="new-password"
-              placeholder={`Au moins ${MIN_PASSWORD_LENGTH} caractères`}
-              minLength={MIN_PASSWORD_LENGTH}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </label>
-
-          {error && <p className="register-error" role="alert">{error}</p>}
-
-          <button type="submit" className="register-submit" disabled={submitting}>
-            {submitting ? 'Création…' : 'Créer mon compte'}
-          </button>
-
-        </form>
-
-        <p className="register-login">
-          Vous avez déjà un compte ?{' '}
-          <Link to="/login">
-            Se connecter
-          </Link>
-        </p>
-
-        <Link to="/" className="register-back">
-          ← Retour à l'accueil
-        </Link>
-
-      </div>
-    </div>
+        <button type="submit" className="auth-submit" disabled={submitting}>
+          {submitting ? 'Création…' : <>Créer mon compte <Icon name="arrowRight" /></>}
+        </button>
+      </form>
+    </AuthLayout>
   )
 }
 
