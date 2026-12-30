@@ -325,11 +325,11 @@
   <section class="welcome" id="welcome">
     <div class="welcome-mascot"><img src="/static/assets/mascot-mo3allimai.webp" alt="Mascotte Mo3allimAI"></div>
     <h1 id="welcomeTitle">Marhaba !</h1>
-    <p id="welcomeText">Je suis l'assistant Mo3allimAI. Pose-moi une question sur les cours et supports d'arabe disponibles, je réponds en m'appuyant sur ces documents.</p>
+    <p id="welcomeText">Je suis l'assistant Mo3allimAI. Posez-moi une question sur les cours et supports d'arabe disponibles : je réponds en m'appuyant sur ces documents.</p>
     <div class="suggestions">
       <button class="suggestion" type="button">
         <span class="suggestion-icon"><i class="fa-solid fa-book-open"></i></span>
-        <span class="chip" data-q="Peux-tu me résumer le guide pédagogique du CE1 ?">Résume le guide CE1</span>
+        <span class="chip" data-q="Pouvez-vous me résumer le guide pédagogique du CE1 ?">Résumer le guide CE1</span>
         <span class="suggestion-go">Demander <i class="fa-solid fa-arrow-right"></i></span>
       </button>
       <button class="suggestion" type="button">
@@ -351,7 +351,7 @@
 <footer class="composer-wrap">
   <div class="input-bar">
     <div class="input-group">
-      <textarea id="input" rows="1" maxlength="4000" dir="auto" placeholder="Écris ta question ici..." aria-label="Votre message"></textarea>
+      <textarea id="input" rows="1" maxlength="4000" dir="auto" placeholder="Écrivez votre question ici..." aria-label="Votre message"></textarea>
     </div>
     <div class="input-actions">
       <button class="send-btn" id="sendBtn" title="Envoyer" aria-label="Envoyer">
@@ -360,7 +360,7 @@
     </div>
   </div>
   <div class="credits">
-    <span>Mo3allimAI peut se tromper : vérifie les informations importantes.</span>
+    <span>Mo3allimAI peut se tromper : vérifiez les informations importantes.</span>
     <span class="credits-team">Projet de <strong>LATIFI Noura</strong>, <strong>LAAFAR Othman</strong>, <strong>LASSANA Kouma</strong> et <strong>IBBAKH Hassan</strong></span>
   </div>
 </footer>
@@ -435,7 +435,7 @@ function openAccountMenu() {
       </div>
       <div class="m3a-account-row"><span>Langue</span><b>${LANGUAGE_LABELS[language] || language}</b></div>
       <div class="m3a-account-row"><span>Profil</span><b>${PROFILE_LABELS[profile] || 'Apprenant'}</b></div>
-      <div class="m3a-account-note">Le profil est définitif pour ce compte. Pour en changer, déconnecte-toi et crée un nouveau compte, ou supprime ce compte.</div>
+      <div class="m3a-account-note">Le profil est définitif pour ce compte. Pour en changer, déconnectez-vous et créez un nouveau compte, ou supprimez ce compte.</div>
       <button class="m3a-account-btn m3a-account-btn--neutral" id="accountLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
       <button class="m3a-account-btn m3a-account-btn--danger" id="accountDeleteBtn"><i class="fa-regular fa-trash-can"></i> Supprimer le compte</button>
     </div>
@@ -459,7 +459,7 @@ function openAccountMenu() {
   });
 
   overlay.querySelector('#accountDeleteBtn').addEventListener('click', () => {
-    if (!window.confirm('Supprimer définitivement ce compte ? Cette action est irréversible et te ramènera à l\'inscription.')) return;
+    if (!window.confirm('Supprimer définitivement ce compte ? Cette action est irréversible et vous ramènera à l\'inscription.')) return;
     window.parent.postMessage({ type: 'mo3allimai:delete_account' }, '*');
     closeAccountMenu();
   });
@@ -951,7 +951,7 @@ async function sendMessageText(text) {
       // "en train d'ecrire" restait affiche indefiniment.
       removeTyping();
       addErrorMessage(resp.status === 422
-        ? 'Ton message est trop long (4 000 caractères au maximum). Raccourcis-le puis réessaie.'
+        ? 'Votre message est trop long (4 000 caractères au maximum). Raccourcissez-le puis réessayez.'
         : `Le serveur a renvoyé une erreur (${resp.status}). Réessaie dans un instant.`);
       return;
     }

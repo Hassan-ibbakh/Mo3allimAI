@@ -86,7 +86,7 @@
   };
 
   const RECOMMEND_TITLES = {
-    fr: "Recommandé pour toi :",
+    fr: "Recommandé pour vous :",
     es: "Recomendado para ti:",
     it: "Consigliato per te:",
     de: "Für dich empfohlen:",
@@ -112,27 +112,27 @@
   const LANGUAGE_TRANSLATIONS = {
     fr: {
       brandTagline: "Assistant des cours d'arabe",
-      placeholder: "Écris ta question ici...",
+      placeholder: "Écrivez votre question ici...",
       sendTitle: "Envoyer",
       profiles: {
         teacher: {
           welcomeTitle: "Bienvenue, enseignant",
-          welcomeText: "Prépare tes cours, trouve des idées d'activités et fais découvrir l'arabe à tes élèves avec un accompagnement plus structuré.",
-          chips: ["Prépare un cours", "Propose une activité", "Consulte un support"],
+          welcomeText: "Préparez vos cours, trouvez des idées d'activités et faites découvrir l'arabe à vos élèves avec un accompagnement plus structuré.",
+          chips: ["Préparer un cours", "Proposer une activité", "Consulter un support"],
           chipQuestions: [
-            "Peux-tu m'aider à préparer un cours d'arabe pour mes élèves ?",
-            "Propose-moi une activité simple pour apprendre les lettres arabes.",
+            "Pouvez-vous m'aider à préparer un cours d'arabe pour mes élèves ?",
+            "Proposez-moi une activité simple pour apprendre les lettres arabes.",
             "Quel support pédagogique pourrais-je utiliser aujourd'hui ?",
           ],
         },
         learner: {
           welcomeTitle: "Bonjour, apprenant",
-          welcomeText: "Je t'aide à apprendre l'arabe pas à pas avec des explications simples, des exemples pratiques et des activités adaptées à ton niveau.",
-          chips: ["Révise une leçon", "Fais un exercice", "Comprends un support"],
+          welcomeText: "Je vous aide à apprendre l'arabe pas à pas avec des explications simples, des exemples pratiques et des activités adaptées à votre niveau.",
+          chips: ["Réviser une leçon", "Faire un exercice", "Comprendre un support"],
           chipQuestions: [
-            "Peux-tu m'expliquer cette leçon d'arabe simplement ?",
-            "Fais-moi un exercice pour pratiquer l'arabe.",
-            "Aide-moi à comprendre ce support de cours.",
+            "Pouvez-vous m'expliquer cette leçon d'arabe simplement ?",
+            "Faites-moi un exercice pour pratiquer l'arabe.",
+            "Aidez-moi à comprendre ce support de cours.",
           ],
         },
       },
@@ -755,15 +755,15 @@
 
     const isTeacher = getProfile() === "teacher";
     const subtitle = isTeacher
-      ? "Choisis ta langue : Mo3allimAI adaptera ses réponses pour t'aider à préparer tes cours d'arabe et de culture marocaine."
-      : "Choisis ta langue, ton niveau et quelques centres d'intérêt : le chatbot adaptera ses réponses et ses exemples pour apprendre l'arabe et la culture marocaine de façon plus ludique.";
+      ? "Choisissez votre langue : Mo3allimAI adaptera ses réponses pour vous aider à préparer vos cours d'arabe et de culture marocaine."
+      : "Choisissez votre langue, votre niveau et quelques centres d'intérêt : le chatbot adaptera ses réponses et ses exemples pour apprendre l'arabe et la culture marocaine de façon plus ludique.";
 
     const overlay = document.createElement("div");
     overlay.className = "m3a-overlay";
     overlay.innerHTML = `
       <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Personnalisation de l'apprentissage">
         <div class="m3a-modal-icon m3a-modal-icon--mascot"><img src="/static/assets/mascot-mo3allimai.webp" alt="" class="m3a-mascot-icon-img"></div>
-        <h3>Personnalise ton apprentissage</h3>
+        <h3>Personnalisez votre apprentissage</h3>
         <p class="m3a-sub">${subtitle}</p>
 
         <div class="m3a-section-label">Langue</div>
@@ -896,7 +896,7 @@
       <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Inscription requise">
         <div class="m3a-modal-icon"><i class="fa-solid fa-lock"></i></div>
         <h3>Inscription requise</h3>
-        <p class="m3a-sub">Pour discuter avec Mo3allimAI, inscris-toi d'abord et choisis ton profil (apprenant ou enseignant) depuis le site.</p>
+        <p class="m3a-sub">Pour discuter avec Mo3allimAI, inscrivez-vous d'abord et choisissez votre profil (apprenant ou enseignant) depuis le site.</p>
       </div>
     `;
     document.body.appendChild(overlay);
@@ -952,7 +952,7 @@
       <div class="m3a-modal" role="dialog" aria-modal="true" aria-label="Préférences enregistrées">
         <div class="m3a-modal-icon"><i class="fa-solid fa-check"></i></div>
         <h3>Parfait !</h3>
-        <p class="m3a-sub">Tes préférences sont enregistrées. Mo3allimAI adaptera désormais ses réponses et ses exemples pour rendre l'apprentissage encore plus ludique et personnalisé. Bonne chance !</p>
+        <p class="m3a-sub">Vos préférences sont enregistrées. Mo3allimAI adaptera désormais ses réponses et ses exemples pour rendre l'apprentissage encore plus ludique et personnalisé. Bonne chance !</p>
         <div class="m3a-modal-actions">
           <button class="m3a-save m3a-save--full">Commencer</button>
         </div>
